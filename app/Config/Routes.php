@@ -1,155 +1,164 @@
 <?php
 
-// define('BASE_URL', '/Projects/SRPSS/Website/public/');
-// define('BASE_DIR', '/Projects/SRPSS/Website');
+declare(strict_types=1);
 
-//$request = $_SERVER['REQUEST_URI'];
-//echo "request uri is:- " . $request . "<br>";
+// Include the composer autoloader file
+require_once dirname(__DIR__, 2) . '/vendor/autoload.php';
 
-// Grab the 'url' from .htaccess (e.g., "register")
-// If it's empty (the homepage), default to 'index'
-/*
-if(isset($_GET['url']))
-{
-    echo "get url is :-" . $_GET['url'];
-}
-else
-{
-    echo "url is undefined<br>";
-}
-    */
-$url = isset($_GET['url']) ? rtrim($_GET['url'], '/') : 'index';
-//echo "<br>" . $url . "<br>";
+// Include composer packages
+use GuzzleHttp\Psr7\ServerRequest;
+use League\Route\Router;
+use HttpSoft\Emitter\SapiEmitter;
 
-// Break the URL into parts (useful for later when you add Controller/Method)
-$url_parts = explode('/', $url);
-//print_r($url_parts);
-$page = $url_parts[0];
-//echo "<br>" . $page;
+// Import namespaces
+use App\Controllers\HomeController;
+use App\Controllers\RegisterController;
+use App\Controllers\LoginController;
+use App\Controllers\LogoutController;
+use App\Controllers\ResearchSitesController;
+use App\Controllers\ViewController;
+use App\Controllers\MagazinesController;
+use App\Controllers\NewspapersController;
+use App\Controllers\ConferencesController;
+use App\Controllers\ChannelController;
+use App\Controllers\ChangePasswordController;
+use App\Controllers\ScientistController;
+use App\Controllers\MoviesController;
+use App\Controllers\AwardsController;
+use App\Controllers\ObservatoriesController;
+use App\Controllers\ScienceExhibitionController;
+use App\Controllers\ScienceFairController;
+use App\Controllers\AstronomyController;
+use App\Controllers\StarPartyController;
+use App\Controllers\WorldController;
+use App\Controllers\FeedbackController;
+use App\Controllers\SiteMapController;
+use App\Controllers\TeleScopeMakingController;
+use App\Controllers\AstrophotographyController;
+use App\Controllers\CultureController;
+use App\Controllers\ChatController;
+use App\Controllers\SubmitController;
+use App\Controllers\AdminController;
+use App\Controllers\DashboardController;
+
+
+
+
+
+
+
+
+
+
 
 // Include the session file
 require_once dirname(__DIR__) . '/Views/sessionstart.php';
 
+// Creating the Request object
+$request = ServerRequest::fromGlobals();
+
+
+// Create router instance
+$router = new Router;
+
+
+// Defining Routes
+
+// GET Routes
+
+// Homepage
+$router->get("/", [HomeController::class, 'index']);
+
+// Register Page
+$router->get('/register', [RegisterController::class, "index"]);
+
+// Login Page
+$router->get("/login", [LoginController::class, "index"]);
+
+// Logout Page
+$router->get("/logout", [LogoutController::class, "index"]);
+
+// Researchsites Page
+$router->get("/researchsites", [ResearchSitesController::class, "index"]);
+
+// View Page
+$router->get("/view", [ViewController::class, "index"]);
+
+// Magazines Page
+$router->get("/magazines", [MagazinesController::class, "index"]);
+
+// Newspapers Page
+$router->get("/newspapers", [NewspapersController::class, "index"]);
+
+// Conferences Page
+$router->get("/conferences", [ConferencesController::class, "index"]);
+
+// Channel Page
+$router->get("/channel", [ChannelController::class, "index"]);
+
+// ChangePassword Page
+$router->get("/changepassword", [ChangePasswordController::class, "index"]);
+
+// Scientist Page
+$router->get("/scientist", [ScientistController::class, "index"]);
+
+// Movies Page
+$router->get("/movies", [MoviesController::class, "index"]);
+
+// Awards Page
+$router->get("/awards", [AwardsController::class, "index"]);
+
+// Observatories Page
+$router->get("/observatories", [ObservatoriesController::class, "index"]);
+
+// Science Exhibition Page
+$router->get("/scienceexhibition", [ScienceExhibitionController::class, "index"]);
+
+// Science Fair Page
+$router->get("/sciencefair", [ScienceFairController::class, "index"]);
+
+// Astronomy Page
+$router->get("/astronomy", [AstronomyController::class, "index"]);
+
+// Star Party Page
+$router->get("/starparty", [StarPartyController::class, "index"]);
+
+// World Page
+$router->get("/world", [WorldController::class, "index"]);
+
+// Feedback Page
+$router->get("/feedback", [FeedbackController::class, "index"]);
+
+// SiteMap Page
+$router->get("/sitemap", [SiteMapController::class, "index"]);
+
+// Telescope Making Page
+$router->get('/telescopemaking', [TeleScopeMakingController::class, "index"]);
+
+// Astrophotography Page
+$router->get("/astrophotography", [AstrophotographyController::class, "index"]);
+
+// Culture Page
+$router->get("/culture", [CultureController::class, "index"]);
+
+// Chat Page
+$router->get("/chat", [ChatController::class, "index"]);
+
+// Submit Page
+$router->get("/submit", [SubmitController::class, "index"]);
+
+// Admin Page
+$router->get("/admin", [AdminController::class, "index"]);
+
+// Dashboard Page
+$router->get("/dashboard", [DashboardController::class, "index"]);
+
+// 
+
+
+
 switch($page)
 {
-    case 'index':
-    case '':
-    case 'home':
-        require dirname(__DIR__) . '/Views/index.php';
-        break;
-
-    case 'register':
-        require dirname(__DIR__) . '/Views/register.php';
-        break;
-
-    case 'login':
-        require dirname(__DIR__) . '/Views/login.php';
-        break;
-
-    case 'logout':
-        require dirname(__DIR__) . '/Views/logout.php';
-        break;
-    
-    case 'researchsites':
-        require dirname(__DIR__) . '/Views/researchsites.php';
-        break;
-
-    case 'view':
-        require dirname(__DIR__) . '/Views/view.php';
-        break;
-
-    case 'magazines':
-        require dirname(__DIR__) . '/Views/magazines.php';
-        break;
-
-    case 'newspapers':
-        require dirname(__DIR__) . '/Views/newspapers.php';
-        break;
-    
-    case 'conferences':
-        require dirname(__DIR__) . '/Views/conferences.php';
-        break;
-
-    case 'channel':
-        require dirname(__DIR__) . '/Views/channel.php';
-        break;
-
-    case 'changepassword':
-        require dirname(__DIR__) . '/Views/changepassword.php';
-        break;
-
-    case 'scientist':
-        require dirname(__DIR__) . '/Views/scientist.php';
-        break;
-
-    case 'movies':
-        require dirname(__DIR__) . '/Views/movies.php';
-        break;
-
-    case 'awards':
-        require dirname(__DIR__) . '/Views/awards.php';
-        break;
-
-    case 'observatories':
-        require dirname(__DIR__) . '/Views/observatories.php';
-        break;
-
-    case 'scienceexhibition':
-        require dirname(__DIR__) . '/Views/scienceexhibition.php';
-        break;
-
-    case 'sciencefair':
-        require dirname(__DIR__) . '/Views/sciencefair.php';
-        break;
-
-    case 'astronomy':
-        require dirname(__DIR__) . '/Views/astronomy.php';
-        break;
-
-    case 'starparty':
-        require dirname(__DIR__) . '/Views/starparty.php';
-        break;
-
-    case 'world':
-        require dirname(__DIR__) . '/Views/world.php';
-        break;
-
-    case 'feedback':
-        require dirname(__DIR__) . '/Views/feedback.php';
-        break;
-
-    case 'sitemap':
-        require dirname(__DIR__) . '/Views/sitemap.php';
-        break;
-
-    case 'telescopemaking':
-        require dirname(__DIR__) . '/Views/telescopemaking.php';
-        break;
-
-    case 'astrophotography':
-        require dirname(__DIR__) . '/Views/astrophotography.php';
-        break;
-
-    case 'culture':
-        require dirname(__DIR__) . '/Views/culture.php';
-        break;
-
-    case 'chat':
-        require dirname(__DIR__) . '/Views/chat.php';
-        break;
-
-    case 'submit':
-        require dirname(__DIR__) . '/Views/submit.php';
-        break;
-
-    case 'admin':
-        require dirname(__DIR__) . '/Views/admin.php';
-        break;
-
-    case 'dashboard':
-        require dirname(__DIR__) . '/Views/dashboard.php';
-        break;
-
     case 'getresearchsitedata':
         require dirname(__DIR__) . '/Models/getresearchsitedata.php';
         break;
