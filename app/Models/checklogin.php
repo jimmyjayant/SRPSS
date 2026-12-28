@@ -1,5 +1,5 @@
 <?php
-    require 'sessionstart.php';
+    // // require 'sessionstart.php';
 
     // Access Denied for Web page DIRECT ACCESS 
     if(!isset($_SESSION['username']))
@@ -10,13 +10,13 @@
     {
         try
         {
-            if(!file_exists('../app/Config/srpss_database_connection.php'))
+            if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
             {
                 throw new Exception('srpss_database_connection.php is missing.');
             }
             else
             {
-                require '../app/Config/srpss_database_connection.php';
+                require dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                 if(isset($error))
                 {
                     echo "<script>alert($error);</script>";

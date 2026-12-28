@@ -1,14 +1,14 @@
 <?php
-   require 'sessionstart.php';
+   // require 'sessionstart.php';
    try
    {
-      if(!file_exists('../app/Models/checkcookie.php'))
+      if(!file_exists(dirname(__DIR__) . '/Models/checkcookie.php'))
       {
          throw new Exception("checkcookie.php is missing.");
       }
       else
       {
-         require '../app/Models/checkcookie.php';
+         require dirname(__DIR__) . '/Models/checkcookie.php';
       }
    }
    catch(Exception $e)
@@ -20,7 +20,7 @@
 
    require 'headerandnavbar.php'; 
 // Page caching code
-$cachefile = "../writable/cache/" . "scientist_main_body.php" . ".cache";
+$cachefile = dirname(__DIR__, 2) . "/writable/cache/" . "scientist_main_body.php" . ".cache";
 $cachetime = 3600; // 1 hour (cache time in seconds)
 // If the cache file exists and is younger than the cache time, then include it
 if(file_exists($cachefile) && (filemtime($cachefile) + $cachetime > time()))
@@ -49,7 +49,7 @@ else
 HEREDOC;
 echo $html;
 
-require '../app/Models/getscientistdata.php';
+require dirname(__DIR__) . '/Models/getscientistdata.php';
 
 $html1 = <<<HEREDOC
 </div>

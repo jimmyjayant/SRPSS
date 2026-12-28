@@ -2,13 +2,13 @@
     require '../app/Views/sessionstart.php';
     try
     {
-        if(!file_exists('../app/Models/checkcookie.php'))
+        if(!file_exists(dirname(__DIR__, 2) . '/Models/checkcookie.php'))
         {
             throw new Exception("checkcookie.php is missing.");
         }
         else
         {
-            require '../app/Models/checkcookie.php';
+            require dirname(__DIR__, 2) . '/Models/checkcookie.php';
         }
     }
     catch(Exception $e)
@@ -18,7 +18,7 @@
 
     $css = ["css/index.css", "css/headerandnavbar.css", "css/table.css", "css/footer.css"];
     
-    require '../app/Views/headerandnavbar.php'; ?>
+    require dirname(__DIR__) . '/headerandnavbar.php'; ?>
 <?php
 $cachefile = "../writable/cache/" . "albania_main_body.php" . ".cache";
 $cachetime = 3600; // 1 hour (cache time in seconds)

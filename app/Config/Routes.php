@@ -1,0 +1,1738 @@
+<?php
+
+// define('BASE_URL', '/Projects/SRPSS/Website/public/');
+// define('BASE_DIR', '/Projects/SRPSS/Website');
+
+//$request = $_SERVER['REQUEST_URI'];
+//echo "request uri is:- " . $request . "<br>";
+
+// Grab the 'url' from .htaccess (e.g., "register")
+// If it's empty (the homepage), default to 'index'
+/*
+if(isset($_GET['url']))
+{
+    echo "get url is :-" . $_GET['url'];
+}
+else
+{
+    echo "url is undefined<br>";
+}
+    */
+$url = isset($_GET['url']) ? rtrim($_GET['url'], '/') : 'index';
+//echo "<br>" . $url . "<br>";
+
+// Break the URL into parts (useful for later when you add Controller/Method)
+$url_parts = explode('/', $url);
+//print_r($url_parts);
+$page = $url_parts[0];
+//echo "<br>" . $page;
+
+// Include the session file
+require_once dirname(__DIR__) . '/Views/sessionstart.php';
+
+switch($page)
+{
+    case 'index':
+    case '':
+    case 'home':
+        require dirname(__DIR__) . '/Views/index.php';
+        break;
+
+    case 'register':
+        require dirname(__DIR__) . '/Views/register.php';
+        break;
+
+    case 'login':
+        require dirname(__DIR__) . '/Views/login.php';
+        break;
+
+    case 'logout':
+        require dirname(__DIR__) . '/Views/logout.php';
+        break;
+    
+    case 'researchsites':
+        require dirname(__DIR__) . '/Views/researchsites.php';
+        break;
+
+    case 'view':
+        require dirname(__DIR__) . '/Views/view.php';
+        break;
+
+    case 'magazines':
+        require dirname(__DIR__) . '/Views/magazines.php';
+        break;
+
+    case 'newspapers':
+        require dirname(__DIR__) . '/Views/newspapers.php';
+        break;
+    
+    case 'conferences':
+        require dirname(__DIR__) . '/Views/conferences.php';
+        break;
+
+    case 'channel':
+        require dirname(__DIR__) . '/Views/channel.php';
+        break;
+
+    case 'changepassword':
+        require dirname(__DIR__) . '/Views/changepassword.php';
+        break;
+
+    case 'scientist':
+        require dirname(__DIR__) . '/Views/scientist.php';
+        break;
+
+    case 'movies':
+        require dirname(__DIR__) . '/Views/movies.php';
+        break;
+
+    case 'awards':
+        require dirname(__DIR__) . '/Views/awards.php';
+        break;
+
+    case 'observatories':
+        require dirname(__DIR__) . '/Views/observatories.php';
+        break;
+
+    case 'scienceexhibition':
+        require dirname(__DIR__) . '/Views/scienceexhibition.php';
+        break;
+
+    case 'sciencefair':
+        require dirname(__DIR__) . '/Views/sciencefair.php';
+        break;
+
+    case 'astronomy':
+        require dirname(__DIR__) . '/Views/astronomy.php';
+        break;
+
+    case 'starparty':
+        require dirname(__DIR__) . '/Views/starparty.php';
+        break;
+
+    case 'world':
+        require dirname(__DIR__) . '/Views/world.php';
+        break;
+
+    case 'feedback':
+        require dirname(__DIR__) . '/Views/feedback.php';
+        break;
+
+    case 'sitemap':
+        require dirname(__DIR__) . '/Views/sitemap.php';
+        break;
+
+    case 'telescopemaking':
+        require dirname(__DIR__) . '/Views/telescopemaking.php';
+        break;
+
+    case 'astrophotography':
+        require dirname(__DIR__) . '/Views/astrophotography.php';
+        break;
+
+    case 'culture':
+        require dirname(__DIR__) . '/Views/culture.php';
+        break;
+
+    case 'chat':
+        require dirname(__DIR__) . '/Views/chat.php';
+        break;
+
+    case 'submit':
+        require dirname(__DIR__) . '/Views/submit.php';
+        break;
+
+    case 'admin':
+        require dirname(__DIR__) . '/Views/admin.php';
+        break;
+
+    case 'dashboard':
+        require dirname(__DIR__) . '/Views/dashboard.php';
+        break;
+
+    case 'getresearchsitedata':
+        require dirname(__DIR__) . '/Models/getresearchsitedata.php';
+        break;
+
+    case 'getpapersdata':
+        require dirname(__DIR__) . '/Models/getpapersdata.php';
+        break;
+
+    case 'getpapersdataforadmin':
+        require dirname(__DIR__) . '/Models/getpapersdataforadmin.php';
+        break;
+
+    case 'getmagazinedata':
+        require dirname(__DIR__) . '/Models/getmagazinedata.php';
+        break;
+
+    case 'getjournaldata':
+        require dirname(__DIR__) . '/Models/getjournaldata.php';
+        break;
+
+    case 'getnewspaperdata':
+        require dirname(__DIR__) . '/Models/getnewspaperdata.php';
+        break;
+
+    case 'getconferencedata':
+        require dirname(__DIR__) . '/Models/getconferencedata.php';
+        break;
+
+    case 'getytchanneldata':
+        require dirname(__DIR__) . '/Models/getytchanneldata.php';
+        break;
+
+    case 'getscientistdata':
+        require dirname(__DIR__) . '/Models/getscientistdata.php';
+        break;
+
+    case 'getmoviedata':
+        require dirname(__DIR__) . '/Models/getmoviedata.php';
+        break;
+
+    case 'getwebseriesdata':
+        require dirname(__DIR__) . '/Models/getwebseriesdata.php';
+        break;
+
+    case 'getawards':
+        require dirname(__DIR__) . '/Models/getawards.php';
+        break;
+
+    case 'getobservatories':
+        require dirname(__DIR__) . '/Models/getobservatories.php';
+        break;
+
+    case 'gettelescopeworkshop':
+        require dirname(__DIR__) . '/Models/gettelescopeworkshop.php';
+        break;
+
+    case 'getfeedbackdata':
+        require dirname(__DIR__) . '/Models/getfeedbackdata.php';
+        break;
+
+    case 'getchatmsg':
+        require dirname(__DIR__) . '/Models/getchatmsg.php';
+        break;
+
+    case 'savechat':
+        require dirname(__DIR__) . '/Models/savechat.php';
+        break;
+
+    case 'showallregusers':
+        require dirname(__DIR__) . '/Models/showallregusers.php';
+        break;
+
+    case 'getusernotifications':
+        require dirname(__DIR__) . '/Models/getusernotifications.php';
+        break;
+
+    case 'getsubmittedpapersdata':
+        require dirname(__DIR__) . '/Models/getsubmittedpapersdata.php';
+        break;
+
+    case 'getsubmittedfeedbackdata':
+        require dirname(__DIR__) . '/Models/getsubmittedfeedbackdata.php';
+        break;
+
+    case 'getuserlogindata':
+        require dirname(__DIR__) . '/Models/getuserlogindata.php';
+        break;
+
+    case 'checklogin':
+        require dirname(__DIR__) . '/Models/checklogin.php';
+        break;
+
+    case 'afghanistan':
+        require dirname(__DIR__) . '/Views/countries/afghanistan.php';
+        break;
+
+    case 'albania':
+        require dirname(__DIR__) . '/Views/countries/albania.php';
+        break;
+
+    case 'algeria':
+        require dirname(__DIR__) . '/Views/countries/algeria.php';
+        break;
+
+    case 'andorra':
+        require dirname(__DIR__) . '/Views/countries/andorra.php';
+        break;
+    
+    case 'angola':
+        require dirname(__DIR__) . '/Views/countries/angola.php';
+        break;
+
+    case 'antigua_and_barbuda':
+        require dirname(__DIR__) . '/Views/countries/antigua_and_barbuda.php';
+        break;
+
+    case 'argentina':
+        require dirname(__DIR__) . '/Views/countries/argentina.php';
+        break;
+
+    case 'armenia':
+        require dirname(__DIR__) . '/Views/countries/armenia.php';
+        break;
+
+    case 'australia':
+        require dirname(__DIR__) . '/Views/countries/australia.php';
+        break;
+
+    case 'austria':
+        require dirname(__DIR__) . '/Views/countries/austria.php';
+        break;
+
+    case 'azerbaijan':
+        require dirname(__DIR__) . '/Views/countries/azerbaijan.php';
+        break;
+
+    case 'bahamas':
+        require dirname(__DIR__) . '/Views/countries/bahamas.php';
+        break;
+
+    case 'bahrain':
+        require dirname(__DIR__) . '/Views/countries/bahrain.php';
+        break;
+
+    case 'bangladesh':
+        require dirname(__DIR__) . '/Views/countries/bangladesh.php';
+        break;
+
+    case 'barbados':
+        require dirname(__DIR__) . '/Views/countries/barbados.php';
+        break;
+
+    case 'belarus':
+        require dirname(__DIR__) . '/Views/countries/belarus.php';
+        break;
+
+    case 'belgium':
+        require dirname(__DIR__) . '/Views/countries/belgium.php';
+        break;
+
+    case 'belize':
+        require dirname(__DIR__) . '/Views/countries/belize.php';
+        break;
+
+    case 'benin':
+        require dirname(__DIR__) . '/Views/countries/benin.php';
+        break;
+    
+    case 'bhutan':
+        require dirname(__DIR__) . '/Views/countries/bhutan.php';
+        break;
+
+    case 'bolivia':
+        require dirname(__DIR__) . '/Views/countries/bolivia.php';
+        break;
+
+    case 'bosnia_and_herzegovina':
+        require dirname(__DIR__) . '/Views/countries/bosnia_and_herzegovina.php';
+        break;
+
+    case 'botswana':
+        require dirname(__DIR__) . '/Views/countries/botswana.php';
+        break;
+
+    case 'brazil':
+        require dirname(__DIR__) . '/Views/countries/brazil.php';
+        break;
+
+    case 'brunei':
+        require dirname(__DIR__) . '/Views/countries/brunei.php';
+        break;
+
+    case 'bulgaria':
+        require dirname(__DIR__) . '/Views/countries/bulgaria.php';
+        break;
+
+    case 'burkina_faso':
+        require dirname(__DIR__) . '/Views/countries/burkina_faso.php';
+        break;
+
+    case 'burundi':
+        require dirname(__DIR__) . '/Views/countries/burundi.php';
+        break;
+
+    case 'cabo_verde':
+        require dirname(__DIR__) . '/Views/countries/cabo_verde.php';
+        break;
+
+    case 'cambodia':
+        require dirname(__DIR__) . '/Views/countries/cambodia.php';
+        break;
+
+    case 'cameroon':
+        require dirname(__DIR__) . '/Views/countries/cameroon.php';
+        break;
+
+    case 'canada':
+        require dirname(__DIR__) . '/Views/countries/canada.php';
+        break;
+
+    case 'central_african_republic':
+        require dirname(__DIR__) . '/Views/countries/central_african_republic.php';
+        break;
+
+    case 'chad':
+        require dirname(__DIR__) . '/Views/countries/chad.php';
+        break;
+    
+    case 'chile':
+        require dirname(__DIR__) . '/Views/countries/chile.php';
+        break;
+
+    case 'china':
+        require dirname(__DIR__) . '/Views/countries/china.php';
+        break;
+
+    case 'colombia':
+        require dirname(__DIR__) . '/Views/countries/colombia.php';
+        break;
+
+    case 'comoros':
+        require dirname(__DIR__) . '/Views/countries/comoros.php';
+        break;
+
+    case 'congo_brazzaville':
+        require dirname(__DIR__) . '/Views/countries/congo_brazzaville.php';
+        break;
+
+    case 'congo_kinshasa':
+        require dirname(__DIR__) . '/Views/countries/congo_kinshasa.php';
+        break;
+
+    case 'costa_rica':
+        require dirname(__DIR__) . '/Views/countries/costa_rica.php';
+        break;
+
+    case 'croatia':
+        require dirname(__DIR__) . '/Views/countries/croatia.php';
+        break;
+
+    case 'cuba':
+        require dirname(__DIR__) . '/Views/countries/cuba.php';
+        break;
+
+    case 'cyprus':
+        require dirname(__DIR__) . '/Views/countries/cyprus.php';
+        break;
+
+    case 'czechia':
+        require dirname(__DIR__) . '/Views/countries/czechia.php';
+        break;
+
+    case 'denmark':
+        require dirname(__DIR__) . '/Views/countries/denmark.php';
+        break;
+
+    case 'djinouti':
+        require dirname(__DIR__) . '/Views/countries/djinouti.php';
+        break;
+
+    case 'dominica':
+        require dirname(__DIR__) . '/Views/countries/dominica.php';
+        break;
+
+    case 'dominican_republic':
+        require dirname(__DIR__) . '/Views/countries/dominican_republic.php';
+        break;
+    
+    case 'ecuador':
+        require dirname(__DIR__) . '/Views/countries/ecuador.php';
+        break;
+
+    case 'egypt':
+        require dirname(__DIR__) . '/Views/countries/egypt.php';
+        break;
+
+    case 'el_salvador':
+        require dirname(__DIR__) . '/Views/countries/el_salvador.php';
+        break;
+
+    case 'equatorial_guinea':
+        require dirname(__DIR__) . '/Views/countries/equatorial_guinea.php';
+        break;
+
+    case 'eritrea':
+        require dirname(__DIR__) . '/Views/countries/eritrea.php';
+        break;
+
+    case 'estonia':
+        require dirname(__DIR__) . '/Views/countries/estonia.php';
+        break;
+
+    case 'eswatini':
+        require dirname(__DIR__) . '/Views/countries/eswatini.php';
+        break;
+
+    case 'ethiopia':
+        require dirname(__DIR__) . '/Views/countries/ethiopia.php';
+        break;
+
+    case 'fiji':
+        require dirname(__DIR__) . '/Views/countries/fiji.php';
+        break;
+
+    case 'finland':
+        require dirname(__DIR__) . '/Views/countries/finland.php';
+        break;
+
+    case 'france':
+        require dirname(__DIR__) . '/Views/countries/france.php';
+        break;
+
+    case 'gabon':
+        require dirname(__DIR__) . '/Views/countries/gabon.php';
+        break;
+
+    case 'gambia':
+        require dirname(__DIR__) . '/Views/countries/gambia.php';
+        break;
+
+    case 'georgia':
+        require dirname(__DIR__) . '/Views/countries/georgia.php';
+        break;
+
+    case 'germany':
+        require dirname(__DIR__) . '/Views/countries/germany.php';
+        break;
+    
+    case 'ghana':
+        require dirname(__DIR__) . '/Views/countries/ghana.php';
+        break;
+
+    case 'greece':
+        require dirname(__DIR__) . '/Views/countries/greece.php';
+        break;
+
+    case 'grenada':
+        require dirname(__DIR__) . '/Views/countries/grenada.php';
+        break;
+
+    case 'guatemala':
+        require dirname(__DIR__) . '/Views/countries/guatemala.php';
+        break;
+
+    case 'guinea':
+        require dirname(__DIR__) . '/Views/countries/guinea.php';
+        break;
+
+    case 'guinea_bissau':
+        require dirname(__DIR__) . '/Views/countries/guinea_bissau.php';
+        break;
+
+    case 'guyana':
+        require dirname(__DIR__) . '/Views/countries/guyana.php';
+        break;
+
+    case 'haiti':
+        require dirname(__DIR__) . '/Views/countries/haiti.php';
+        break;
+
+    case 'honduras':
+        require dirname(__DIR__) . '/Views/countries/honduras.php';
+        break;
+
+    case 'hungary':
+        require dirname(__DIR__) . '/Views/countries/hungary.php';
+        break;
+
+    case 'iceland':
+        require dirname(__DIR__) . '/Views/countries/iceland.php';
+        break;
+
+    case 'india':
+        require dirname(__DIR__) . '/Views/countries/india.php';
+        break;
+
+    case 'indonesia':
+        require dirname(__DIR__) . '/Views/countries/indonesia.php';
+        break;
+
+    case 'iran':
+        require dirname(__DIR__) . '/Views/countries/iran.php';
+        break;
+
+    case 'iraq':
+        require dirname(__DIR__) . '/Views/countries/iraq.php';
+        break;
+    
+    case 'ireland':
+        require dirname(__DIR__) . '/Views/countries/ireland.php';
+        break;
+
+    case 'israel':
+        require dirname(__DIR__) . '/Views/countries/israel.php';
+        break;
+
+    case 'italy':
+        require dirname(__DIR__) . '/Views/countries/italy.php';
+        break;
+
+    case 'jamaica':
+        require dirname(__DIR__) . '/Views/countries/jamaica.php';
+        break;
+
+    case 'japan':
+        require dirname(__DIR__) . '/Views/countries/japan.php';
+        break;
+
+    case 'jordan':
+        require dirname(__DIR__) . '/Views/countries/jordan.php';
+        break;
+
+    case 'kazakhstan':
+        require dirname(__DIR__) . '/Views/countries/kazakhstan.php';
+        break;
+
+    case 'kenya':
+        require dirname(__DIR__) . '/Views/countries/kenya.php';
+        break;
+
+    case 'kiribati':
+        require dirname(__DIR__) . '/Views/countries/kiribati.php';
+        break;
+
+    case 'north_korea':
+        require dirname(__DIR__) . '/Views/countries/north_korea.php';
+        break;
+
+    case 'south_korea':
+        require dirname(__DIR__) . '/Views/countries/south_korea.php';
+        break;
+
+    case 'kuwait':
+        require dirname(__DIR__) . '/Views/countries/kuwait.php';
+        break;
+
+    case 'kyrgyzstan':
+        require dirname(__DIR__) . '/Views/countries/kyrgyzstan.php';
+        break;
+
+    case 'laos':
+        require dirname(__DIR__) . '/Views/countries/laos.php';
+        break;
+
+    case 'latvia':
+        require dirname(__DIR__) . '/Views/countries/latvia.php';
+        break;
+    
+    case 'lebanon':
+        require dirname(__DIR__) . '/Views/countries/lebanon.php';
+        break;
+
+    case 'lesotho':
+        require dirname(__DIR__) . '/Views/countries/lesotho.php';
+        break;
+
+    case 'liberia':
+        require dirname(__DIR__) . '/Views/countries/liberia.php';
+        break;
+
+    case 'libya':
+        require dirname(__DIR__) . '/Views/countries/libya.php';
+        break;
+
+    case 'liechtenstein':
+        require dirname(__DIR__) . '/Views/countries/liechtenstein.php';
+        break;
+
+    case 'lithuania':
+        require dirname(__DIR__) . '/Views/countries/lithuania.php';
+        break;
+
+    case 'luxembourg':
+        require dirname(__DIR__) . '/Views/countries/luxembourg.php';
+        break;
+
+    case 'madagascar':
+        require dirname(__DIR__) . '/Views/countries/madagascar.php';
+        break;
+
+    case 'malawi':
+        require dirname(__DIR__) . '/Views/countries/malawi.php';
+        break;
+
+    case 'malaysia':
+        require dirname(__DIR__) . '/Views/countries/malaysia.php';
+        break;
+
+    case 'maldives':
+        require dirname(__DIR__) . '/Views/countries/maldives.php';
+        break;
+
+    case 'mali':
+        require dirname(__DIR__) . '/Views/countries/mali.php';
+        break;
+
+    case 'malta':
+        require dirname(__DIR__) . '/Views/countries/malta.php';
+        break;
+
+    case 'marshall_islands':
+        require dirname(__DIR__) . '/Views/countries/marshall_islands.php';
+        break;
+
+    case 'mauritania':
+        require dirname(__DIR__) . '/Views/countries/mauritania.php';
+        break;
+    
+    case 'mauritius':
+        require dirname(__DIR__) . '/Views/countries/mauritius.php';
+        break;
+
+    case 'mexico':
+        require dirname(__DIR__) . '/Views/countries/mexico.php';
+        break;
+
+    case 'micronesia':
+        require dirname(__DIR__) . '/Views/countries/micronesia.php';
+        break;
+
+    case 'moldova':
+        require dirname(__DIR__) . '/Views/countries/moldova.php';
+        break;
+
+    case 'monaco':
+        require dirname(__DIR__) . '/Views/countries/monaco.php';
+        break;
+
+    case 'mongolia':
+        require dirname(__DIR__) . '/Views/countries/mongolia.php';
+        break;
+
+    case 'montenegro':
+        require dirname(__DIR__) . '/Views/countries/montenegro.php';
+        break;
+
+    case 'morocco':
+        require dirname(__DIR__) . '/Views/countries/morocco.php';
+        break;
+
+    case 'mozambique':
+        require dirname(__DIR__) . '/Views/countries/mozambique.php';
+        break;
+
+    case 'namibia':
+        require dirname(__DIR__) . '/Views/countries/namibia.php';
+        break;
+
+    case 'nauru':
+        require dirname(__DIR__) . '/Views/countries/nauru.php';
+        break;
+
+    case 'nepal':
+        require dirname(__DIR__) . '/Views/countries/nepal.php';
+        break;
+
+    case 'netherlands':
+        require dirname(__DIR__) . '/Views/countries/netherlands.php';
+        break;
+
+    case 'new_zealand':
+        require dirname(__DIR__) . '/Views/countries/new_zealand.php';
+        break;
+
+    case 'nicaragua':
+        require dirname(__DIR__) . '/Views/countries/nicaragua.php';
+        break;
+    
+    case 'niger':
+        require dirname(__DIR__) . '/Views/countries/niger.php';
+        break;
+
+    case 'nigeria':
+        require dirname(__DIR__) . '/Views/countries/nigeria.php';
+        break;
+
+    case 'north_macedonia':
+        require dirname(__DIR__) . '/Views/countries/north_macedonia.php';
+        break;
+
+    case 'norway':
+        require dirname(__DIR__) . '/Views/countries/norway.php';
+        break;
+
+    case 'oman':
+        require dirname(__DIR__) . '/Views/countries/oman.php';
+        break;
+
+    case 'pakistan':
+        require dirname(__DIR__) . '/Views/countries/pakistan.php';
+        break;
+
+    case 'palau':
+        require dirname(__DIR__) . '/Views/countries/palau.php';
+        break;
+
+    case 'panama':
+        require dirname(__DIR__) . '/Views/countries/panama.php';
+        break;
+
+    case 'papua_new_guinea':
+        require dirname(__DIR__) . '/Views/countries/papua_new_guinea.php';
+        break;
+
+    case 'paraguay':
+        require dirname(__DIR__) . '/Views/countries/paraguay.php';
+        break;
+
+    case 'peru':
+        require dirname(__DIR__) . '/Views/countries/peru.php';
+        break;
+
+    case 'philippines':
+        require dirname(__DIR__) . '/Views/countries/philippines.php';
+        break;
+
+    case 'poland':
+        require dirname(__DIR__) . '/Views/countries/poland.php';
+        break;
+
+    case 'portugal':
+        require dirname(__DIR__) . '/Views/countries/portugal.php';
+        break;
+
+    case 'qatar':
+        require dirname(__DIR__) . '/Views/countries/qatar.php';
+        break;
+
+    case 'romania':
+        require dirname(__DIR__) . '/Views/countries/romania.php';
+        break;
+
+    case 'russia':
+        require dirname(__DIR__) . '/Views/countries/russia.php';
+        break;
+
+    case 'rwanda':
+        require dirname(__DIR__) . '/Views/countries/rwanda.php';
+        break;
+
+    case 'sao_tome_and_principe':
+        require dirname(__DIR__) . '/Views/countries/sao_tome_and_principe.php';
+        break;
+
+    case 'saudi_arabia':
+        require dirname(__DIR__) . '/Views/countries/saudi_arabia.php';
+        break;
+
+    case 'senegal':
+        require dirname(__DIR__) . '/Views/countries/senegal.php';
+        break;
+
+    case 'serbia':
+        require dirname(__DIR__) . '/Views/countries/serbia.php';
+        break;
+
+    case 'seychelles':
+        require dirname(__DIR__) . '/Views/countries/seychelles.php';
+        break;
+
+    case 'sierra_leone':
+        require dirname(__DIR__) . '/Views/countries/sierra_leone.php';
+        break;
+
+    case 'singapore':
+        require dirname(__DIR__) . '/Views/countries/singapore.php';
+        break;
+
+    case 'slovakia':
+        require dirname(__DIR__) . '/Views/countries/slovakia.php';
+        break;
+
+    case 'slovenia':
+        require dirname(__DIR__) . '/Views/countries/slovenia.php';
+        break;
+
+    case 'solomon_islands':
+        require dirname(__DIR__) . '/Views/countries/solomon_islands.php';
+        break;
+
+    case 'somalia':
+        require dirname(__DIR__) . '/Views/countries/somalia.php';
+        break;
+
+    case 'south_africa':
+        require dirname(__DIR__) . '/Views/countries/south_africa.php';
+        break;
+
+    case 'south_sudan':
+        require dirname(__DIR__) . '/Views/countries/south_sudan.php';
+        break;
+
+    case 'spain':
+        require dirname(__DIR__) . '/Views/countries/spain.php';
+        break;
+
+    case 'sri_lanka':
+        require dirname(__DIR__) . '/Views/countries/sri_lanka.php';
+        break;
+
+    case 'sudan':
+        require dirname(__DIR__) . '/Views/countries/sudan.php';
+        break;
+
+    case 'suriname':
+        require dirname(__DIR__) . '/Views/countries/suriname.php';
+        break;
+
+    case 'sweden':
+        require dirname(__DIR__) . '/Views/countries/sweden.php';
+        break;
+
+    case 'switzerland':
+        require dirname(__DIR__) . '/Views/countries/switzerland.php';
+        break;
+
+    case 'tajikistan':
+        require dirname(__DIR__) . '/Views/countries/tajikistan.php';
+        break;
+
+    case 'tanzania':
+        require dirname(__DIR__) . '/Views/countries/tanzania.php';
+        break;
+
+    case 'thailand':
+        require dirname(__DIR__) . '/Views/countries/thailand.php';
+        break;
+
+    case 'togo':
+        require dirname(__DIR__) . '/Views/countries/togo.php';
+        break;
+
+    case 'tonga':
+        require dirname(__DIR__) . '/Views/countries/tonga.php';
+        break;
+
+    case 'trinidad_and_tobago':
+        require dirname(__DIR__) . '/Views/countries/trinidad_and_tobago.php';
+        break;
+
+    case 'tunisia':
+        require dirname(__DIR__) . '/Views/countries/tunisia.php';
+        break;
+
+    case 'turkey':
+        require dirname(__DIR__) . '/Views/countries/turkey.php';
+        break;
+
+    case 'turkmenistan':
+        require dirname(__DIR__) . '/Views/countries/turkmenistan.php';
+        break;
+
+    case 'tuvalu':
+        require dirname(__DIR__) . '/Views/countries/tuvalu.php';
+        break;
+
+    case 'uganda':
+        require dirname(__DIR__) . '/Views/countries/uganda.php';
+        break;
+
+    case 'ukraine':
+        require dirname(__DIR__) . '/Views/countries/ukraine.php';
+        break;
+
+    case 'united_arab_emirates':
+        require dirname(__DIR__) . '/Views/countries/united_arab_emirates.php';
+        break;
+
+    case 'united_kingdom':
+        require dirname(__DIR__) . '/Views/countries/united_kingdom.php';
+        break;
+
+    case 'united_states':
+        require dirname(__DIR__) . '/Views/countries/united_states.php';
+        break;
+
+    case 'uruguay':
+        require dirname(__DIR__) . '/Views/countries/uruguay.php';
+        break;
+
+    case 'uzbekistan':
+        require dirname(__DIR__) . '/Views/countries/uzbekistan.php';
+        break;
+
+    case 'vanuatu':
+        require dirname(__DIR__) . '/Views/countries/vanuatu.php';
+        break;
+
+    case 'vatican_city':
+        require dirname(__DIR__) . '/Views/countries/vatican_city.php';
+        break;
+
+    case 'venezuela':
+        require dirname(__DIR__) . '/Views/countries/venezuela.php';
+        break;
+
+    case 'vietnam':
+        require dirname(__DIR__) . '/Views/countries/vietnam.php';
+        break;
+
+    case 'wales':
+        require dirname(__DIR__) . '/Views/countries/wales.php';
+        break;
+
+    case 'yemen':
+        require dirname(__DIR__) . '/Views/countries/yemen.php';
+        break;
+
+    case 'zambia':
+        require dirname(__DIR__) . '/Views/countries/zambia.php';
+        break;
+
+    case 'zimbabwe':
+        require dirname(__DIR__) . '/Views/countries/zimbabwe.php';
+        break;
+
+    case 'getafghanistandata':
+        require dirname(__DIR__) . '/Models/world/getafghanistandata.php';
+        break;
+
+    case 'getalbaniadata':
+        require dirname(__DIR__) . '/Models/world/getalbaniadata.php';
+        break;
+
+    case 'getalgeriadata':
+        require dirname(__DIR__) . '/Models/world/getalgeriadata.php';
+        break;
+
+    case 'getandorradata':
+        require dirname(__DIR__) . '/Models/world/getandorradata.php';
+        break;
+
+    case 'getangoladata':
+        require dirname(__DIR__) . '/Models/world/getangoladata.php';
+        break;
+
+    case 'getantiguaandbarbudadata':
+        require dirname(__DIR__) . '/Models/world/getantiguaandbarbudadata.php';
+        break;
+
+    case 'getargentinadata':
+        require dirname(__DIR__) . '/Models/world/getargentinadata.php';
+        break;
+
+    case 'getarmeniadata':
+        require dirname(__DIR__) . '/Models/world/getarmeniadata.php';
+        break;
+
+    case 'getaustraliadata':
+        require dirname(__DIR__) . '/Models/world/getaustraliadata.php';
+        break;
+
+    case 'getaustriadata':
+        require dirname(__DIR__) . '/Models/world/getaustriadata.php';
+        break;
+
+    case 'getazerbaijandata':
+        require dirname(__DIR__) . '/Models/world/getazerbaijandata.php';
+        break;
+
+    case 'getbahamasdata':
+        require dirname(__DIR__) . '/Models/world/getbahamasdata.php';
+        break;
+
+    case 'getbahraindata':
+        require dirname(__DIR__) . '/Models/world/getbahraindata.php';
+        break;
+
+    case 'getbangladeshdata':
+        require dirname(__DIR__) . '/Models/world/getbangladeshdata.php';
+        break;
+
+    case 'getbarbadosdata':
+        require dirname(__DIR__) . '/Models/world/getbarbadosdata.php';
+        break;
+
+    case 'getbelarusdata':
+        require dirname(__DIR__) . '/Models/world/getbelarusdata.php';
+        break;
+
+    case 'getbelgiumdata':
+        require dirname(__DIR__) . '/Models/world/getbelgiumdata.php';
+        break;
+
+    case 'getbelizedata':
+        require dirname(__DIR__) . '/Models/world/getbelizedata.php';
+        break;
+
+    case 'getbenindata':
+        require dirname(__DIR__) . '/Models/world/getbenindata.php';
+        break;
+
+    case 'getbhutandata':
+        require dirname(__DIR__) . '/Models/world/getbhutandata.php';
+        break;
+
+    case 'getboliviadata':
+        require dirname(__DIR__) . '/Models/world/getboliviadata.php';
+        break;
+
+    case 'getbosniaandherzegovinadata':
+        require dirname(__DIR__) . '/Models/world/getbosniaandherzegovinadata.php';
+        break;
+
+    case 'getbotswanadata':
+        require dirname(__DIR__) . '/Models/world/getbotswanadata.php';
+        break;
+
+    case 'getbrazildata':
+        require dirname(__DIR__) . '/Models/world/getbrazildata.php';
+        break;
+
+    case 'getbruneidata':
+        require dirname(__DIR__) . '/Models/world/getbruneidata.php';
+        break;
+
+    case 'getbulgariadata':
+        require dirname(__DIR__) . '/Models/world/getbulgariadata.php';
+        break;
+
+    case 'getburkinafasodata':
+        require dirname(__DIR__) . '/Models/world/getburkinafasodata.php';
+        break;
+
+    case 'getburundidata':
+        require dirname(__DIR__) . '/Models/world/getburundidata.php';
+        break;
+
+    case 'getcaboverdedata':
+        require dirname(__DIR__) . '/Models/world/getcaboverdedata.php';
+        break;
+
+    case 'getcambodiadata':
+        require dirname(__DIR__) . '/Models/world/getcambodiadata.php';
+        break;
+
+    case 'getcameroondata':
+        require dirname(__DIR__) . '/Models/world/getcameroondata.php';
+        break;
+
+    case 'getcanadadata':
+        require dirname(__DIR__) . '/Models/world/getcanadadata.php';
+        break;
+
+    case 'getcentralafricanrepublicdata':
+        require dirname(__DIR__) . '/Models/world/getcentralafricanrepublicdata.php';
+        break;
+
+    case 'getchaddata':
+        require dirname(__DIR__) . '/Models/world/getchaddata.php';
+        break;
+
+    case 'getchiledata':
+        require dirname(__DIR__) . '/Models/world/getchiledata.php';
+        break;
+
+    case 'getchinadata':
+        require dirname(__DIR__) . '/Models/world/getchinadata.php';
+        break;
+
+    case 'getcolombiadata':
+        require dirname(__DIR__) . '/Models/world/getcolombiadata.php';
+        break;
+
+    case 'getcomorosdata':
+        require dirname(__DIR__) . '/Models/world/getcomorosdata.php';
+        break;
+
+    case 'getcongo(congo-brazzaville)data':
+        require dirname(__DIR__) . '/Models/world/getcongo(congo-brazzaville)data.php';
+        break;
+
+    case 'getcongo_democraticrepublicofthecongokinshasadata':
+        require dirname(__DIR__) . '/Models/world/getcongo_democraticrepublicofthecongokinshasadata.php';
+        break;
+
+    case 'getcostaricadata':
+        require dirname(__DIR__) . '/Models/world/getcostaricadata.php';
+        break;
+
+    case 'getcroatiadata':
+        require dirname(__DIR__) . '/Models/world/getcroatiadata.php';
+        break;
+
+    case 'getcubadata':
+        require dirname(__DIR__) . '/Models/world/getcubadata.php';
+        break;
+
+    case 'getcyprusdata':
+        require dirname(__DIR__) . '/Models/world/getcyprusdata.php';
+        break;
+
+    case 'getczechiadata':
+        require dirname(__DIR__) . '/Models/world/getczechiadata.php';
+        break;
+
+    case 'getdenmarkdata':
+        require dirname(__DIR__) . '/Models/world/getdenmarkdata.php';
+        break;
+
+    case 'getdjiboutidata':
+        require dirname(__DIR__) . '/Models/world/getdjiboutidata.php';
+        break;
+
+    case 'getdominicadata':
+        require dirname(__DIR__) . '/Models/world/getdominicadata.php';
+        break;
+
+    case 'getdominicanrepublicdata':
+        require dirname(__DIR__) . '/Models/world/getdominicanrepublicdata.php';
+        break;
+
+    case 'getecuadordata':
+        require dirname(__DIR__) . '/Models/world/getecuadordata.php';
+        break;
+
+    case 'getegyptdata':
+        require dirname(__DIR__) . '/Models/world/getegyptdata.php';
+        break;
+
+    case 'getelsalvadordata':
+        require dirname(__DIR__) . '/Models/world/getelsalvadordata.php';
+        break;
+
+    case 'getequatorialguineadata':
+        require dirname(__DIR__) . '/Models/world/getequatorialguineadata.php';
+        break;
+
+    case 'geteritreadata':
+        require dirname(__DIR__) . '/Models/world/geteritreadata.php';
+        break;
+
+    case 'getestoniadata':
+        require dirname(__DIR__) . '/Models/world/getestoniadata.php';
+        break;
+
+    case 'geteswatinidata':
+        require dirname(__DIR__) . '/Models/world/geteswatinidata.php';
+        break;
+
+    case 'getethiopiadata':
+        require dirname(__DIR__) . '/Models/world/getethiopiadata.php';
+        break;
+
+    case 'getfijidata':
+        require dirname(__DIR__) . '/Models/world/getfijidata.php';
+        break;
+
+    case 'getfinlanddata':
+        require dirname(__DIR__) . '/Models/world/getfinlanddata.php';
+        break;
+
+    case 'getfrancedata':
+        require dirname(__DIR__) . '/Models/world/getfrancedata.php';
+        break;
+
+    case 'getgabondata':
+        require dirname(__DIR__) . '/Models/world/getgabondata.php';
+        break;
+
+    case 'getgambiadata':
+        require dirname(__DIR__) . '/Models/world/getgambiadata.php';
+        break;
+
+    case 'getgeorgiadata':
+        require dirname(__DIR__) . '/Models/world/getgeorgiadata.php';
+        break;
+
+    case 'getgermanydata':
+        require dirname(__DIR__) . '/Models/world/getgermanydata.php';
+        break;
+
+    case 'getghanadata':
+        require dirname(__DIR__) . '/Models/world/getghanadata.php';
+        break;
+
+    case 'getgreecedata':
+        require dirname(__DIR__) . '/Models/world/getgreecedata.php';
+        break;
+
+    case 'getgrenadadata':
+        require dirname(__DIR__) . '/Models/world/getgrenadadata.php';
+        break;
+
+    case 'getguatemaladata':
+        require dirname(__DIR__) . '/Models/world/getguatemaladata.php';
+        break;
+
+    case 'getguineadata':
+        require dirname(__DIR__) . '/Models/world/getguineadata.php';
+        break;
+
+    case 'getguinea-bissaudata':
+        require dirname(__DIR__) . '/Models/world/getguinea-bissaudata.php';
+        break;
+
+    case 'getguyanadata':
+        require dirname(__DIR__) . '/Models/world/getguyanadata.php';
+        break;
+
+    case 'gethaitidata':
+        require dirname(__DIR__) . '/Models/world/gethaitidata.php';
+        break;
+
+    case 'gethondurasdata':
+        require dirname(__DIR__) . '/Models/world/gethondurasdata.php';
+        break;
+
+    case 'gethungarydata':
+        require dirname(__DIR__) . '/Models/world/gethungarydata.php';
+        break;
+
+    case 'geticelanddata':
+        require dirname(__DIR__) . '/Models/world/geticelanddata.php';
+        break;
+
+    case 'getindiadata':
+        require dirname(__DIR__) . '/Models/world/getindiadata.php';
+        break;
+
+    case 'getindonesiadata':
+        require dirname(__DIR__) . '/Models/world/getindonesiadata.php';
+        break;
+
+    case 'getirandata':
+        require dirname(__DIR__) . '/Models/world/getirandata.php';
+        break;
+
+    case 'getiraqdata':
+        require dirname(__DIR__) . '/Models/world/getiraqdata.php';
+        break;
+
+    case 'getirelanddata':
+        require dirname(__DIR__) . '/Models/world/getirelanddata.php';
+        break;
+
+    case 'getisraeldata':
+        require dirname(__DIR__) . '/Models/world/getisraeldata.php';
+        break;
+
+    case 'getitalydata':
+        require dirname(__DIR__) . '/Models/world/getitalydata.php';
+        break;
+
+    case 'getjamaicadata':
+        require dirname(__DIR__) . '/Models/world/getjamaicadata.php';
+        break;
+
+    case 'getjapandata':
+        require dirname(__DIR__) . '/Models/world/getjapandata.php';
+        break;
+
+    case 'getjordandata':
+        require dirname(__DIR__) . '/Models/world/getjordandata.php';
+        break;
+
+    case 'getkazakhstandata':
+        require dirname(__DIR__) . '/Models/world/getkazakhstandata.php';
+        break;
+
+    case 'getkenyadata':
+        require dirname(__DIR__) . '/Models/world/getkenyadata.php';
+        break;
+
+    case 'getkiribatidata':
+        require dirname(__DIR__) . '/Models/world/getkiribatidata.php';
+        break;
+
+    case 'getnorthkoreadata':
+        require dirname(__DIR__) . '/Models/world/getnorthkoreadata.php';
+        break;
+
+    case 'getsouthkoreadata':
+        require dirname(__DIR__) . '/Models/world/getsouthkoreadata.php';
+        break;
+
+    case 'getkuwaitdata':
+        require dirname(__DIR__) . '/Models/world/getkuwaitdata.php';
+        break;
+
+    case 'getkyrgyzstandata':
+        require dirname(__DIR__) . '/Models/world/getkyrgyzstandata.php';
+        break;
+
+    case 'getlaosdata':
+        require dirname(__DIR__) . '/Models/world/getlaosdata.php';
+        break;
+
+    case 'getlatviadata':
+        require dirname(__DIR__) . '/Models/world/getlatviadata.php';
+        break;
+
+    case 'getlebanondata':
+        require dirname(__DIR__) . '/Models/world/getlebanondata.php';
+        break;
+
+    case 'getlesothodata':
+        require dirname(__DIR__) . '/Models/world/getlesothodata.php';
+        break;
+
+    case 'getliberiadata':
+        require dirname(__DIR__) . '/Models/world/getliberiadata.php';
+        break;
+
+    case 'getlibyadata':
+        require dirname(__DIR__) . '/Models/world/getlibyadata.php';
+        break;
+
+    case 'getliechtensteindata':
+        require dirname(__DIR__) . '/Models/world/getliechtensteindata.php';
+        break;
+
+    case 'getlithuaniadata':
+        require dirname(__DIR__) . '/Models/world/getlithuaniadata.php';
+        break;
+
+    case 'getluxembourgdata':
+        require dirname(__DIR__) . '/Models/world/getluxembourgdata.php';
+        break;
+
+    case 'getmadagascardata':
+        require dirname(__DIR__) . '/Models/world/getmadagascardata.php';
+        break;
+
+    case 'getmalawidata':
+        require dirname(__DIR__) . '/Models/world/getmalawidata.php';
+        break;
+
+    case 'getmalaysiadata':
+        require dirname(__DIR__) . '/Models/world/getmalaysiadata.php';
+        break;
+
+    case 'getmaldivesdata':
+        require dirname(__DIR__) . '/Models/world/getmaldivesdata.php';
+        break;
+
+    case 'getmalidata':
+        require dirname(__DIR__) . '/Models/world/getmalidata.php';
+        break;
+
+    case 'getmaltadata':
+        require dirname(__DIR__) . '/Models/world/getmaltadata.php';
+        break;
+
+    case 'getmarshallislandsdata':
+        require dirname(__DIR__) . '/Models/world/getmarshallislandsdata.php';
+        break;
+
+    case 'getmauritaniadata':
+        require dirname(__DIR__) . '/Models/world/getmauritaniadata.php';
+        break;
+
+    case 'getmauritiusdata':
+        require dirname(__DIR__) . '/Models/world/getmauritiusdata.php';
+        break;
+
+    case 'getmexicodata':
+        require dirname(__DIR__) . '/Models/world/getmexicodata.php';
+        break;
+
+    case 'getmicronesiadata':
+        require dirname(__DIR__) . '/Models/world/getmicronesiadata.php';
+        break;
+
+    case 'getmoldovadata':
+        require dirname(__DIR__) . '/Models/world/getmoldovadata.php';
+        break;
+
+    case 'getmonacodata':
+        require dirname(__DIR__) . '/Models/world/getmonacodata.php';
+        break;
+
+    case 'getmongoliadata':
+        require dirname(__DIR__) . '/Models/world/getmongoliadata.php';
+        break;
+
+    case 'getmontenegrodata':
+        require dirname(__DIR__) . '/Models/world/getmontenegrodata.php';
+        break;
+
+    case 'getmoroccodata':
+        require dirname(__DIR__) . '/Models/world/getmoroccodata.php';
+        break;
+
+    case 'getmozambiquedata':
+        require dirname(__DIR__) . '/Models/world/getmozambiquedata.php';
+        break;
+
+    case 'getnamibiadata':
+        require dirname(__DIR__) . '/Models/world/getnamibiadata.php';
+        break;
+
+    case 'getnaurudata':
+        require dirname(__DIR__) . '/Models/world/getnaurudata.php';
+        break;
+
+    case 'getnepaldata':
+        require dirname(__DIR__) . '/Models/world/getnepaldata.php';
+        break;
+
+    case 'getnetherlandsdata':
+        require dirname(__DIR__) . '/Models/world/getnetherlandsdata.php';
+        break;
+
+    case 'getnewzealanddata':
+        require dirname(__DIR__) . '/Models/world/getnewzealanddata.php';
+        break;
+
+    case 'getnicaraguadata':
+        require dirname(__DIR__) . '/Models/world/getnicaraguadata.php';
+        break;
+
+    case 'getnigerdata':
+        require dirname(__DIR__) . '/Models/world/getnigerdata.php';
+        break;
+
+    case 'getnigeriadata':
+        require dirname(__DIR__) . '/Models/world/getnigeriadata.php';
+        break;
+
+    case 'getnorthmacedoniadata':
+        require dirname(__DIR__) . '/Models/world/getnorthmacedoniadata.php';
+        break;
+
+    case 'getnorwaydata':
+        require dirname(__DIR__) . '/Models/world/getnorwaydata.php';
+        break;
+
+    case 'getomandata':
+        require dirname(__DIR__) . '/Models/world/getomandata.php';
+        break;
+
+    case 'getpakistandata':
+        require dirname(__DIR__) . '/Models/world/getpakistandata.php';
+        break;
+
+    case 'getpalaudata':
+        require dirname(__DIR__) . '/Models/world/getpalaudata.php';
+        break;
+
+    case 'getpanamadata':
+        require dirname(__DIR__) . '/Models/world/getpanamadata.php';
+        break;
+
+    case 'getpapuanewguineadata':
+        require dirname(__DIR__) . '/Models/world/getpapuanewguineadata.php';
+        break;
+
+    case 'getparaguaydata':
+        require dirname(__DIR__) . '/Models/world/getparaguaydata.php';
+        break;
+
+    case 'getperudata':
+        require dirname(__DIR__) . '/Models/world/getperudata.php';
+        break;
+
+    case 'getphilippinesdata':
+        require dirname(__DIR__) . '/Models/world/getphilippinesdata.php';
+        break;
+
+    case 'getpolanddata':
+        require dirname(__DIR__) . '/Models/world/getpolanddata.php';
+        break;
+
+    case 'getportugaldata':
+        require dirname(__DIR__) . '/Models/world/getportugaldata.php';
+        break;
+
+    case 'getqatardata':
+        require dirname(__DIR__) . '/Models/world/getqatardata.php';
+        break;
+
+    case 'getromaniadata':
+        require dirname(__DIR__) . '/Models/world/getromaniadata.php';
+        break;
+
+    case 'getrussiadata':
+        require dirname(__DIR__) . '/Models/world/getrussiadata.php';
+        break;
+
+    case 'getrwandadata':
+        require dirname(__DIR__) . '/Models/world/getrwandadata.php';
+        break;
+
+    case 'getsaotomeandprincipedata':
+        require dirname(__DIR__) . '/Models/world/getsaotomeandprincipedata.php';
+        break;
+
+    case 'getsaudiarabiadata':
+        require dirname(__DIR__) . '/Models/world/getsaudiarabiadata.php';
+        break;
+
+    case 'getsenegaldata':
+        require dirname(__DIR__) . '/Models/world/getsenegaldata.php';
+        break;
+
+    case 'getserbiadata':
+        require dirname(__DIR__) . '/Models/world/getserbiadata.php';
+        break;
+
+    case 'getseychellesdata':
+        require dirname(__DIR__) . '/Models/world/getseychellesdata.php';
+        break;
+
+    case 'getsierraleonedata':
+        require dirname(__DIR__) . '/Models/world/getsierraleonedata.php';
+        break;
+
+    case 'getsingaporedata':
+        require dirname(__DIR__) . '/Models/world/getsingaporedata.php';
+        break;
+
+    case 'getslovakiadata':
+        require dirname(__DIR__) . '/Models/world/getslovakiadata.php';
+        break;
+
+    case 'getsloveniadata':
+        require dirname(__DIR__) . '/Models/world/getsloveniadata.php';
+        break;
+
+    case 'getsolomonislandsdata':
+        require dirname(__DIR__) . '/Models/world/getsolomonislandsdata.php';
+        break;
+
+    case 'getsomaliadata':
+        require dirname(__DIR__) . '/Models/world/getsomaliadata.php';
+        break;
+
+    case 'getsouthafricadata':
+        require dirname(__DIR__) . '/Models/world/getsouthafricadata.php';
+        break;
+
+    case 'getsouthsudandata':
+        require dirname(__DIR__) . '/Models/world/getsouthsudandata.php';
+        break;
+
+    case 'getspaindata':
+        require dirname(__DIR__) . '/Models/world/getspaindata.php';
+        break;
+
+    case 'getsrilankadata':
+        require dirname(__DIR__) . '/Models/world/getsrilankadata.php';
+        break;
+
+    case 'getsudandata':
+        require dirname(__DIR__) . '/Models/world/getsudandata.php';
+        break;
+
+    case 'getsurinamedata':
+        require dirname(__DIR__) . '/Models/world/getsurinamedata.php';
+        break;
+
+    case 'getswedendata':
+        require dirname(__DIR__) . '/Models/world/getswedendata.php';
+        break;
+
+    case 'getswitzerlanddata':
+        require dirname(__DIR__) . '/Models/world/getswitzerlanddata.php';
+        break;
+
+    case 'gettajikistandata':
+        require dirname(__DIR__) . '/Models/world/gettajikistandata.php';
+        break;
+
+    case 'gettanzaniadata':
+        require dirname(__DIR__) . '/Models/world/gettanzaniadata.php';
+        break;
+
+    case 'getthailanddata':
+        require dirname(__DIR__) . '/Models/world/getthailanddata.php';
+        break;
+
+    case 'gettogodata':
+        require dirname(__DIR__) . '/Models/world/gettogodata.php';
+        break;
+
+    case 'gettongadata':
+        require dirname(__DIR__) . '/Models/world/gettongadata.php';
+        break;
+
+    case 'gettrinidadandtobagodata':
+        require dirname(__DIR__) . '/Models/world/gettrinidadandtobagodata.php';
+        break;
+
+    case 'gettunisiadata':
+        require dirname(__DIR__) . '/Models/world/gettunisiadata.php';
+        break;
+
+    case 'getturkeydata':
+        require dirname(__DIR__) . '/Models/world/getturkeydata.php';
+        break;
+
+    case 'getturkmenistandata':
+        require dirname(__DIR__) . '/Models/world/getturkmenistandata.php';
+        break;
+
+    case 'gettuvaludata':
+        require dirname(__DIR__) . '/Models/world/gettuvaludata.php';
+        break;
+
+    case 'getugandadata':
+        require dirname(__DIR__) . '/Models/world/getugandadata.php';
+        break;
+
+    case 'getukrainedata':
+        require dirname(__DIR__) . '/Models/world/getukrainedata.php';
+        break;
+
+    case 'getunitedarabemiratesdata':
+        require dirname(__DIR__) . '/Models/world/getunitedarabemiratesdata.php';
+        break;
+
+    case 'getunitedkingdomdata':
+        require dirname(__DIR__) . '/Models/world/getunitedkingdomdata.php';
+        break;
+
+    case 'getunitedstatesdata':
+        require dirname(__DIR__) . '/Models/world/getunitedstatesdata.php';
+        break;
+
+    case 'geturuguaydata':
+        require dirname(__DIR__) . '/Models/world/geturuguaydata.php';
+        break;
+
+    case 'getuzbekistandata':
+        require dirname(__DIR__) . '/Models/world/getuzbekistandata.php';
+        break;
+
+    case 'getvanuatudata':
+        require dirname(__DIR__) . '/Models/world/getvanuatudata.php';
+        break;
+
+    case 'getvaticancitydata':
+        require dirname(__DIR__) . '/Models/world/getvaticancitydata.php';
+        break;
+
+    case 'getvenezueladata':
+        require dirname(__DIR__) . '/Models/world/getvenezueladata.php';
+        break;
+
+    case 'getvietnamdata':
+        require dirname(__DIR__) . '/Models/world/getvietnamdata.php';
+        break;
+
+    case 'getwalesdata':
+        require dirname(__DIR__) . '/Models/world/getwalesdata.php';
+        break;
+
+    case 'getyemendata':
+        require dirname(__DIR__) . '/Models/world/getyemendata.php';
+        break;
+
+    case 'getzambiadata':
+        require dirname(__DIR__) . '/Models/world/getzambiadata.php';
+        break;
+
+    case 'getzimbabwedata':
+        require dirname(__DIR__) . '/Models/world/getzimbabwedata.php';
+        break;
+
+    default:
+        http_response_code(404);
+        require dirname(__DIR__) . '/Views/404.php';
+        break;
+}
+?>

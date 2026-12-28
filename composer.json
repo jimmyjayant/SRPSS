@@ -5,6 +5,9 @@
         }
     },
     "require": {
-        "cboden/ratchet": "^0.4.4"
+        "cboden/ratchet": "^0.4.4",
+        "guzzlehttp/psr7": "^2.13",
+        "league/route": "^7.0",
+        "httpsoft/http-emitter": "^1.1"
     }
 }

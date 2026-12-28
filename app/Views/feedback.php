@@ -1,14 +1,14 @@
 <?php
-    require 'sessionstart.php';
+    // require 'sessionstart.php';
     try
     {
-        if(!file_exists('../app/Models/checkcookie.php'))
+        if(!file_exists(dirname(__DIR__, 2) . '/Models/checkcookie.php'))
         {
             throw new Exception("checkcookie.php is missing.");
         }
         else
         {
-            require '../app/Models/checkcookie.php';
+            require dirname(__DIR__, 2) . '/Models/checkcookie.php';
         }
     }
     catch(Exception $e)
@@ -107,30 +107,24 @@
             <?php
                 if(($_SERVER["REQUEST_METHOD"] == "POST") && (isset($_POST["feedback_submit"]))) 
                 {
-                    function test_input($data) 
-                    {
-                        $data = trim($data);
-                        $data = stripslashes($data);
-                        $data = htmlspecialchars($data);
-                        return $data;
-                    }
+                    require_once dirname(__DIR__) . '/Helpers/testInput.php';
 
-                    $name = test_input($_POST['name']);
-                    $subject = test_input($_POST['subject']);
-                    $mobile = test_input($_POST['mobile']);
-                    $email = test_input($_POST['email']);
-                    $message = test_input($_POST['message']);    
+                    $name = testInput($_POST['name']);
+                    $subject = testInput($_POST['subject']);
+                    $mobile = testInput($_POST['mobile']);
+                    $email = testInput($_POST['email']);
+                    $message = testInput($_POST['message']);    
 
                     // Connect to 'srpss' database and input necessary form information to 'feedback' table using MySQLi Object-Oriented method:- 
                     try
                     {
-                        if(!file_exists('../app/Config/srpss_database_connection.php'))
+                        if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                         {
                             throw new Exception('srpss_database_connection.php is missing.');
                         }
                         else
                         {
-                            require '../app/Config/srpss_database_connection.php';
+                            require dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                             if(isset($error))
                             {
                                 echo "<script>alert($error);</script>";

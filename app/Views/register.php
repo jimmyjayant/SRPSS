@@ -1,5 +1,5 @@
 <?php 
-    require 'sessionstart.php';
+    // require 'sessionstart.php';
 
     // Access Denied for Web page DIRECT ACCESS 
     if(isset($_SESSION['username']))
@@ -18,26 +18,20 @@
     {
         if(isset($_SESSION['csrf_token'], $_POST['csrf_token']) && ($_SESSION['csrf_token'] === $_POST['csrf_token']))
         {
-            function test_input($data) 
-            {
-                $data = trim($data);
-                $data = stripslashes($data);
-                $data = htmlspecialchars($data);
-                return $data;
-            }
+            require_once dirname(__DIR__). '/Helpers/testInput.php';
 
-            $firstname = test_input($_POST['firstname']);
-            $lastname = test_input($_POST['lastname']);
-            $gender = test_input($_POST['gender']);
-            $date = test_input($_POST['date']);
-            $address = test_input($_POST['address']);
-            $mobile = test_input($_POST['mobile']);
-            $email = test_input($_POST['email']);
-            $category = test_input($_POST['category']);
-            $twitter = test_input($_POST['twitter']);
-            $facebook = test_input($_POST['facebook']);
-            $linkedin = test_input($_POST['linkedin']);
-            $user_password = test_input($_POST['password']);
+            $firstname = testInput($_POST['firstname']);
+            $lastname = testInput($_POST['lastname']);
+            $gender = testInput($_POST['gender']);
+            $date = testInput($_POST['date']);
+            $address = testInput($_POST['address']);
+            $mobile = testInput($_POST['mobile']);
+            $email = testInput($_POST['email']);
+            $category = testInput($_POST['category']);
+            $twitter = testInput($_POST['twitter']);
+            $facebook = testInput($_POST['facebook']);
+            $linkedin = testInput($_POST['linkedin']);
+            $user_password = testInput($_POST['password']);
         
             if(strlen($user_password) < 5)
             {
@@ -52,13 +46,13 @@
 
             try
             {
-                if(!file_exists('../app/Config/srpss_database_connection.php'))
+                if(!file_exists(dirname(__DIR__) . '/Database/srpss_database_connection.php'))
                 {
                     throw new Exception('srpss_database_connection.php is missing!');
                 }
                 else
                 {
-                    require '../app/Config/srpss_database_connection.php';
+                    require dirname(__DIR__) . '/Database/srpss_database_connection.php';
                     if(isset($error))
                     {
                         echo "<script>alert('{$error}');</script>";

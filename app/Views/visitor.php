@@ -2,13 +2,13 @@
     // track visitors of the website
     try
     {
-        if(!file_exists('../app/Config/srpss_database_connection.php'))
+        if(!file_exists(dirname(__DIR__) . '/Database/srpss_database_connection.php'))
         {
             throw new Exception('srpss_database_connection.php is missing.');
         }
         else
         {
-            require '../app/Config/srpss_database_connection.php';
+            require dirname(__DIR__) . '/Database/srpss_database_connection.php';
             if(isset($error))
             {
                 echo "<script>console.log('error variable is set.');</script>";

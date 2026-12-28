@@ -5,7 +5,7 @@
     $pdf = htmlspecialchars($_GET['pdf']);
     
     // Location of pdf file on the server
-    $filepath = "./researchpapers/" . $pdf;
+    $filepath = dirname(__DIR__, 2) . "writable/uploads/researchpapers/" . $pdf;
 
 
     // Header content type
