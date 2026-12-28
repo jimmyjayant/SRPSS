@@ -1,14 +1,14 @@
 <?php
-    require 'sessionstart.php';
+    // // require 'sessionstart.php';
     try
     {
-        if(!file_exists('../app/Models/checkcookie.php'))
+        if(!file_exists(dirname(__DIR__, 2) . '/Models/checkcookie.php'))
         {
             throw new Exception("checkcookie.php is missing.");
         }
         else
         {
-            require '../app/Models/checkcookie.php';
+            require dirname(__DIR__, 2) . '/Models/checkcookie.php';
         }
     }
     catch(Exception $e)
@@ -23,14 +23,12 @@
         die();
     }
 
-    function test_input($data) {
-        $data = trim($data);
-        $data = stripslashes($data);
-        $data = htmlspecialchars($data);
-        return $data;
-    }
+    require_once dirname(__DIR__) . '/Helpers/testInput.php';
 
-    $css = ["css/index.css", "css/headerandnavbar.css", "css/adminpanel.css", "css/table.css", "css/form.css", "css/footer.css"];
+    $css = ["css/index.css", "css/headerandnavbar.css", 
+            "css/adminpanel.css", "css/table.css", 
+            "css/form.css", "css/footer.css"
+    ];
 
     require 'headerandnavbar.php'; 
 ?>
@@ -89,19 +87,19 @@
                 <?php 
                     if(($_SERVER['REQUEST_METHOD'] == "POST") && (isset($_POST['submit-research-site'])))
                     {
-                        $institute = test_input($_POST['institute']);
-                        $location = test_input($_POST['location']);
+                        $institute = testInput($_POST['institute']);
+                        $location = testInput($_POST['location']);
 
                         // Connect to 'srpss' database and enter necessary information
                         try
                         {
-                            if(!file_exists('../app/Config/srpss_database_connection.php'))
+                            if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                             {
                                 throw new Exception('srpss_database_connection.php is missing.');
                             }
                             else
                             {
-                                require '../app/Config/srpss_database_connection.php';
+                                require dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                 if(isset($error))
                                 {
                                     echo "<script>alert($error);</script>";
@@ -153,18 +151,18 @@
                 <?php
                     if(($_SERVER['REQUEST_METHOD'] == "POST") && (isset($_POST['delete-research-site'])))
                     {
-                        $delete = test_input($_POST['delete']);
+                        $delete = testInput($_POST['delete']);
 
                         // Connect to 'srpss' database and enter necessary information
                         try
                         {
-                            if(!file_exists('../app/Config/srpss_database_connection.php'))
+                            if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                             {
                                 throw new Exception('srpss_database_connection.php is missing.');
                             }
                             else
                             {
-                                require '../app/Config/srpss_database_connection.php';
+                                require dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                 if(isset($error))
                                 {
                                     echo "<script>alert($error);</script>";
@@ -226,18 +224,18 @@
                     <?php
                         if(($_SERVER['REQUEST_METHOD'] == "POST") && (isset($_POST['delete-research-paper'])))
                         {
-                            $delete = test_input($_POST['delete']);
+                            $delete = testInput($_POST['delete']);
             
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists('../app/Config/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require '../app/Config/srpss_database_connection.php';
+                                    require dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -290,18 +288,18 @@
                     <?php
                     if(($_SERVER['REQUEST_METHOD'] == "POST") && (isset($_POST['approve-research-paper'])))
                     {
-                        $approve = test_input($_POST['approve']);
+                        $approve = testInput($_POST['approve']);
         
                         // Connect to 'srpss' database and enter necessary information
                         try
                         {
-                            if(!file_exists('../app/Config/srpss_database_connection.php'))
+                            if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                             {
                                 throw new Exception('srpss_database_connection.php is missing.');
                             }
                             else
                             {
-                                require '../app/Config/srpss_database_connection.php';
+                                require dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                 if(isset($error))
                                 {
                                     echo "<script>alert($error);</script>";
@@ -370,19 +368,19 @@
                     <?php
                         if(($_SERVER['REQUEST_METHOD'] == "POST") && (isset($_POST['submit-magazine'])))
                         {
-                            $magname = test_input($_POST['magname']);
-                            $publisher = test_input($_POST['publisher']);
+                            $magname = testInput($_POST['magname']);
+                            $publisher = testInput($_POST['publisher']);
 
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists('../app/Config/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require '../app/Config/srpss_database_connection.php';
+                                    require dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -434,18 +432,18 @@
                     <?php
                         if(($_SERVER['REQUEST_METHOD'] == "POST") && (isset($_POST['delete-magazine'])))
                         {
-                            $delete = test_input($_POST['delete']);
+                            $delete = testInput($_POST['delete']);
             
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists('../app/Config/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require '../app/Config/srpss_database_connection.php';
+                                    require dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -513,19 +511,19 @@
                     <?php
                         if(($_SERVER['REQUEST_METHOD'] == "POST") && (isset($_POST['submit-newspaper'])))
                         {
-                            $newsname = test_input($_POST['newsname']);
-                            $url = test_input($_POST['url']);
+                            $newsname = testInput($_POST['newsname']);
+                            $url = testInput($_POST['url']);
             
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists('../app/Config/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require '../app/Config/srpss_database_connection.php';
+                                    require dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -577,18 +575,18 @@
                     <?php
                         if(($_SERVER['REQUEST_METHOD'] == "POST") && (isset($_POST['delete-newspaper'])))
                         {
-                            $delete = test_input($_POST['delete']);
+                            $delete = testInput($_POST['delete']);
             
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists('../app/Config/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require '../app/Config/srpss_database_connection.php';
+                                    require dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -650,18 +648,18 @@
                     <?php
                         if(($_SERVER['REQUEST_METHOD'] == "POST") && (isset($_POST['submit-conference'])))
                         {
-                            $confname = test_input($_POST['confname']);
+                            $confname = testInput($_POST['confname']);
 
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists('../app/Config/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require '../app/Config/srpss_database_connection.php';
+                                    require dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -713,18 +711,18 @@
                     <?php
                         if(($_SERVER['REQUEST_METHOD'] == "POST") && (isset($_POST['delete-conference'])))
                         {
-                            $delete = test_input($_POST['delete']);
+                            $delete = testInput($_POST['delete']);
 
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists('../app/Config/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require '../app/Config/srpss_database_connection.php';
+                                    require dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -786,18 +784,18 @@
                     <?php
                         if(($_SERVER['REQUEST_METHOD'] == "POST") && (isset($_POST['submit-channel'])))
                         {
-                            $channelname = test_input($_POST['channelname']);
+                            $channelname = testInput($_POST['channelname']);
             
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists('../app/Config/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require '../app/Config/srpss_database_connection.php';
+                                    require dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -849,18 +847,18 @@
                     <?php
                         if(($_SERVER['REQUEST_METHOD'] == "POST") && (isset($_POST['delete-channel'])))
                         {
-                            $delete = test_input($_POST['delete']);
+                            $delete = testInput($_POST['delete']);
             
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists('../app/Config/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require '../app/Config/srpss_database_connection.php';
+                                    require dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -922,18 +920,18 @@
                     <?php
                         if(($_SERVER['REQUEST_METHOD'] == "POST") && (isset($_POST['submit-scientist-name'])))
                         {
-                            $scientistname = test_input($_POST['scientistname']);
+                            $scientistname = testInput($_POST['scientistname']);
 
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists('../app/Config/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require '../app/Config/srpss_database_connection.php';
+                                    require dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -985,18 +983,18 @@
                     <?php
                         if(($_SERVER['REQUEST_METHOD'] == "POST") && (isset($_POST['delete-scientist-name'])))
                         {
-                            $delete = test_input($_POST['delete']);
+                            $delete = testInput($_POST['delete']);
 
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists('../app/Config/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require '../app/Config/srpss_database_connection.php';
+                                    require dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -1059,18 +1057,18 @@
                         if(($_SERVER['REQUEST_METHOD'] == "POST") && (isset($_POST['submit-movies'])))
                         {
                             
-                            $moviename = test_input($_POST['moviename']);
+                            $moviename = testInput($_POST['moviename']);
 
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists('../app/Config/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require '../app/Config/srpss_database_connection.php';
+                                    require dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -1123,18 +1121,18 @@
                         if(($_SERVER['REQUEST_METHOD'] == "POST") && (isset($_POST['delete-movies'])))
                         {
                             
-                            $delete = test_input($_POST['delete']);
+                            $delete = testInput($_POST['delete']);
 
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists('../app/Config/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require '../app/Config/srpss_database_connection.php';
+                                    require dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -1196,18 +1194,18 @@
                     <?php
                         if(($_SERVER['REQUEST_METHOD'] == "POST") && (isset($_POST['submit-webseries'])))
                         {
-                            $webseriesname = test_input($_POST['webseriesname']);
+                            $webseriesname = testInput($_POST['webseriesname']);
 
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists('../app/Config/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require '../app/Config/srpss_database_connection.php';
+                                    require dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -1259,18 +1257,18 @@
                     <?php
                         if(($_SERVER['REQUEST_METHOD'] == "POST") && (isset($_POST['delete-webseries'])))
                         {
-                            $delete = test_input($_POST['delete']);
+                            $delete = testInput($_POST['delete']);
 
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists('../app/Config/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require '../app/Config/srpss_database_connection.php';
+                                    require dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -1332,18 +1330,18 @@
                     <?php
                         if(($_SERVER['REQUEST_METHOD'] == "POST") && (isset($_POST['submit-award'])))
                         {
-                            $awardname = test_input($_POST['awardname']);
+                            $awardname = testInput($_POST['awardname']);
 
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists('../app/Config/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require '../app/Config/srpss_database_connection.php';
+                                    require dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -1395,18 +1393,18 @@
                     <?php
                         if(($_SERVER['REQUEST_METHOD'] == "POST") && (isset($_POST['delete-award'])))
                         {
-                            $deleteaward = test_input($_POST['deleteaward']);
+                            $deleteaward = testInput($_POST['deleteaward']);
 
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists('../app/Config/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require '../app/Config/srpss_database_connection.php';
+                                    require dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -1468,18 +1466,18 @@
                     <?php
                         if(($_SERVER['REQUEST_METHOD'] == "POST") && (isset($_POST['submit-observatory'])))
                         {
-                            $observatoryname = test_input($_POST['observatoryname']);
+                            $observatoryname = testInput($_POST['observatoryname']);
 
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists('../app/Config/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require '../app/Config/srpss_database_connection.php';
+                                    require dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -1531,18 +1529,18 @@
                     <?php
                         if(($_SERVER['REQUEST_METHOD'] == "POST") && (isset($_POST['delete-observatory'])))
                         {
-                            $deleteobservatory = test_input($_POST['deleteobservatory']);
+                            $deleteobservatory = testInput($_POST['deleteobservatory']);
 
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists('../app/Config/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require '../app/Config/srpss_database_connection.php';
+                                    require dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -1604,18 +1602,18 @@
                     <?php
                         if(($_SERVER['REQUEST_METHOD'] == "POST") && (isset($_POST['submit-feedback'])))
                         {
-                            $approvefeedbacknum = test_input($_POST['approvefeedbacknum']);
+                            $approvefeedbacknum = testInput($_POST['approvefeedbacknum']);
 
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists('../app/Config/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require '../app/Config/srpss_database_connection.php';
+                                    require dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -1686,18 +1684,18 @@
                     <?php
                         if(($_SERVER['REQUEST_METHOD'] == "POST") && (isset($_POST['delete-feedback'])))
                         {
-                            $rejfeedbacknum = test_input($_POST['rejfeedbacknum']);
+                            $rejfeedbacknum = testInput($_POST['rejfeedbacknum']);
 
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists('../app/Config/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require '../app/Config/srpss_database_connection.php';
+                                    require dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -1766,13 +1764,13 @@
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists('../app/Config/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require '../app/Config/srpss_database_connection.php';
+                                    require dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -1881,13 +1879,13 @@
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists('../app/Config/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require '../app/Config/srpss_database_connection.php';
+                                    require dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -1895,7 +1893,7 @@
                                     }
                                     else
                                     {
-                                        $usernotification = test_input($_POST['notificationmessage']);
+                                        $usernotification = testInput($_POST['notificationmessage']);
 
                                         $usrs = ($_POST['allregisteredusers']);
                                         foreach($usrs as $key => $value)
@@ -1933,13 +1931,13 @@
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists('../app/Config/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require '../app/Config/srpss_database_connection.php';
+                                    require dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -1947,7 +1945,7 @@
                                     }
                                     else
                                     {
-                                        $usernotification = test_input($_POST['notificationmessage']);
+                                        $usernotification = testInput($_POST['notificationmessage']);
 
                                         // store query in a variable
                                         $sql4 = "SELECT firstname, lastname, email FROM researchers";

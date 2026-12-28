@@ -1,6 +1,6 @@
 <?php
     // Page caching code
-   $cachefile = "../writable/cache/" . "footer.php" . ".cache";
+   $cachefile = dirname(__DIR__, 2) . "/writable/cache/" . "footer.php" . ".cache";
    $cachetime = 3600; // 1 hour (cache time in seconds)
    // If the cache file exists and is younger than the cache time, then include it
    if(file_exists($cachefile) && (filemtime($cachefile) + $cachetime > time()))

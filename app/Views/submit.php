@@ -1,14 +1,14 @@
 <?php
-  require 'sessionstart.php';
+  // require 'sessionstart.php';
   try
   {
-    if(!file_exists('../app/Models/checkcookie.php'))
+    if(!file_exists(dirname(__DIR__) . '/Models/checkcookie.php'))
     {
       throw new Exception("checkcookie.php is missing.");
     }
     else
     {
-      require '../app/Models/checkcookie.php';
+      require dirname(__DIR__) . '/Models/checkcookie.php';
     }
   }
   catch(Exception $e)
@@ -60,7 +60,7 @@
           </form>
 
           <?php
-            require '../app/Models/submitpaper.php';
+            require dirname(__DIR__) . '/Models/submitpaper.php';
           ?>
         </div>
         <?php require 'footer.php'; ?>

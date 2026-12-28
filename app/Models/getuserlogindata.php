@@ -22,7 +22,7 @@
     }
 
     // Function for checking and sanitizing the user input
-    function test_input($data) 
+    function testInput($data) 
     {
         $data = trim($data);
         $data = stripslashes($data);
@@ -30,7 +30,7 @@
         return $data;
     }
 
-    $email = test_input($_POST['email']);
+    $email = testInput($_POST['email']);
 
     // Checking user provided email
     if(empty($email))
@@ -46,7 +46,7 @@
         exit();
     }
 
-    $user_password = test_input($_POST['password']);
+    $user_password = testInput($_POST['password']);
 
     // Checking user provided password
     if(empty($user_password))
@@ -80,13 +80,13 @@
         // Create connection using MySQLi Object-Oriented
         try
         {
-            if(!file_exists('../app/Config/srpss_database_connection.php'))
+            if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
             {
                 throw new Exception('srpss_database_connection.php is missing!');
             }
             else
             {
-                require '../app/Config/srpss_database_connection.php';
+                require dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                 if(isset($error))
                 {
                     $_SESSION['login_error'] = $error;

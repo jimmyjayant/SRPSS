@@ -1,13 +1,13 @@
 <?php
 try
    {
-      if(!file_exists('../app/Config/world_database_connection.php'))
+      if(!file_exists(dirname(__DIR__, 2) . '/Database/world_database_connection.php'))
       {
          throw new Exception('world_database_connection.php file is missing.');
       }
       else
       {
-         require '../app/Config/world_database_connection.php';
+         require dirname(__DIR__, 2) . '/Database/world_database_connection.php';
          if(isset($error))
          {
             echo $error;

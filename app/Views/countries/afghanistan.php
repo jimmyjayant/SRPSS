@@ -1,14 +1,14 @@
 <?php
-    require '../app/Views/sessionstart.php';
+    // require dirname(__DIR__) . '/sessionstart.php';
     try
     {
-        if(!file_exists('../app/Models/checkcookie.php'))
+        if(!file_exists(dirname(__DIR__, 2) . '/Models/checkcookie.php'))
         {
             throw new Exception("checkcookie.php is missing.");
         }
         else
         {
-            require '../app/Models/checkcookie.php';
+            require dirname(__DIR__, 2) . '/Models/checkcookie.php';
         }
     }
     catch(Exception $e)
@@ -18,9 +18,9 @@
 
     $css = ["css/index.css", "css/headerandnavbar.css", "css/table.css", "css/footer.css"];
     
-    require '../app/Views/headerandnavbar.php'; ?>
+    require dirname(__DIR__) . '/headerandnavbar.php'; ?>
 <?php
-$cachefile = "../writable/cache/" . "afghanistan_main_body.php" . ".cache";
+$cachefile = dirname(__DIR__, 3) . "/writable/cache/" . "afghanistan_main_body.php" . ".cache";
 $cachetime = 3600; // 1 hour (cache time in seconds)
 // If the cache file exists and is younger than the cache time, then include it
 if(file_exists($cachefile) && (filemtime($cachefile) + $cachetime > time()))
@@ -42,7 +42,7 @@ HEREDOC;
 
 echo $html;
 
-require '../app/Models/world/getafghanistandata.php';
+require dirname(__DIR__, 2) . '/Models/world/getafghanistandata.php';
 
 $html1 = <<<HEREDOC
 </div></div>
@@ -60,6 +60,6 @@ echo $afghanistan_main_body;
 }
 ?>
 
-<?php require '../app/Views/footer.php'; ?>
+<?php require dirname(__DIR__) . '/footer.php'; ?>
     </body>
 </html>

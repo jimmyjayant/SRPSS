@@ -1,7 +1,7 @@
 <?php
     if($_SERVER["REQUEST_METHOD"] == "POST" && !empty($_FILES['upload']['name'])) 
     {
-        function test_input($data) 
+        function testInput($data) 
         {
             $data = trim($data);
             $data = stripslashes($data);
@@ -10,7 +10,7 @@
         }
 
         $category = ($_POST['category']);
-        $papername = test_input($_POST['papername']);
+        $papername = testInput($_POST['papername']);
         $loggeduser = $_SESSION['username'];
         $loggeduseremail = $_SESSION['email'];
 
@@ -24,13 +24,13 @@
             // Create connection using MySQLi Object-Oriented
             try
             {
-                if(!file_exists('../app/Config/srpss_database_connection.php'))
+                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                 {
                     throw new Exception("srpss_database_connection.php is missing.");
                 }
                 else
                 {
-                    require '../app/Config/srpss_database_connection.php';
+                    require dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                     if(isset($error))
                     {
                         echo "<script>alert($error);</script>";
