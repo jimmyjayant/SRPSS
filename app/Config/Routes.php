@@ -1,531 +1,514 @@
 <?php
 
-// define('BASE_URL', '/Projects/SRPSS/Website/public/');
-// define('BASE_DIR', '/Projects/SRPSS/Website');
+declare(strict_types=1);
 
-//$request = $_SERVER['REQUEST_URI'];
-//echo "request uri is:- " . $request . "<br>";
+// Include the composer autoloader file
+require_once dirname(__DIR__, 2) . '/vendor/autoload.php';
 
-// Grab the 'url' from .htaccess (e.g., "register")
-// If it's empty (the homepage), default to 'index'
-/*
-if(isset($_GET['url']))
-{
-    echo "get url is :-" . $_GET['url'];
-}
-else
-{
-    echo "url is undefined<br>";
-}
-    */
-$url = isset($_GET['url']) ? rtrim($_GET['url'], '/') : 'index';
-//echo "<br>" . $url . "<br>";
+// Include composer packages
+use GuzzleHttp\Psr7\ServerRequest;
+use League\Route\Router;
+use HttpSoft\Emitter\SapiEmitter;
 
-// Break the URL into parts (useful for later when you add Controller/Method)
-$url_parts = explode('/', $url);
-//print_r($url_parts);
-$page = $url_parts[0];
-//echo "<br>" . $page;
+// Import namespaces
+use App\Controllers\HomeController;
+use App\Controllers\RegisterController;
+use App\Controllers\LoginController;
+use App\Controllers\LogoutController;
+use App\Controllers\ResearchSitesController;
+use App\Controllers\ViewController;
+use App\Controllers\MagazinesController;
+use App\Controllers\NewspapersController;
+use App\Controllers\ConferencesController;
+use App\Controllers\ChannelController;
+use App\Controllers\ChangePasswordController;
+use App\Controllers\ScientistController;
+use App\Controllers\MoviesController;
+use App\Controllers\AwardsController;
+use App\Controllers\ObservatoriesController;
+use App\Controllers\ScienceExhibitionController;
+use App\Controllers\ScienceFairController;
+use App\Controllers\AstronomyController;
+use App\Controllers\StarPartyController;
+use App\Controllers\WorldController;
+use App\Controllers\FeedbackController;
+use App\Controllers\SiteMapController;
+use App\Controllers\TeleScopeMakingController;
+use App\Controllers\AstrophotographyController;
+use App\Controllers\CultureController;
+use App\Controllers\ChatController;
+use App\Controllers\SubmitController;
+use App\Controllers\AdminController;
+use App\Controllers\DashboardController;
+
+
+
+
+use App\Controllers\Countries\A\AfghanistanController;
+use App\Controllers\Countries\A\AlbaniaController;
+use App\Controllers\Countries\A\AlgeriaController;
+use App\Controllers\Countries\A\AndorraController;
+use App\Controllers\Countries\A\AngolaController;
+use App\Controllers\Countries\A\AntiguaController;
+use App\Controllers\Countries\A\ArgentinaController;
+use App\Controllers\Countries\A\ArmeniaController;
+use App\Controllers\Countries\A\AustraliaController;
+use App\Controllers\Countries\A\AustriaController;
+use App\Controllers\Countries\A\AzerbaijanController;
+
+use App\Controllers\Countries\B\BahamasController;
+use App\Controllers\Countries\B\BahrainController;
+use App\Controllers\Countries\B\BangladeshController;
+use App\Controllers\Countries\B\BarbadosController;
+use App\Controllers\Countries\B\BelarusController;
+use App\Controllers\Countries\B\BelgiumController;
+use App\Controllers\Countries\B\BelizeController;
+use App\Controllers\Countries\B\BeninController;
+use App\Controllers\Countries\B\BhutanController;
+use App\Controllers\Countries\B\BoliviaController;
+use App\Controllers\Countries\B\BosniaController;
+use App\Controllers\Countries\B\BotswanaController;
+use App\Controllers\Countries\B\BrazilController;
+use App\Controllers\Countries\B\BruneiController;
+use App\Controllers\Countries\B\BulgariaController;
+use App\Controllers\Countries\B\BurkinaController;
+use App\Controllers\Countries\B\BurundiController;
+
+use App\Controllers\Countries\C\CaboController;
+use App\Controllers\Countries\C\CambodiaController;
+use App\Controllers\Countries\C\CameroonController;
+use App\Controllers\Countries\C\CanadaController;
+use App\Controllers\Countries\C\CentralAfricaController;
+use App\Controllers\Countries\C\ChadController;
+use App\Controllers\Countries\C\ChileController;
+use App\Controllers\Countries\C\ChinaController;
+use App\Controllers\Countries\C\ColombiaController;
+use App\Controllers\Countries\C\ComorosController;
+use App\Controllers\Countries\C\CongoBrazzavilleController;
+use App\Controllers\Countries\C\CongoKinshasaController;
+use App\Controllers\Countries\C\CostaRicaController;
+use App\Controllers\Countries\C\CroatiaController;
+use App\Controllers\Countries\C\CubaController;
+use App\Controllers\Countries\C\CyprusController;
+use App\Controllers\Countries\C\CzechiaController;
+
+
+
+
+use App\Controllers\Countries\D\DenmarkController;
+use App\Controllers\Countries\D\DjinoutiController;
+use App\Controllers\Countries\D\DominicaController;
+use App\Controllers\Countries\D\DominicanRepublicController;
+
+
+
+
+use App\Controllers\Countries\E\EcuadorController;
+use App\Controllers\Countries\E\EgyptController;
+use App\Controllers\Countries\E\ElSalvadorController;
+use App\Controllers\Countries\E\EquatorialGuineaController;
+use App\Controllers\Countries\E\EritreaController;
+use App\Controllers\Countries\E\EstoniaController;
+use App\Controllers\Countries\E\EswatiniController;
+use App\Controllers\Countries\E\EthiopiaController;
+
+
+
+
+use App\Controllers\Countries\F\FijiController;
+use App\Controllers\Countries\F\FinlandController;
+use App\Controllers\Countries\F\FranceController;
+
+
+
+
+use App\Controllers\Countries\G\GabonController;
+use App\Controllers\Countries\G\GambiaController;
+use App\Controllers\Countries\G\GeorgiaController;
+use App\Controllers\Countries\G\GermanyController;
+use App\Controllers\Countries\G\GhanaController;
+use App\Controllers\Countries\G\GreeceController;
+use App\Controllers\Countries\G\GrenadaController;
+use App\Controllers\Countries\G\GuatemalaController;
+use App\Controllers\Countries\G\GuineaController;
+use App\Controllers\Countries\G\GuineaBissauController;
+use App\Controllers\Countries\G\GuyanaController;
+
+
+
+
+
+
+
+
+
 
 // Include the session file
 require_once dirname(__DIR__) . '/Views/sessionstart.php';
 
+// Creating the Request object
+$request = ServerRequest::fromGlobals();
+
+
+// Create router instance
+$router = new Router;
+
+
+// Defining Routes
+
+// GET Routes
+
+// Homepage
+$router->get("/", [HomeController::class, 'index']);
+
+// Register Page
+$router->get('/register', [RegisterController::class, "index"]);
+
+// Login Page
+$router->get("/login", [LoginController::class, "index"]);
+
+// Logout Page
+$router->get("/logout", [LogoutController::class, "index"]);
+
+// Researchsites Page
+$router->get("/researchsites", [ResearchSitesController::class, "index"]);
+
+// View Page
+$router->get("/view", [ViewController::class, "index"]);
+
+// Magazines Page
+$router->get("/magazines", [MagazinesController::class, "index"]);
+
+// Newspapers Page
+$router->get("/newspapers", [NewspapersController::class, "index"]);
+
+// Conferences Page
+$router->get("/conferences", [ConferencesController::class, "index"]);
+
+// Channel Page
+$router->get("/channel", [ChannelController::class, "index"]);
+
+// ChangePassword Page
+$router->get("/changepassword", [ChangePasswordController::class, "index"]);
+
+// Scientist Page
+$router->get("/scientist", [ScientistController::class, "index"]);
+
+// Movies Page
+$router->get("/movies", [MoviesController::class, "index"]);
+
+// Awards Page
+$router->get("/awards", [AwardsController::class, "index"]);
+
+// Observatories Page
+$router->get("/observatories", [ObservatoriesController::class, "index"]);
+
+// Science Exhibition Page
+$router->get("/scienceexhibition", [ScienceExhibitionController::class, "index"]);
+
+// Science Fair Page
+$router->get("/sciencefair", [ScienceFairController::class, "index"]);
+
+// Astronomy Page
+$router->get("/astronomy", [AstronomyController::class, "index"]);
+
+// Star Party Page
+$router->get("/starparty", [StarPartyController::class, "index"]);
+
+// World Page
+$router->get("/world", [WorldController::class, "index"]);
+
+// Feedback Page
+$router->get("/feedback", [FeedbackController::class, "index"]);
+
+// SiteMap Page
+$router->get("/sitemap", [SiteMapController::class, "index"]);
+
+// Telescope Making Page
+$router->get('/telescopemaking', [TeleScopeMakingController::class, "index"]);
+
+// Astrophotography Page
+$router->get("/astrophotography", [AstrophotographyController::class, "index"]);
+
+// Culture Page
+$router->get("/culture", [CultureController::class, "index"]);
+
+// Chat Page
+$router->get("/chat", [ChatController::class, "index"]);
+
+// Submit Page
+$router->get("/submit", [SubmitController::class, "index"]);
+
+// Admin Page
+$router->get("/admin", [AdminController::class, "index"]);
+
+// Dashboard Page
+$router->get("/dashboard", [DashboardController::class, "index"]);
+
+// Countries Routes
+
+// Afghanistan Page
+$router->get("/afghanistan", [AfghanistanController::class, "index"]);
+
+// Albania Page
+$router->get("/albania", [AlbaniaController::class, "index"]);
+
+// Algeria Page
+$router->get("/algeria", [AlgeriaController::class, "index"]);
+
+// Andorra Page
+$router->get("/andorra", [AndorraController::class, "index"]);
+
+// Angola Page
+$router->get("/angola", [AngolaController::class, "index"]);
+
+// Antigua and Barbuda
+$router->get("/antigua_and_barbuda", [AntiguaAndBarbudaController::class, "index"]);
+
+// Argentina Page
+$router->get("/argentina", [ArgentinaController::class, "index"]);
+
+// Armenia Page
+$router->get("/armenia", [ArmeniaController::class, "index"]);
+
+// Australia Page
+$router->get("/australia", [AustraliaController::class, "index"]);
+
+// Austria Page
+$router->get("/austria", [AustriaController::class, "index"]);
+
+// Azerbaijan Page
+$router->get("/azerbaijan", [AzerbaijanController::class, "index"]);
+
+
+
+
+
+// Bahamas Page
+$router->get("/bahamas", [BahamasController::class, "index"]);
+
+// Bahrain Page
+$router->get("/bahrain", [BahrainController::class, "index"]);
+
+// Bangladesh Page
+$router->get("/bangladesh", [BangladeshController::class, "index"]);
+
+// Barbados Page
+$router->get("/barbados", [BarbadosController::class, "index"]);
+
+// Belarus Page
+$router->get("/belarus", [BelarusController::class, "index"]);
+
+// Belgium Page
+$router->get("/belgium", [BelgiumController::class, "index"]);
+
+// Belize Page
+$router->get("/belize", [BelizeController::class, "index"]);
+
+// Benin Page
+$router->get("/benin", [BeninController::class, "index"]);
+
+// Bhutan Page
+$router->get("/bhutan", [BhutanController::class, "index"]);
+
+// Bolivia Page
+$router->get("/bolivia", [BoliviaController::class, "index"]);
+
+// Bosnia Page
+$router->get("/bosnia", [BosniaController::class, "index"]);
+
+// Botswana Page
+$router->get("/botswana", [BotswanaController::class, "index"]);
+
+// Brazil Page
+$router->get("/brazil", [BrazilController::class, "index"]);
+
+// Brunei Page
+$router->get("/brunei", [BruneiController::class, "index"]);
+
+// Bulgaria Page
+$router->get("/bulgaria", [BulgariaController::class, "index"]);
+
+// Burkina Page
+$router->get("/burkina", [BurkinaController::class, "index"]);
+
+// Burundi Page
+$router->get("/burundi", [BurundiController::class, "index"]);
+
+
+
+
+// Cabo Page
+$router->get("/cabo", [CaboController::class, "index"]);
+
+// cambodia Page
+$router->get("/cambodia", [CambodiaController::class, "index"]);
+
+// Cameroon Page
+$router->get("/cameroon", [CameroonController::class, "index"]);
+
+// Canada Page
+$router->get("/canada", [CanadaController::class, "index"]);
+
+// Central African Republic Page
+$router->get("/centralafrica", [CentralAfricaController::class, "index"]);
+
+// Chad Page
+$router->get("/chad", [ChadController::class, "index"]);
+
+// Chile Page
+$router->get("/chile", [ChileController::class, "index"]);
+
+// China Page
+$router->get("/china", [ChinaController::class, "index"]);
+
+// Colombia Page
+$router->get("/colombia", [ColombiaController::class, "index"]);
+
+// Comoros Page
+$router->get("/comoros", [ComorosController::class, "index"]);
+
+// Congo Brazzaville Page
+$router->get("/congobrazzaville", [CongoBrazzavilleController::class, "index"]);
+
+// Congo Kinshasa Page
+$router->get("/congokinshasa", [CongoKinshasaController::class, "index"]);
+
+// Costa Rica Page
+$router->get("/costarica", [CostaRicaController::class, "index"]);
+
+// Croatia Page
+$router->get("/croatia", [CroatiaController::class, "index"]);
+
+// Cuba Page
+$router->get("/cuba", [CubaController::class, "index"]);
+
+// Cyprus Page
+$router->get("/cyprus", [CyprusController::class, "index"]);
+
+// Czechia Page
+$router->get("/czechia", [CzechiaController::class, "index"]);
+
+
+
+
+
+
+
+
+// Denmark Page
+$router->get("/denmark", [DenmarkController::class, "index"]);
+
+// Djinouti Page
+$router->get("/djinouti", [DjinoutiController::class, "index"]);
+
+// Dominica Page
+$router->get("/dominica", [DominicaController::class, "index"]);
+
+// Dominican Republic Page
+$router->get("/dominicanrepublic", [DominicanRepublicController::class, "index"]);
+
+
+
+// Ecuador Page
+$router->get("/ecuador", [EcuadorController::class, "index"]);
+
+// Egypt Page
+$router->get("/egypt", [EgyptController::class, "index"]);
+
+// El Salvador Page
+$router->get("/elsalvador", [ElSalvadorController::class, "index"]);
+
+// Equatorial Guinea Page
+$router->get("/equatorialguinea", [EquatorialGuineaController::class, "index"]);
+
+// Eritrea Page
+$router->get("/eritrea", [EritreaController::class, "index"]);
+
+// Estonia Page
+$router->get("/estonia", [EstoniaController::class, "index"]);
+
+// Eswatini Page
+$router->get("/eswatini", [EswatiniController::class, "index"]);
+
+// Ethiopia Page
+$router->get("/ethiopia", [EthiopiaController::class, "index"]);
+
+
+
+// fiji Page
+$router->get("/fiji", [FijiController::class, "index"]);
+
+// finland Page
+$router->get("/finland", [FinlandController::class, "index"]);
+
+// france Page
+$router->get("/france", [FranceController::class, "index"]);
+
+
+
+
+// Gabon Page
+$router->get("/gabon", [GabonController::class, "index"]);
+
+// Gambia Page
+$router->get("/gambia", [GambiaController::class, "index"]);
+
+// Georgia Page
+$router->get("/georgia", [GeorgiaController::class, "index"]);
+
+// germany Page
+$router->get("/germany", [GermanyController::class, "index"]);
+
+// Ghana Page
+$router->get("/ghana", [GhanaController::class, "index"]);
+
+// Greece Page
+$router->get("/greece", [GreeceController::class, "index"]);
+
+// Grenada Page
+$router->get("/grenada", [GrenadaController::class, "index"]);
+
+// Guatemala Page
+$router->get("/guatemala", [GuatemalaController::class, "index"]);
+
+// Guinea Page
+$router->get("/guinea", [GuineaController::class, "index"]);
+
+// Guinea Bissau Page
+$router->get("/guineabissau", [GuineaBissauController::class, "index"]);
+
+// Guyana Page
+$router->get("/guyana", [GuyanaController::class, "index"]);
+
+
+
+
+
+
+
+
+// haiti Page
+$router->get("/haiti", [HaitiController::class, "index"]);
+
+// Honduras Page
+$router->get("/honduras", [HondurasController::class, "index"]);
+
+// Hungary Page
+$router->get("/hungary", [HungaryController::class, "index"]);
+
+
+
+
+
+
+
+
+
+
+/*
 switch($page)
-{
-    case 'index':
-    case '':
-    case 'home':
-        require dirname(__DIR__) . '/Views/index.php';
-        break;
-
-    case 'register':
-        require dirname(__DIR__) . '/Views/register.php';
-        break;
-
-    case 'login':
-        require dirname(__DIR__) . '/Views/login.php';
-        break;
-
-    case 'logout':
-        require dirname(__DIR__) . '/Views/logout.php';
-        break;
-    
-    case 'researchsites':
-        require dirname(__DIR__) . '/Views/researchsites.php';
-        break;
-
-    case 'view':
-        require dirname(__DIR__) . '/Views/view.php';
-        break;
-
-    case 'magazines':
-        require dirname(__DIR__) . '/Views/magazines.php';
-        break;
-
-    case 'newspapers':
-        require dirname(__DIR__) . '/Views/newspapers.php';
-        break;
-    
-    case 'conferences':
-        require dirname(__DIR__) . '/Views/conferences.php';
-        break;
-
-    case 'channel':
-        require dirname(__DIR__) . '/Views/channel.php';
-        break;
-
-    case 'changepassword':
-        require dirname(__DIR__) . '/Views/changepassword.php';
-        break;
-
-    case 'scientist':
-        require dirname(__DIR__) . '/Views/scientist.php';
-        break;
-
-    case 'movies':
-        require dirname(__DIR__) . '/Views/movies.php';
-        break;
-
-    case 'awards':
-        require dirname(__DIR__) . '/Views/awards.php';
-        break;
-
-    case 'observatories':
-        require dirname(__DIR__) . '/Views/observatories.php';
-        break;
-
-    case 'scienceexhibition':
-        require dirname(__DIR__) . '/Views/scienceexhibition.php';
-        break;
-
-    case 'sciencefair':
-        require dirname(__DIR__) . '/Views/sciencefair.php';
-        break;
-
-    case 'astronomy':
-        require dirname(__DIR__) . '/Views/astronomy.php';
-        break;
-
-    case 'starparty':
-        require dirname(__DIR__) . '/Views/starparty.php';
-        break;
-
-    case 'world':
-        require dirname(__DIR__) . '/Views/world.php';
-        break;
-
-    case 'feedback':
-        require dirname(__DIR__) . '/Views/feedback.php';
-        break;
-
-    case 'sitemap':
-        require dirname(__DIR__) . '/Views/sitemap.php';
-        break;
-
-    case 'telescopemaking':
-        require dirname(__DIR__) . '/Views/telescopemaking.php';
-        break;
-
-    case 'astrophotography':
-        require dirname(__DIR__) . '/Views/astrophotography.php';
-        break;
-
-    case 'culture':
-        require dirname(__DIR__) . '/Views/culture.php';
-        break;
-
-    case 'chat':
-        require dirname(__DIR__) . '/Views/chat.php';
-        break;
-
-    case 'submit':
-        require dirname(__DIR__) . '/Views/submit.php';
-        break;
-
-    case 'admin':
-        require dirname(__DIR__) . '/Views/admin.php';
-        break;
-
-    case 'dashboard':
-        require dirname(__DIR__) . '/Views/dashboard.php';
-        break;
-
-    case 'getresearchsitedata':
-        require dirname(__DIR__) . '/Models/getresearchsitedata.php';
-        break;
-
-    case 'getpapersdata':
-        require dirname(__DIR__) . '/Models/getpapersdata.php';
-        break;
-
-    case 'getpapersdataforadmin':
-        require dirname(__DIR__) . '/Models/getpapersdataforadmin.php';
-        break;
-
-    case 'getmagazinedata':
-        require dirname(__DIR__) . '/Models/getmagazinedata.php';
-        break;
-
-    case 'getjournaldata':
-        require dirname(__DIR__) . '/Models/getjournaldata.php';
-        break;
-
-    case 'getnewspaperdata':
-        require dirname(__DIR__) . '/Models/getnewspaperdata.php';
-        break;
-
-    case 'getconferencedata':
-        require dirname(__DIR__) . '/Models/getconferencedata.php';
-        break;
-
-    case 'getytchanneldata':
-        require dirname(__DIR__) . '/Models/getytchanneldata.php';
-        break;
-
-    case 'getscientistdata':
-        require dirname(__DIR__) . '/Models/getscientistdata.php';
-        break;
-
-    case 'getmoviedata':
-        require dirname(__DIR__) . '/Models/getmoviedata.php';
-        break;
-
-    case 'getwebseriesdata':
-        require dirname(__DIR__) . '/Models/getwebseriesdata.php';
-        break;
-
-    case 'getawards':
-        require dirname(__DIR__) . '/Models/getawards.php';
-        break;
-
-    case 'getobservatories':
-        require dirname(__DIR__) . '/Models/getobservatories.php';
-        break;
-
-    case 'gettelescopeworkshop':
-        require dirname(__DIR__) . '/Models/gettelescopeworkshop.php';
-        break;
-
-    case 'getfeedbackdata':
-        require dirname(__DIR__) . '/Models/getfeedbackdata.php';
-        break;
-
-    case 'getchatmsg':
-        require dirname(__DIR__) . '/Models/getchatmsg.php';
-        break;
-
-    case 'savechat':
-        require dirname(__DIR__) . '/Models/savechat.php';
-        break;
-
-    case 'showallregusers':
-        require dirname(__DIR__) . '/Models/showallregusers.php';
-        break;
-
-    case 'getusernotifications':
-        require dirname(__DIR__) . '/Models/getusernotifications.php';
-        break;
-
-    case 'getsubmittedpapersdata':
-        require dirname(__DIR__) . '/Models/getsubmittedpapersdata.php';
-        break;
-
-    case 'getsubmittedfeedbackdata':
-        require dirname(__DIR__) . '/Models/getsubmittedfeedbackdata.php';
-        break;
-
-    case 'getuserlogindata':
-        require dirname(__DIR__) . '/Models/getuserlogindata.php';
-        break;
-
-    case 'checklogin':
-        require dirname(__DIR__) . '/Models/checklogin.php';
-        break;
-
-    case 'afghanistan':
-        require dirname(__DIR__) . '/Views/countries/afghanistan.php';
-        break;
-
-    case 'albania':
-        require dirname(__DIR__) . '/Views/countries/albania.php';
-        break;
-
-    case 'algeria':
-        require dirname(__DIR__) . '/Views/countries/algeria.php';
-        break;
-
-    case 'andorra':
-        require dirname(__DIR__) . '/Views/countries/andorra.php';
-        break;
-    
-    case 'angola':
-        require dirname(__DIR__) . '/Views/countries/angola.php';
-        break;
-
-    case 'antigua_and_barbuda':
-        require dirname(__DIR__) . '/Views/countries/antigua_and_barbuda.php';
-        break;
-
-    case 'argentina':
-        require dirname(__DIR__) . '/Views/countries/argentina.php';
-        break;
-
-    case 'armenia':
-        require dirname(__DIR__) . '/Views/countries/armenia.php';
-        break;
-
-    case 'australia':
-        require dirname(__DIR__) . '/Views/countries/australia.php';
-        break;
-
-    case 'austria':
-        require dirname(__DIR__) . '/Views/countries/austria.php';
-        break;
-
-    case 'azerbaijan':
-        require dirname(__DIR__) . '/Views/countries/azerbaijan.php';
-        break;
-
-    case 'bahamas':
-        require dirname(__DIR__) . '/Views/countries/bahamas.php';
-        break;
-
-    case 'bahrain':
-        require dirname(__DIR__) . '/Views/countries/bahrain.php';
-        break;
-
-    case 'bangladesh':
-        require dirname(__DIR__) . '/Views/countries/bangladesh.php';
-        break;
-
-    case 'barbados':
-        require dirname(__DIR__) . '/Views/countries/barbados.php';
-        break;
-
-    case 'belarus':
-        require dirname(__DIR__) . '/Views/countries/belarus.php';
-        break;
-
-    case 'belgium':
-        require dirname(__DIR__) . '/Views/countries/belgium.php';
-        break;
-
-    case 'belize':
-        require dirname(__DIR__) . '/Views/countries/belize.php';
-        break;
-
-    case 'benin':
-        require dirname(__DIR__) . '/Views/countries/benin.php';
-        break;
-    
-    case 'bhutan':
-        require dirname(__DIR__) . '/Views/countries/bhutan.php';
-        break;
-
-    case 'bolivia':
-        require dirname(__DIR__) . '/Views/countries/bolivia.php';
-        break;
-
-    case 'bosnia_and_herzegovina':
-        require dirname(__DIR__) . '/Views/countries/bosnia_and_herzegovina.php';
-        break;
-
-    case 'botswana':
-        require dirname(__DIR__) . '/Views/countries/botswana.php';
-        break;
-
-    case 'brazil':
-        require dirname(__DIR__) . '/Views/countries/brazil.php';
-        break;
-
-    case 'brunei':
-        require dirname(__DIR__) . '/Views/countries/brunei.php';
-        break;
-
-    case 'bulgaria':
-        require dirname(__DIR__) . '/Views/countries/bulgaria.php';
-        break;
-
-    case 'burkina_faso':
-        require dirname(__DIR__) . '/Views/countries/burkina_faso.php';
-        break;
-
-    case 'burundi':
-        require dirname(__DIR__) . '/Views/countries/burundi.php';
-        break;
-
-    case 'cabo_verde':
-        require dirname(__DIR__) . '/Views/countries/cabo_verde.php';
-        break;
-
-    case 'cambodia':
-        require dirname(__DIR__) . '/Views/countries/cambodia.php';
-        break;
-
-    case 'cameroon':
-        require dirname(__DIR__) . '/Views/countries/cameroon.php';
-        break;
-
-    case 'canada':
-        require dirname(__DIR__) . '/Views/countries/canada.php';
-        break;
-
-    case 'central_african_republic':
-        require dirname(__DIR__) . '/Views/countries/central_african_republic.php';
-        break;
-
-    case 'chad':
-        require dirname(__DIR__) . '/Views/countries/chad.php';
-        break;
-    
-    case 'chile':
-        require dirname(__DIR__) . '/Views/countries/chile.php';
-        break;
-
-    case 'china':
-        require dirname(__DIR__) . '/Views/countries/china.php';
-        break;
-
-    case 'colombia':
-        require dirname(__DIR__) . '/Views/countries/colombia.php';
-        break;
-
-    case 'comoros':
-        require dirname(__DIR__) . '/Views/countries/comoros.php';
-        break;
-
-    case 'congo_brazzaville':
-        require dirname(__DIR__) . '/Views/countries/congo_brazzaville.php';
-        break;
-
-    case 'congo_kinshasa':
-        require dirname(__DIR__) . '/Views/countries/congo_kinshasa.php';
-        break;
-
-    case 'costa_rica':
-        require dirname(__DIR__) . '/Views/countries/costa_rica.php';
-        break;
-
-    case 'croatia':
-        require dirname(__DIR__) . '/Views/countries/croatia.php';
-        break;
-
-    case 'cuba':
-        require dirname(__DIR__) . '/Views/countries/cuba.php';
-        break;
-
-    case 'cyprus':
-        require dirname(__DIR__) . '/Views/countries/cyprus.php';
-        break;
-
-    case 'czechia':
-        require dirname(__DIR__) . '/Views/countries/czechia.php';
-        break;
-
-    case 'denmark':
-        require dirname(__DIR__) . '/Views/countries/denmark.php';
-        break;
-
-    case 'djinouti':
-        require dirname(__DIR__) . '/Views/countries/djinouti.php';
-        break;
-
-    case 'dominica':
-        require dirname(__DIR__) . '/Views/countries/dominica.php';
-        break;
-
-    case 'dominican_republic':
-        require dirname(__DIR__) . '/Views/countries/dominican_republic.php';
-        break;
-    
-    case 'ecuador':
-        require dirname(__DIR__) . '/Views/countries/ecuador.php';
-        break;
-
-    case 'egypt':
-        require dirname(__DIR__) . '/Views/countries/egypt.php';
-        break;
-
-    case 'el_salvador':
-        require dirname(__DIR__) . '/Views/countries/el_salvador.php';
-        break;
-
-    case 'equatorial_guinea':
-        require dirname(__DIR__) . '/Views/countries/equatorial_guinea.php';
-        break;
-
-    case 'eritrea':
-        require dirname(__DIR__) . '/Views/countries/eritrea.php';
-        break;
-
-    case 'estonia':
-        require dirname(__DIR__) . '/Views/countries/estonia.php';
-        break;
-
-    case 'eswatini':
-        require dirname(__DIR__) . '/Views/countries/eswatini.php';
-        break;
-
-    case 'ethiopia':
-        require dirname(__DIR__) . '/Views/countries/ethiopia.php';
-        break;
-
-    case 'fiji':
-        require dirname(__DIR__) . '/Views/countries/fiji.php';
-        break;
-
-    case 'finland':
-        require dirname(__DIR__) . '/Views/countries/finland.php';
-        break;
-
-    case 'france':
-        require dirname(__DIR__) . '/Views/countries/france.php';
-        break;
-
-    case 'gabon':
-        require dirname(__DIR__) . '/Views/countries/gabon.php';
-        break;
-
-    case 'gambia':
-        require dirname(__DIR__) . '/Views/countries/gambia.php';
-        break;
-
-    case 'georgia':
-        require dirname(__DIR__) . '/Views/countries/georgia.php';
-        break;
-
-    case 'germany':
-        require dirname(__DIR__) . '/Views/countries/germany.php';
-        break;
-    
-    case 'ghana':
-        require dirname(__DIR__) . '/Views/countries/ghana.php';
-        break;
-
-    case 'greece':
-        require dirname(__DIR__) . '/Views/countries/greece.php';
-        break;
-
-    case 'grenada':
-        require dirname(__DIR__) . '/Views/countries/grenada.php';
-        break;
-
-    case 'guatemala':
-        require dirname(__DIR__) . '/Views/countries/guatemala.php';
-        break;
-
-    case 'guinea':
-        require dirname(__DIR__) . '/Views/countries/guinea.php';
-        break;
-
-    case 'guinea_bissau':
-        require dirname(__DIR__) . '/Views/countries/guinea_bissau.php';
-        break;
-
-    case 'guyana':
-        require dirname(__DIR__) . '/Views/countries/guyana.php';
-        break;
-
+{      
     case 'haiti':
         require dirname(__DIR__) . '/Views/countries/haiti.php';
         break;
@@ -985,6 +968,126 @@ switch($page)
     case 'zimbabwe':
         require dirname(__DIR__) . '/Views/countries/zimbabwe.php';
         break;
+
+
+
+
+
+
+
+
+
+    case 'getresearchsitedata':
+        require dirname(__DIR__) . '/Models/getresearchsitedata.php';
+        break;
+
+    case 'getpapersdata':
+        require dirname(__DIR__) . '/Models/getpapersdata.php';
+        break;
+
+    case 'getpapersdataforadmin':
+        require dirname(__DIR__) . '/Models/getpapersdataforadmin.php';
+        break;
+
+    case 'getmagazinedata':
+        require dirname(__DIR__) . '/Models/getmagazinedata.php';
+        break;
+
+    case 'getjournaldata':
+        require dirname(__DIR__) . '/Models/getjournaldata.php';
+        break;
+
+    case 'getnewspaperdata':
+        require dirname(__DIR__) . '/Models/getnewspaperdata.php';
+        break;
+
+    case 'getconferencedata':
+        require dirname(__DIR__) . '/Models/getconferencedata.php';
+        break;
+
+    case 'getytchanneldata':
+        require dirname(__DIR__) . '/Models/getytchanneldata.php';
+        break;
+
+    case 'getscientistdata':
+        require dirname(__DIR__) . '/Models/getscientistdata.php';
+        break;
+
+    case 'getmoviedata':
+        require dirname(__DIR__) . '/Models/getmoviedata.php';
+        break;
+
+    case 'getwebseriesdata':
+        require dirname(__DIR__) . '/Models/getwebseriesdata.php';
+        break;
+
+    case 'getawards':
+        require dirname(__DIR__) . '/Models/getawards.php';
+        break;
+
+    case 'getobservatories':
+        require dirname(__DIR__) . '/Models/getobservatories.php';
+        break;
+
+    case 'gettelescopeworkshop':
+        require dirname(__DIR__) . '/Models/gettelescopeworkshop.php';
+        break;
+
+    case 'getfeedbackdata':
+        require dirname(__DIR__) . '/Models/getfeedbackdata.php';
+        break;
+
+    case 'getchatmsg':
+        require dirname(__DIR__) . '/Models/getchatmsg.php';
+        break;
+
+    case 'savechat':
+        require dirname(__DIR__) . '/Models/savechat.php';
+        break;
+
+    case 'showallregusers':
+        require dirname(__DIR__) . '/Models/showallregusers.php';
+        break;
+
+    case 'getusernotifications':
+        require dirname(__DIR__) . '/Models/getusernotifications.php';
+        break;
+
+    case 'getsubmittedpapersdata':
+        require dirname(__DIR__) . '/Models/getsubmittedpapersdata.php';
+        break;
+
+    case 'getsubmittedfeedbackdata':
+        require dirname(__DIR__) . '/Models/getsubmittedfeedbackdata.php';
+        break;
+
+    case 'getuserlogindata':
+        require dirname(__DIR__) . '/Models/getuserlogindata.php';
+        break;
+
+    case 'checklogin':
+        require dirname(__DIR__) . '/Models/checklogin.php';
+        break;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     case 'getafghanistandata':
         require dirname(__DIR__) . '/Models/world/getafghanistandata.php';
@@ -1734,5 +1837,12 @@ switch($page)
         http_response_code(404);
         require dirname(__DIR__) . '/Views/404.php';
         break;
-}
+}*/
+
+$response = $router->dispatch($request);
+
+// Emit or echo response
+$emitter = new SapiEmitter;
+$emitter->emit($response);
+
 ?>
