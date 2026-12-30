@@ -8,7 +8,7 @@ try
     }
     else
     {
-        require dirname(__DIR__) . '/Models/checkcookie.php';
+        require_once dirname(__DIR__) . '/Models/checkcookie.php';
     }
 }
 catch(Exception $e)
