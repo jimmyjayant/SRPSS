@@ -10,6 +10,7 @@ use GuzzleHttp\Psr7\ServerRequest;
 use League\Route\Router;
 use HttpSoft\Emitter\SapiEmitter;
 
+
 // Import namespaces
 use App\Controllers\HomeController;
 use App\Controllers\RegisterController;
@@ -167,12 +168,155 @@ use App\Controllers\Countries\K\KyrgyzstanController;
 
 
 
+use App\Controllers\Countries\L\LaosController;
+use App\Controllers\Countries\L\LatviaController;
+use App\Controllers\Countries\L\LebanonController;
+use App\Controllers\Countries\L\LesothoController;
+use App\Controllers\Countries\L\LiberiaController;
+use App\Controllers\Countries\L\LibyaController;
+use App\Controllers\Countries\L\LiechtensteinController;
+use App\Controllers\Countries\L\LithuaniaController;
+use App\Controllers\Countries\L\LuxembourgController;
+
+
+
+use App\Controllers\Countries\M\MadagascarController;
+use App\Controllers\Countries\M\MalawiController;
+use App\Controllers\Countries\M\MalaysiaController;
+use App\Controllers\Countries\M\MaldivesController;
+use App\Controllers\Countries\M\MaliController;
+use App\Controllers\Countries\M\MaltaController;
+use App\Controllers\Countries\M\MarshallIslandsController;
+use App\Controllers\Countries\M\MauritaniaController;
+use App\Controllers\Countries\M\MauritiusController;
+use App\Controllers\Countries\M\MexicoController;
+use App\Controllers\Countries\M\MicronesiaController;
+use App\Controllers\Countries\M\MoldovaController;
+use App\Controllers\Countries\M\MonacoController;
+use App\Controllers\Countries\M\MongoliaController;
+use App\Controllers\Countries\M\MontenegroController;
+use App\Controllers\Countries\M\MoroccoController;
+use App\Controllers\Countries\M\MozambiqueController;
+
+
+use App\Controllers\Countries\N\NamibiaController;
+use App\Controllers\Countries\N\NauruController;
+use App\Controllers\Countries\N\NepalController;
+use App\Controllers\Countries\N\NetherlandsController;
+use App\Controllers\Countries\N\NewZealandController;
+use App\Controllers\Countries\N\NicaraguaController;
+use App\Controllers\Countries\N\NigerController;
+use App\Controllers\Countries\N\NigeriaController;
+use App\Controllers\Countries\N\NorthMacedoniaController;
+use App\Controllers\Countries\N\NorwayController;
+
+
+
+
+use App\Controllers\Countries\O\OmanController;
+
+
+
+use App\Controllers\Countries\P\PakistanController;
+use App\Controllers\Countries\P\PalauController;
+use App\Controllers\Countries\P\PanamaController;
+use App\Controllers\Countries\P\PapuaNewGuineaController;
+use App\Controllers\Countries\P\ParaguayController;
+use App\Controllers\Countries\P\PeruController;
+use App\Controllers\Countries\P\PhilippinesController;
+use App\Controllers\Countries\P\PolandController;
+use App\Controllers\Countries\P\PortugalController;
 
 
 
 
 
 
+use App\Controllers\Countries\Q\QatarController;
+
+
+
+
+
+
+
+use App\Controllers\Countries\R\RomaniaController;
+use App\Controllers\Countries\R\RussiaController;
+use App\Controllers\Countries\R\RwandaController;
+
+
+
+
+
+
+use App\Controllers\Countries\S\SaoTomeAndPrincipeController;
+use App\Controllers\Countries\S\SaudiArabiaController;
+use App\Controllers\Countries\S\SenegalController;
+use App\Controllers\Countries\S\SerbiaController;
+use App\Controllers\Countries\S\SeychellesController;
+use App\Controllers\Countries\S\SierraLeoneController;
+use App\Controllers\Countries\S\SingaporeController;
+use App\Controllers\Countries\S\SlovakiaController;
+use App\Controllers\Countries\S\SloveniaController;
+use App\Controllers\Countries\S\SolomonIslandsController;
+use App\Controllers\Countries\S\SomaliaController;
+use App\Controllers\Countries\S\SouthAfricaController;
+use App\Controllers\Countries\S\SouthSudanController;
+use App\Controllers\Countries\S\SpainController;
+use App\Controllers\Countries\S\SriLankaController;
+use App\Controllers\Countries\S\SudanController;
+use App\Controllers\Countries\S\SurinameController;
+use App\Controllers\Countries\S\SwedenController;
+use App\Controllers\Countries\S\SwitzerlandController;
+
+
+
+
+
+
+use App\Controllers\Countries\T\TajikistanController;
+use App\Controllers\Countries\T\TanzaniaController;
+use App\Controllers\Countries\T\ThailandController;
+use App\Controllers\Countries\T\TogoController;
+use App\Controllers\Countries\T\TongaController;
+use App\Controllers\Countries\T\TrinidadAndTobagoController;
+use App\Controllers\Countries\T\TunisiaController;
+use App\Controllers\Countries\T\TurkeyController;
+use App\Controllers\Countries\T\TurkmenistanController;
+use App\Controllers\Countries\T\TuvaluController;
+
+
+
+
+use App\Controllers\Countries\U\UgandaController;
+use App\Controllers\Countries\U\UkraineController;
+use App\Controllers\Countries\U\UnitedArabEmiratesController;
+use App\Controllers\Countries\U\UnitedKingdomController;
+use App\Controllers\Countries\U\USAController;
+use App\Controllers\Countries\U\UruguayController;
+use App\Controllers\Countries\U\UzbekistanController;
+
+
+
+
+
+use App\Controllers\Countries\V\VanuatuController;
+use App\Controllers\Countries\V\VaticanCityController;
+use App\Controllers\Countries\V\VenezuelaController;
+use App\Controllers\Countries\V\VietnamController;
+
+
+
+use App\Controllers\Countries\W\WalesController;
+
+
+
+use App\Controllers\Countries\Y\YemenController;
+
+
+
+use App\Controllers\Countries\Z\ZambiaController;
+use App\Controllers\Countries\Z\ZimbabweController;
 
 
 
@@ -600,1261 +744,329 @@ $router->get("/kyrgyzstan", [KyrgyzstanController::class, "index"]);
 // Laos Page
 $router->get("/laos", [LaosController::class, "index"]);
 
-// 
+// Latvia Page
+$router->get("/latvia", [LatviaController::class, 'index']);
 
+// Lebanon Page
+$router->get("/lebanon", [LebanonController::class, "index"]);
 
+// Lesotho Page
+$router->get("/lesotho", [LesothoController::class, "index"]);
 
+// Liberia Page
+$router->get("/liberia", [LiberiaController::class, "index"]);
 
+// Libya Page
+$router->get("/libya", [LibyaController::class, "index"]);
 
+// Liechtenstein Page
+$router->get("/liechtenstein", [LiechtensteinController::class, "index"]);
 
-/*
-switch($page)
-{      
-    case 'laos':
-        require dirname(__DIR__) . '/Views/countries/laos.php';
-        break;
+// Lithuania Page
+$router->get("/lithuania", [LithuaniaController::class, "index"]);
 
-    case 'latvia':
-        require dirname(__DIR__) . '/Views/countries/latvia.php';
-        break;
-    
-    case 'lebanon':
-        require dirname(__DIR__) . '/Views/countries/lebanon.php';
-        break;
+// Luxembourg Page
+$router->get("/luxembourg", [LuxembourgController::class, "index"]);
 
-    case 'lesotho':
-        require dirname(__DIR__) . '/Views/countries/lesotho.php';
-        break;
 
-    case 'liberia':
-        require dirname(__DIR__) . '/Views/countries/liberia.php';
-        break;
 
-    case 'libya':
-        require dirname(__DIR__) . '/Views/countries/libya.php';
-        break;
 
-    case 'liechtenstein':
-        require dirname(__DIR__) . '/Views/countries/liechtenstein.php';
-        break;
+// Madagascar Page
+$router->get("/madagascar", [MadagascarController::class, 'index']);
 
-    case 'lithuania':
-        require dirname(__DIR__) . '/Views/countries/lithuania.php';
-        break;
-
-    case 'luxembourg':
-        require dirname(__DIR__) . '/Views/countries/luxembourg.php';
-        break;
-
-    case 'madagascar':
-        require dirname(__DIR__) . '/Views/countries/madagascar.php';
-        break;
-
-    case 'malawi':
-        require dirname(__DIR__) . '/Views/countries/malawi.php';
-        break;
-
-    case 'malaysia':
-        require dirname(__DIR__) . '/Views/countries/malaysia.php';
-        break;
-
-    case 'maldives':
-        require dirname(__DIR__) . '/Views/countries/maldives.php';
-        break;
-
-    case 'mali':
-        require dirname(__DIR__) . '/Views/countries/mali.php';
-        break;
-
-    case 'malta':
-        require dirname(__DIR__) . '/Views/countries/malta.php';
-        break;
-
-    case 'marshall_islands':
-        require dirname(__DIR__) . '/Views/countries/marshall_islands.php';
-        break;
-
-    case 'mauritania':
-        require dirname(__DIR__) . '/Views/countries/mauritania.php';
-        break;
-    
-    case 'mauritius':
-        require dirname(__DIR__) . '/Views/countries/mauritius.php';
-        break;
-
-    case 'mexico':
-        require dirname(__DIR__) . '/Views/countries/mexico.php';
-        break;
-
-    case 'micronesia':
-        require dirname(__DIR__) . '/Views/countries/micronesia.php';
-        break;
-
-    case 'moldova':
-        require dirname(__DIR__) . '/Views/countries/moldova.php';
-        break;
-
-    case 'monaco':
-        require dirname(__DIR__) . '/Views/countries/monaco.php';
-        break;
-
-    case 'mongolia':
-        require dirname(__DIR__) . '/Views/countries/mongolia.php';
-        break;
-
-    case 'montenegro':
-        require dirname(__DIR__) . '/Views/countries/montenegro.php';
-        break;
-
-    case 'morocco':
-        require dirname(__DIR__) . '/Views/countries/morocco.php';
-        break;
-
-    case 'mozambique':
-        require dirname(__DIR__) . '/Views/countries/mozambique.php';
-        break;
-
-    case 'namibia':
-        require dirname(__DIR__) . '/Views/countries/namibia.php';
-        break;
-
-    case 'nauru':
-        require dirname(__DIR__) . '/Views/countries/nauru.php';
-        break;
-
-    case 'nepal':
-        require dirname(__DIR__) . '/Views/countries/nepal.php';
-        break;
-
-    case 'netherlands':
-        require dirname(__DIR__) . '/Views/countries/netherlands.php';
-        break;
-
-    case 'new_zealand':
-        require dirname(__DIR__) . '/Views/countries/new_zealand.php';
-        break;
-
-    case 'nicaragua':
-        require dirname(__DIR__) . '/Views/countries/nicaragua.php';
-        break;
-    
-    case 'niger':
-        require dirname(__DIR__) . '/Views/countries/niger.php';
-        break;
-
-    case 'nigeria':
-        require dirname(__DIR__) . '/Views/countries/nigeria.php';
-        break;
-
-    case 'north_macedonia':
-        require dirname(__DIR__) . '/Views/countries/north_macedonia.php';
-        break;
-
-    case 'norway':
-        require dirname(__DIR__) . '/Views/countries/norway.php';
-        break;
-
-    case 'oman':
-        require dirname(__DIR__) . '/Views/countries/oman.php';
-        break;
-
-    case 'pakistan':
-        require dirname(__DIR__) . '/Views/countries/pakistan.php';
-        break;
-
-    case 'palau':
-        require dirname(__DIR__) . '/Views/countries/palau.php';
-        break;
-
-    case 'panama':
-        require dirname(__DIR__) . '/Views/countries/panama.php';
-        break;
-
-    case 'papua_new_guinea':
-        require dirname(__DIR__) . '/Views/countries/papua_new_guinea.php';
-        break;
-
-    case 'paraguay':
-        require dirname(__DIR__) . '/Views/countries/paraguay.php';
-        break;
-
-    case 'peru':
-        require dirname(__DIR__) . '/Views/countries/peru.php';
-        break;
-
-    case 'philippines':
-        require dirname(__DIR__) . '/Views/countries/philippines.php';
-        break;
-
-    case 'poland':
-        require dirname(__DIR__) . '/Views/countries/poland.php';
-        break;
-
-    case 'portugal':
-        require dirname(__DIR__) . '/Views/countries/portugal.php';
-        break;
-
-    case 'qatar':
-        require dirname(__DIR__) . '/Views/countries/qatar.php';
-        break;
-
-    case 'romania':
-        require dirname(__DIR__) . '/Views/countries/romania.php';
-        break;
-
-    case 'russia':
-        require dirname(__DIR__) . '/Views/countries/russia.php';
-        break;
-
-    case 'rwanda':
-        require dirname(__DIR__) . '/Views/countries/rwanda.php';
-        break;
-
-    case 'sao_tome_and_principe':
-        require dirname(__DIR__) . '/Views/countries/sao_tome_and_principe.php';
-        break;
-
-    case 'saudi_arabia':
-        require dirname(__DIR__) . '/Views/countries/saudi_arabia.php';
-        break;
-
-    case 'senegal':
-        require dirname(__DIR__) . '/Views/countries/senegal.php';
-        break;
-
-    case 'serbia':
-        require dirname(__DIR__) . '/Views/countries/serbia.php';
-        break;
-
-    case 'seychelles':
-        require dirname(__DIR__) . '/Views/countries/seychelles.php';
-        break;
-
-    case 'sierra_leone':
-        require dirname(__DIR__) . '/Views/countries/sierra_leone.php';
-        break;
-
-    case 'singapore':
-        require dirname(__DIR__) . '/Views/countries/singapore.php';
-        break;
-
-    case 'slovakia':
-        require dirname(__DIR__) . '/Views/countries/slovakia.php';
-        break;
-
-    case 'slovenia':
-        require dirname(__DIR__) . '/Views/countries/slovenia.php';
-        break;
-
-    case 'solomon_islands':
-        require dirname(__DIR__) . '/Views/countries/solomon_islands.php';
-        break;
-
-    case 'somalia':
-        require dirname(__DIR__) . '/Views/countries/somalia.php';
-        break;
-
-    case 'south_africa':
-        require dirname(__DIR__) . '/Views/countries/south_africa.php';
-        break;
-
-    case 'south_sudan':
-        require dirname(__DIR__) . '/Views/countries/south_sudan.php';
-        break;
-
-    case 'spain':
-        require dirname(__DIR__) . '/Views/countries/spain.php';
-        break;
-
-    case 'sri_lanka':
-        require dirname(__DIR__) . '/Views/countries/sri_lanka.php';
-        break;
-
-    case 'sudan':
-        require dirname(__DIR__) . '/Views/countries/sudan.php';
-        break;
-
-    case 'suriname':
-        require dirname(__DIR__) . '/Views/countries/suriname.php';
-        break;
-
-    case 'sweden':
-        require dirname(__DIR__) . '/Views/countries/sweden.php';
-        break;
-
-    case 'switzerland':
-        require dirname(__DIR__) . '/Views/countries/switzerland.php';
-        break;
-
-    case 'tajikistan':
-        require dirname(__DIR__) . '/Views/countries/tajikistan.php';
-        break;
+// Malawi Page
+$router->get("/malawi", [MalawiController::class, "index"]);
 
-    case 'tanzania':
-        require dirname(__DIR__) . '/Views/countries/tanzania.php';
-        break;
+// Malaysia Page
+$router->get("/malaysia", [MalaysiaController::class, "index"]);
 
-    case 'thailand':
-        require dirname(__DIR__) . '/Views/countries/thailand.php';
-        break;
+// Maldives Page
+$router->get('/maldives', [MaldivesController::class, "index"]);
 
-    case 'togo':
-        require dirname(__DIR__) . '/Views/countries/togo.php';
-        break;
+// Mali Page
+$router->get("/mali", [MaliController::class, "index"]);
 
-    case 'tonga':
-        require dirname(__DIR__) . '/Views/countries/tonga.php';
-        break;
+// Malta Page
+$router->get("/malta", [MaltaController::class, "index"]);
 
-    case 'trinidad_and_tobago':
-        require dirname(__DIR__) . '/Views/countries/trinidad_and_tobago.php';
-        break;
+// Marshall Islands Page
+$router->get("/marshallislands", [MarshallIslandsController::class, 'index']);
 
-    case 'tunisia':
-        require dirname(__DIR__) . '/Views/countries/tunisia.php';
-        break;
+// Mauritania Page
+$router->get("/mauritania", [MauritaniaController::class, "index"]);
 
-    case 'turkey':
-        require dirname(__DIR__) . '/Views/countries/turkey.php';
-        break;
+// Mauritius Page
+$router->get("/mauritius", [MauritiusController::class, "index"]);
 
-    case 'turkmenistan':
-        require dirname(__DIR__) . '/Views/countries/turkmenistan.php';
-        break;
+// Mexico Page
+$router->get('/mexico', [MexicoController::class, "index"]);
 
-    case 'tuvalu':
-        require dirname(__DIR__) . '/Views/countries/tuvalu.php';
-        break;
+// Micronesia Page
+$router->get("/micronesia", [MicronesiaController::class, "index"]);
 
-    case 'uganda':
-        require dirname(__DIR__) . '/Views/countries/uganda.php';
-        break;
+// Moldova Page
+$router->get("/moldova", [MoldovaController::class, "index"]);
 
-    case 'ukraine':
-        require dirname(__DIR__) . '/Views/countries/ukraine.php';
-        break;
+// Monaco Page
+$router->get("/monaco", [MonacoController::class, "index"]);
 
-    case 'united_arab_emirates':
-        require dirname(__DIR__) . '/Views/countries/united_arab_emirates.php';
-        break;
+// Mongolia Page
+$router->get("/mongolia", [MongoliaController::class, "index"]);
 
-    case 'united_kingdom':
-        require dirname(__DIR__) . '/Views/countries/united_kingdom.php';
-        break;
+// Montenegro Page
+$router->get("/montenegro", [MontenegroController::class, "index"]);
 
-    case 'united_states':
-        require dirname(__DIR__) . '/Views/countries/united_states.php';
-        break;
+// Morocco Page
+$router->get("/morocco", [MoroccoController::class, "index"]);
 
-    case 'uruguay':
-        require dirname(__DIR__) . '/Views/countries/uruguay.php';
-        break;
+// Mozambique Page
+$router->get("/mozambique", [MozambiqueController::class, "index"]);
 
-    case 'uzbekistan':
-        require dirname(__DIR__) . '/Views/countries/uzbekistan.php';
-        break;
 
-    case 'vanuatu':
-        require dirname(__DIR__) . '/Views/countries/vanuatu.php';
-        break;
 
-    case 'vatican_city':
-        require dirname(__DIR__) . '/Views/countries/vatican_city.php';
-        break;
+// Namibia Page
+$router->get("/namibia", [NamibiaController::class, "index"]);
 
-    case 'venezuela':
-        require dirname(__DIR__) . '/Views/countries/venezuela.php';
-        break;
+// Nauru Page
+$router->get("/nauru", [NauruController::class, "index"]);
 
-    case 'vietnam':
-        require dirname(__DIR__) . '/Views/countries/vietnam.php';
-        break;
+// Nepal Page
+$router->get("/nepal", [NepalController::class, "index"]);
 
-    case 'wales':
-        require dirname(__DIR__) . '/Views/countries/wales.php';
-        break;
+// Netherlands Page
+$router->get("/netherlands", [NetherlandsController::class, "index"]);
 
-    case 'yemen':
-        require dirname(__DIR__) . '/Views/countries/yemen.php';
-        break;
+// New Zealand Page
+$router->get("/newzealand", [NewZealandController::class, "index"]);
 
-    case 'zambia':
-        require dirname(__DIR__) . '/Views/countries/zambia.php';
-        break;
+// Nicaragua Page
+$router->get("/nicaragua", [NicaraguaController::class, "index"]);
 
-    case 'zimbabwe':
-        require dirname(__DIR__) . '/Views/countries/zimbabwe.php';
-        break;
+// Niger Page
+$router->get("/niger", [NigerController::class, "index"]);
 
+// Nigeria Page
+$router->get("/nigeria", [NigeriaController::class, "index"]);
 
+// North Macedonia Page
+$router->get("/northmacedonia", [NorthMacedoniaController::class, "index"]);
 
+// Norway Page
+$router->get("/norway", [NorwayController::class, "index"]);
 
 
 
 
 
 
-    case 'getresearchsitedata':
-        require dirname(__DIR__) . '/Models/getresearchsitedata.php';
-        break;
+// Oman Page
+$router->get("/oman", [OmanController::class, "index"]);
 
-    case 'getpapersdata':
-        require dirname(__DIR__) . '/Models/getpapersdata.php';
-        break;
 
-    case 'getpapersdataforadmin':
-        require dirname(__DIR__) . '/Models/getpapersdataforadmin.php';
-        break;
 
-    case 'getmagazinedata':
-        require dirname(__DIR__) . '/Models/getmagazinedata.php';
-        break;
 
-    case 'getjournaldata':
-        require dirname(__DIR__) . '/Models/getjournaldata.php';
-        break;
+// Pakistan Page
+$router->get("/pakistan", [PakistanController::class, "index"]);
 
-    case 'getnewspaperdata':
-        require dirname(__DIR__) . '/Models/getnewspaperdata.php';
-        break;
+// Palau Page
+$router->get("/palau", [PalauController::class, "index"]);
 
-    case 'getconferencedata':
-        require dirname(__DIR__) . '/Models/getconferencedata.php';
-        break;
+// Panama Page
+$router->get("/panama", [PanamaController::class, "index"]);
 
-    case 'getytchanneldata':
-        require dirname(__DIR__) . '/Models/getytchanneldata.php';
-        break;
+// Papua New Guinea Page
+$router->get("/papua", [PapuaNewGuineaController::class, "index"]);
 
-    case 'getscientistdata':
-        require dirname(__DIR__) . '/Models/getscientistdata.php';
-        break;
+// Paraguay Page
+$router->get("/paraguay", [ParaguayController::class, "index"]);
 
-    case 'getmoviedata':
-        require dirname(__DIR__) . '/Models/getmoviedata.php';
-        break;
+// Peru Page
+$router->get("/peru", [PeruController::class, "index"]);
 
-    case 'getwebseriesdata':
-        require dirname(__DIR__) . '/Models/getwebseriesdata.php';
-        break;
+// Philippines Page
+$router->get("/philippines", [PhilippinesController::class, "index"]);
 
-    case 'getawards':
-        require dirname(__DIR__) . '/Models/getawards.php';
-        break;
+// Poland Page
+$router->get("/poland", [PolandController::class, "index"]);
 
-    case 'getobservatories':
-        require dirname(__DIR__) . '/Models/getobservatories.php';
-        break;
+// Portugal Page
+$router->get("/portugal", [PortugalController::class, "index"]);
 
-    case 'gettelescopeworkshop':
-        require dirname(__DIR__) . '/Models/gettelescopeworkshop.php';
-        break;
 
-    case 'getfeedbackdata':
-        require dirname(__DIR__) . '/Models/getfeedbackdata.php';
-        break;
 
-    case 'getchatmsg':
-        require dirname(__DIR__) . '/Models/getchatmsg.php';
-        break;
 
-    case 'savechat':
-        require dirname(__DIR__) . '/Models/savechat.php';
-        break;
+// Qatar Page
+$router->get("/qatar", [QatarController::class, "index"]);
 
-    case 'showallregusers':
-        require dirname(__DIR__) . '/Models/showallregusers.php';
-        break;
 
-    case 'getusernotifications':
-        require dirname(__DIR__) . '/Models/getusernotifications.php';
-        break;
 
-    case 'getsubmittedpapersdata':
-        require dirname(__DIR__) . '/Models/getsubmittedpapersdata.php';
-        break;
 
-    case 'getsubmittedfeedbackdata':
-        require dirname(__DIR__) . '/Models/getsubmittedfeedbackdata.php';
-        break;
+// Romania Page
+$router->get("/romania", [RomaniaController::class, "index"]);
 
-    case 'getuserlogindata':
-        require dirname(__DIR__) . '/Models/getuserlogindata.php';
-        break;
+// Russia Page
+$router->get("/russia", [RussiaController::class, "index"]);
 
-    case 'checklogin':
-        require dirname(__DIR__) . '/Models/checklogin.php';
-        break;
+// Rwanda Page
+$router->get("/rwanda", [RwandaController::class, "index"]);
 
 
 
 
 
+// Sao Tome and Principe Page
+$router->get("/sao", [SaoTomeAndPrincipeController::class, "index"]);
 
+// Saudi Arabia Page
+$router->get("/saudi", [SaudiArabiaController::class, "index"]);
 
+// Senegal Page
+$router->get("/senegal", [SenegalController::class, "index"]);
 
+// Serbia Page
+$router->get("/serbia", [SerbiaController::class, "index"]);
 
+// Seychelles Page
+$router->get("/seychelles", [SeychellesController::class, "index"]);
 
+// Sierra Leone Page
+$router->get("/sierra", [SierraLeoneController::class, "index"]);
 
+// Singapore Page
+$router->get("/singapore", [SingaporeController::class, "index"]);
 
+// Slovakia Page
+$router->get("/slovakia", [SlovakiaController::class, "index"]);
 
+// Slovenia Page
+$router->get("/slovenia", [SloveniaController::class, "index"]);
 
+// Solomon Islands Page
+$router->get("/solomon", [SolomonIslandsController::class, "index"]);
 
+// Somalia Page
+$router->get("/somalia", [SomaliaController::class, "index"]);
 
+// South Africa Page
+$router->get("/southafrica", [SouthAfricaController::class, "index"]);
 
+// South Sudan Page
+$router->get("/southsudan", [SouthSudanController::class, "index"]);
 
+// Spain Page
+$router->get("/spain", [SpainController::class, "index"]);
 
+// Sri Lanka Page
+$router->get("/srilanka", [SriLankaController::class, "index"]);
 
+// Sudan Page
+$router->get("/sudan", [SudanController::class, "index"]);
 
-    case 'getafghanistandata':
-        require dirname(__DIR__) . '/Models/world/getafghanistandata.php';
-        break;
+// Suriname Page
+$router->get("/suriname", [SurinameController::class, "index"]);
 
-    case 'getalbaniadata':
-        require dirname(__DIR__) . '/Models/world/getalbaniadata.php';
-        break;
+// Sweden Page
+$router->get("/sweden", [SwedenController::class, "index"]);
 
-    case 'getalgeriadata':
-        require dirname(__DIR__) . '/Models/world/getalgeriadata.php';
-        break;
+// Switzerland Page
+$router->get("/switzerland", [SwitzerlandController::class, "index"]);
 
-    case 'getandorradata':
-        require dirname(__DIR__) . '/Models/world/getandorradata.php';
-        break;
 
-    case 'getangoladata':
-        require dirname(__DIR__) . '/Models/world/getangoladata.php';
-        break;
 
-    case 'getantiguaandbarbudadata':
-        require dirname(__DIR__) . '/Models/world/getantiguaandbarbudadata.php';
-        break;
 
-    case 'getargentinadata':
-        require dirname(__DIR__) . '/Models/world/getargentinadata.php';
-        break;
+// Tajikistan Page
+$router->get("/tajikistan", [TajikistanController::class, "index"]);
 
-    case 'getarmeniadata':
-        require dirname(__DIR__) . '/Models/world/getarmeniadata.php';
-        break;
+// Tanzania Page
+$router->get("/tanzania", [TanzaniaController::class, "index"]);
 
-    case 'getaustraliadata':
-        require dirname(__DIR__) . '/Models/world/getaustraliadata.php';
-        break;
+// Thailand Page
+$router->get("/thailand", [ThailandController::class, "index"]);
 
-    case 'getaustriadata':
-        require dirname(__DIR__) . '/Models/world/getaustriadata.php';
-        break;
+// Togo Page
+$router->get("/togo", [TogoController::class, "index"]);
 
-    case 'getazerbaijandata':
-        require dirname(__DIR__) . '/Models/world/getazerbaijandata.php';
-        break;
+// Tonga Page
+$router->get("/tonga", [TongaController::class, "index"]);
 
-    case 'getbahamasdata':
-        require dirname(__DIR__) . '/Models/world/getbahamasdata.php';
-        break;
+// Trinidad And Tobago Page
+$router->get("/trinidad", [TrinidadAndTobagoController::class, "index"]);
 
-    case 'getbahraindata':
-        require dirname(__DIR__) . '/Models/world/getbahraindata.php';
-        break;
+// Tunisia Page
+$router->get("/tunisia", [TunisiaController::class, "index"]);
 
-    case 'getbangladeshdata':
-        require dirname(__DIR__) . '/Models/world/getbangladeshdata.php';
-        break;
+// Turkey Page
+$router->get("/turkey", [TurkeyController::class, "index"]);
 
-    case 'getbarbadosdata':
-        require dirname(__DIR__) . '/Models/world/getbarbadosdata.php';
-        break;
+// Turkmenistan Page
+$router->get("/turkmenistan", [TurkmenistanController::class, "index"]);
 
-    case 'getbelarusdata':
-        require dirname(__DIR__) . '/Models/world/getbelarusdata.php';
-        break;
+// Tuvalu Page
+$router->get("/tuvalu", [TuvaluController::class, "index"]);
 
-    case 'getbelgiumdata':
-        require dirname(__DIR__) . '/Models/world/getbelgiumdata.php';
-        break;
 
-    case 'getbelizedata':
-        require dirname(__DIR__) . '/Models/world/getbelizedata.php';
-        break;
 
-    case 'getbenindata':
-        require dirname(__DIR__) . '/Models/world/getbenindata.php';
-        break;
 
-    case 'getbhutandata':
-        require dirname(__DIR__) . '/Models/world/getbhutandata.php';
-        break;
 
-    case 'getboliviadata':
-        require dirname(__DIR__) . '/Models/world/getboliviadata.php';
-        break;
 
-    case 'getbosniaandherzegovinadata':
-        require dirname(__DIR__) . '/Models/world/getbosniaandherzegovinadata.php';
-        break;
 
-    case 'getbotswanadata':
-        require dirname(__DIR__) . '/Models/world/getbotswanadata.php';
-        break;
+// Uganda Page
+$router->get("/uganda", [UgandaController::class, "index"]);
 
-    case 'getbrazildata':
-        require dirname(__DIR__) . '/Models/world/getbrazildata.php';
-        break;
+// Ukraine Page
+$router->get("/ukraine", [UkraineController::class, "index"]);
 
-    case 'getbruneidata':
-        require dirname(__DIR__) . '/Models/world/getbruneidata.php';
-        break;
+// United Arab Emirates Page
+$router->get("/uae", [UnitedArabEmiratesController::class, "index"]);
 
-    case 'getbulgariadata':
-        require dirname(__DIR__) . '/Models/world/getbulgariadata.php';
-        break;
 
-    case 'getburkinafasodata':
-        require dirname(__DIR__) . '/Models/world/getburkinafasodata.php';
-        break;
+// United Kingdom Page
+$router->get("/uk", [UnitedKingdomController::class, "index"]);
 
-    case 'getburundidata':
-        require dirname(__DIR__) . '/Models/world/getburundidata.php';
-        break;
+// United States of America Page
+$router->get("/usa", [USAController::class, "index"]);
 
-    case 'getcaboverdedata':
-        require dirname(__DIR__) . '/Models/world/getcaboverdedata.php';
-        break;
+// Uruguay Page
+$router->get("/uruguay", [UruguayController::class, "index"]);
 
-    case 'getcambodiadata':
-        require dirname(__DIR__) . '/Models/world/getcambodiadata.php';
-        break;
 
-    case 'getcameroondata':
-        require dirname(__DIR__) . '/Models/world/getcameroondata.php';
-        break;
+// Uzbekistan Page
+$router->get("/uzbekistan", [UzbekistanController::class, "index"]);
 
-    case 'getcanadadata':
-        require dirname(__DIR__) . '/Models/world/getcanadadata.php';
-        break;
 
-    case 'getcentralafricanrepublicdata':
-        require dirname(__DIR__) . '/Models/world/getcentralafricanrepublicdata.php';
-        break;
 
-    case 'getchaddata':
-        require dirname(__DIR__) . '/Models/world/getchaddata.php';
-        break;
+// Vanuatu Page
+$router->get("/vanuatu", [VanuatuController::class, "index"]);
 
-    case 'getchiledata':
-        require dirname(__DIR__) . '/Models/world/getchiledata.php';
-        break;
+// Vatican City Page
+$router->get("/vatican", [VaticanCityController::class, "index"]);
 
-    case 'getchinadata':
-        require dirname(__DIR__) . '/Models/world/getchinadata.php';
-        break;
+// Venezuela Page
+$router->get("/venezuela", [VenezuelaController::class, "index"]);
 
-    case 'getcolombiadata':
-        require dirname(__DIR__) . '/Models/world/getcolombiadata.php';
-        break;
+// Vietnam Page
+$router->get("/vietnam", [VietnamController::class, "index"]);
 
-    case 'getcomorosdata':
-        require dirname(__DIR__) . '/Models/world/getcomorosdata.php';
-        break;
 
-    case 'getcongo(congo-brazzaville)data':
-        require dirname(__DIR__) . '/Models/world/getcongo(congo-brazzaville)data.php';
-        break;
 
-    case 'getcongo_democraticrepublicofthecongokinshasadata':
-        require dirname(__DIR__) . '/Models/world/getcongo_democraticrepublicofthecongokinshasadata.php';
-        break;
+// Wales Page
+$router->get("/wales", [WalesController::class, "index"]);
 
-    case 'getcostaricadata':
-        require dirname(__DIR__) . '/Models/world/getcostaricadata.php';
-        break;
 
-    case 'getcroatiadata':
-        require dirname(__DIR__) . '/Models/world/getcroatiadata.php';
-        break;
 
-    case 'getcubadata':
-        require dirname(__DIR__) . '/Models/world/getcubadata.php';
-        break;
+// Yemen Page
+$router->get("/yemen", [YemenController::class, "index"]);
 
-    case 'getcyprusdata':
-        require dirname(__DIR__) . '/Models/world/getcyprusdata.php';
-        break;
 
-    case 'getczechiadata':
-        require dirname(__DIR__) . '/Models/world/getczechiadata.php';
-        break;
 
-    case 'getdenmarkdata':
-        require dirname(__DIR__) . '/Models/world/getdenmarkdata.php';
-        break;
+// Zambia Page
+$router->get("/zambia", [ZambiaController::class, "index"]);
 
-    case 'getdjiboutidata':
-        require dirname(__DIR__) . '/Models/world/getdjiboutidata.php';
-        break;
+// Zimbabwe Page
+$router->get("/zimbabwe", [ZimbabweController::class, "index"]);
 
-    case 'getdominicadata':
-        require dirname(__DIR__) . '/Models/world/getdominicadata.php';
-        break;
 
-    case 'getdominicanrepublicdata':
-        require dirname(__DIR__) . '/Models/world/getdominicanrepublicdata.php';
-        break;
 
-    case 'getecuadordata':
-        require dirname(__DIR__) . '/Models/world/getecuadordata.php';
-        break;
-
-    case 'getegyptdata':
-        require dirname(__DIR__) . '/Models/world/getegyptdata.php';
-        break;
-
-    case 'getelsalvadordata':
-        require dirname(__DIR__) . '/Models/world/getelsalvadordata.php';
-        break;
-
-    case 'getequatorialguineadata':
-        require dirname(__DIR__) . '/Models/world/getequatorialguineadata.php';
-        break;
-
-    case 'geteritreadata':
-        require dirname(__DIR__) . '/Models/world/geteritreadata.php';
-        break;
-
-    case 'getestoniadata':
-        require dirname(__DIR__) . '/Models/world/getestoniadata.php';
-        break;
-
-    case 'geteswatinidata':
-        require dirname(__DIR__) . '/Models/world/geteswatinidata.php';
-        break;
-
-    case 'getethiopiadata':
-        require dirname(__DIR__) . '/Models/world/getethiopiadata.php';
-        break;
-
-    case 'getfijidata':
-        require dirname(__DIR__) . '/Models/world/getfijidata.php';
-        break;
-
-    case 'getfinlanddata':
-        require dirname(__DIR__) . '/Models/world/getfinlanddata.php';
-        break;
-
-    case 'getfrancedata':
-        require dirname(__DIR__) . '/Models/world/getfrancedata.php';
-        break;
-
-    case 'getgabondata':
-        require dirname(__DIR__) . '/Models/world/getgabondata.php';
-        break;
-
-    case 'getgambiadata':
-        require dirname(__DIR__) . '/Models/world/getgambiadata.php';
-        break;
-
-    case 'getgeorgiadata':
-        require dirname(__DIR__) . '/Models/world/getgeorgiadata.php';
-        break;
-
-    case 'getgermanydata':
-        require dirname(__DIR__) . '/Models/world/getgermanydata.php';
-        break;
-
-    case 'getghanadata':
-        require dirname(__DIR__) . '/Models/world/getghanadata.php';
-        break;
-
-    case 'getgreecedata':
-        require dirname(__DIR__) . '/Models/world/getgreecedata.php';
-        break;
-
-    case 'getgrenadadata':
-        require dirname(__DIR__) . '/Models/world/getgrenadadata.php';
-        break;
-
-    case 'getguatemaladata':
-        require dirname(__DIR__) . '/Models/world/getguatemaladata.php';
-        break;
-
-    case 'getguineadata':
-        require dirname(__DIR__) . '/Models/world/getguineadata.php';
-        break;
-
-    case 'getguinea-bissaudata':
-        require dirname(__DIR__) . '/Models/world/getguinea-bissaudata.php';
-        break;
-
-    case 'getguyanadata':
-        require dirname(__DIR__) . '/Models/world/getguyanadata.php';
-        break;
-
-    case 'gethaitidata':
-        require dirname(__DIR__) . '/Models/world/gethaitidata.php';
-        break;
-
-    case 'gethondurasdata':
-        require dirname(__DIR__) . '/Models/world/gethondurasdata.php';
-        break;
-
-    case 'gethungarydata':
-        require dirname(__DIR__) . '/Models/world/gethungarydata.php';
-        break;
-
-    case 'geticelanddata':
-        require dirname(__DIR__) . '/Models/world/geticelanddata.php';
-        break;
-
-    case 'getindiadata':
-        require dirname(__DIR__) . '/Models/world/getindiadata.php';
-        break;
-
-    case 'getindonesiadata':
-        require dirname(__DIR__) . '/Models/world/getindonesiadata.php';
-        break;
-
-    case 'getirandata':
-        require dirname(__DIR__) . '/Models/world/getirandata.php';
-        break;
-
-    case 'getiraqdata':
-        require dirname(__DIR__) . '/Models/world/getiraqdata.php';
-        break;
-
-    case 'getirelanddata':
-        require dirname(__DIR__) . '/Models/world/getirelanddata.php';
-        break;
-
-    case 'getisraeldata':
-        require dirname(__DIR__) . '/Models/world/getisraeldata.php';
-        break;
-
-    case 'getitalydata':
-        require dirname(__DIR__) . '/Models/world/getitalydata.php';
-        break;
-
-    case 'getjamaicadata':
-        require dirname(__DIR__) . '/Models/world/getjamaicadata.php';
-        break;
-
-    case 'getjapandata':
-        require dirname(__DIR__) . '/Models/world/getjapandata.php';
-        break;
-
-    case 'getjordandata':
-        require dirname(__DIR__) . '/Models/world/getjordandata.php';
-        break;
-
-    case 'getkazakhstandata':
-        require dirname(__DIR__) . '/Models/world/getkazakhstandata.php';
-        break;
-
-    case 'getkenyadata':
-        require dirname(__DIR__) . '/Models/world/getkenyadata.php';
-        break;
-
-    case 'getkiribatidata':
-        require dirname(__DIR__) . '/Models/world/getkiribatidata.php';
-        break;
-
-    case 'getnorthkoreadata':
-        require dirname(__DIR__) . '/Models/world/getnorthkoreadata.php';
-        break;
-
-    case 'getsouthkoreadata':
-        require dirname(__DIR__) . '/Models/world/getsouthkoreadata.php';
-        break;
-
-    case 'getkuwaitdata':
-        require dirname(__DIR__) . '/Models/world/getkuwaitdata.php';
-        break;
-
-    case 'getkyrgyzstandata':
-        require dirname(__DIR__) . '/Models/world/getkyrgyzstandata.php';
-        break;
-
-    case 'getlaosdata':
-        require dirname(__DIR__) . '/Models/world/getlaosdata.php';
-        break;
-
-    case 'getlatviadata':
-        require dirname(__DIR__) . '/Models/world/getlatviadata.php';
-        break;
-
-    case 'getlebanondata':
-        require dirname(__DIR__) . '/Models/world/getlebanondata.php';
-        break;
-
-    case 'getlesothodata':
-        require dirname(__DIR__) . '/Models/world/getlesothodata.php';
-        break;
-
-    case 'getliberiadata':
-        require dirname(__DIR__) . '/Models/world/getliberiadata.php';
-        break;
-
-    case 'getlibyadata':
-        require dirname(__DIR__) . '/Models/world/getlibyadata.php';
-        break;
-
-    case 'getliechtensteindata':
-        require dirname(__DIR__) . '/Models/world/getliechtensteindata.php';
-        break;
-
-    case 'getlithuaniadata':
-        require dirname(__DIR__) . '/Models/world/getlithuaniadata.php';
-        break;
-
-    case 'getluxembourgdata':
-        require dirname(__DIR__) . '/Models/world/getluxembourgdata.php';
-        break;
-
-    case 'getmadagascardata':
-        require dirname(__DIR__) . '/Models/world/getmadagascardata.php';
-        break;
-
-    case 'getmalawidata':
-        require dirname(__DIR__) . '/Models/world/getmalawidata.php';
-        break;
-
-    case 'getmalaysiadata':
-        require dirname(__DIR__) . '/Models/world/getmalaysiadata.php';
-        break;
-
-    case 'getmaldivesdata':
-        require dirname(__DIR__) . '/Models/world/getmaldivesdata.php';
-        break;
-
-    case 'getmalidata':
-        require dirname(__DIR__) . '/Models/world/getmalidata.php';
-        break;
-
-    case 'getmaltadata':
-        require dirname(__DIR__) . '/Models/world/getmaltadata.php';
-        break;
-
-    case 'getmarshallislandsdata':
-        require dirname(__DIR__) . '/Models/world/getmarshallislandsdata.php';
-        break;
-
-    case 'getmauritaniadata':
-        require dirname(__DIR__) . '/Models/world/getmauritaniadata.php';
-        break;
-
-    case 'getmauritiusdata':
-        require dirname(__DIR__) . '/Models/world/getmauritiusdata.php';
-        break;
-
-    case 'getmexicodata':
-        require dirname(__DIR__) . '/Models/world/getmexicodata.php';
-        break;
-
-    case 'getmicronesiadata':
-        require dirname(__DIR__) . '/Models/world/getmicronesiadata.php';
-        break;
-
-    case 'getmoldovadata':
-        require dirname(__DIR__) . '/Models/world/getmoldovadata.php';
-        break;
-
-    case 'getmonacodata':
-        require dirname(__DIR__) . '/Models/world/getmonacodata.php';
-        break;
-
-    case 'getmongoliadata':
-        require dirname(__DIR__) . '/Models/world/getmongoliadata.php';
-        break;
-
-    case 'getmontenegrodata':
-        require dirname(__DIR__) . '/Models/world/getmontenegrodata.php';
-        break;
-
-    case 'getmoroccodata':
-        require dirname(__DIR__) . '/Models/world/getmoroccodata.php';
-        break;
-
-    case 'getmozambiquedata':
-        require dirname(__DIR__) . '/Models/world/getmozambiquedata.php';
-        break;
-
-    case 'getnamibiadata':
-        require dirname(__DIR__) . '/Models/world/getnamibiadata.php';
-        break;
-
-    case 'getnaurudata':
-        require dirname(__DIR__) . '/Models/world/getnaurudata.php';
-        break;
-
-    case 'getnepaldata':
-        require dirname(__DIR__) . '/Models/world/getnepaldata.php';
-        break;
-
-    case 'getnetherlandsdata':
-        require dirname(__DIR__) . '/Models/world/getnetherlandsdata.php';
-        break;
-
-    case 'getnewzealanddata':
-        require dirname(__DIR__) . '/Models/world/getnewzealanddata.php';
-        break;
-
-    case 'getnicaraguadata':
-        require dirname(__DIR__) . '/Models/world/getnicaraguadata.php';
-        break;
-
-    case 'getnigerdata':
-        require dirname(__DIR__) . '/Models/world/getnigerdata.php';
-        break;
-
-    case 'getnigeriadata':
-        require dirname(__DIR__) . '/Models/world/getnigeriadata.php';
-        break;
-
-    case 'getnorthmacedoniadata':
-        require dirname(__DIR__) . '/Models/world/getnorthmacedoniadata.php';
-        break;
-
-    case 'getnorwaydata':
-        require dirname(__DIR__) . '/Models/world/getnorwaydata.php';
-        break;
-
-    case 'getomandata':
-        require dirname(__DIR__) . '/Models/world/getomandata.php';
-        break;
-
-    case 'getpakistandata':
-        require dirname(__DIR__) . '/Models/world/getpakistandata.php';
-        break;
-
-    case 'getpalaudata':
-        require dirname(__DIR__) . '/Models/world/getpalaudata.php';
-        break;
-
-    case 'getpanamadata':
-        require dirname(__DIR__) . '/Models/world/getpanamadata.php';
-        break;
-
-    case 'getpapuanewguineadata':
-        require dirname(__DIR__) . '/Models/world/getpapuanewguineadata.php';
-        break;
-
-    case 'getparaguaydata':
-        require dirname(__DIR__) . '/Models/world/getparaguaydata.php';
-        break;
-
-    case 'getperudata':
-        require dirname(__DIR__) . '/Models/world/getperudata.php';
-        break;
-
-    case 'getphilippinesdata':
-        require dirname(__DIR__) . '/Models/world/getphilippinesdata.php';
-        break;
-
-    case 'getpolanddata':
-        require dirname(__DIR__) . '/Models/world/getpolanddata.php';
-        break;
-
-    case 'getportugaldata':
-        require dirname(__DIR__) . '/Models/world/getportugaldata.php';
-        break;
-
-    case 'getqatardata':
-        require dirname(__DIR__) . '/Models/world/getqatardata.php';
-        break;
-
-    case 'getromaniadata':
-        require dirname(__DIR__) . '/Models/world/getromaniadata.php';
-        break;
-
-    case 'getrussiadata':
-        require dirname(__DIR__) . '/Models/world/getrussiadata.php';
-        break;
-
-    case 'getrwandadata':
-        require dirname(__DIR__) . '/Models/world/getrwandadata.php';
-        break;
-
-    case 'getsaotomeandprincipedata':
-        require dirname(__DIR__) . '/Models/world/getsaotomeandprincipedata.php';
-        break;
-
-    case 'getsaudiarabiadata':
-        require dirname(__DIR__) . '/Models/world/getsaudiarabiadata.php';
-        break;
-
-    case 'getsenegaldata':
-        require dirname(__DIR__) . '/Models/world/getsenegaldata.php';
-        break;
-
-    case 'getserbiadata':
-        require dirname(__DIR__) . '/Models/world/getserbiadata.php';
-        break;
-
-    case 'getseychellesdata':
-        require dirname(__DIR__) . '/Models/world/getseychellesdata.php';
-        break;
-
-    case 'getsierraleonedata':
-        require dirname(__DIR__) . '/Models/world/getsierraleonedata.php';
-        break;
-
-    case 'getsingaporedata':
-        require dirname(__DIR__) . '/Models/world/getsingaporedata.php';
-        break;
-
-    case 'getslovakiadata':
-        require dirname(__DIR__) . '/Models/world/getslovakiadata.php';
-        break;
-
-    case 'getsloveniadata':
-        require dirname(__DIR__) . '/Models/world/getsloveniadata.php';
-        break;
-
-    case 'getsolomonislandsdata':
-        require dirname(__DIR__) . '/Models/world/getsolomonislandsdata.php';
-        break;
-
-    case 'getsomaliadata':
-        require dirname(__DIR__) . '/Models/world/getsomaliadata.php';
-        break;
-
-    case 'getsouthafricadata':
-        require dirname(__DIR__) . '/Models/world/getsouthafricadata.php';
-        break;
-
-    case 'getsouthsudandata':
-        require dirname(__DIR__) . '/Models/world/getsouthsudandata.php';
-        break;
-
-    case 'getspaindata':
-        require dirname(__DIR__) . '/Models/world/getspaindata.php';
-        break;
-
-    case 'getsrilankadata':
-        require dirname(__DIR__) . '/Models/world/getsrilankadata.php';
-        break;
-
-    case 'getsudandata':
-        require dirname(__DIR__) . '/Models/world/getsudandata.php';
-        break;
-
-    case 'getsurinamedata':
-        require dirname(__DIR__) . '/Models/world/getsurinamedata.php';
-        break;
-
-    case 'getswedendata':
-        require dirname(__DIR__) . '/Models/world/getswedendata.php';
-        break;
-
-    case 'getswitzerlanddata':
-        require dirname(__DIR__) . '/Models/world/getswitzerlanddata.php';
-        break;
-
-    case 'gettajikistandata':
-        require dirname(__DIR__) . '/Models/world/gettajikistandata.php';
-        break;
-
-    case 'gettanzaniadata':
-        require dirname(__DIR__) . '/Models/world/gettanzaniadata.php';
-        break;
-
-    case 'getthailanddata':
-        require dirname(__DIR__) . '/Models/world/getthailanddata.php';
-        break;
-
-    case 'gettogodata':
-        require dirname(__DIR__) . '/Models/world/gettogodata.php';
-        break;
-
-    case 'gettongadata':
-        require dirname(__DIR__) . '/Models/world/gettongadata.php';
-        break;
-
-    case 'gettrinidadandtobagodata':
-        require dirname(__DIR__) . '/Models/world/gettrinidadandtobagodata.php';
-        break;
-
-    case 'gettunisiadata':
-        require dirname(__DIR__) . '/Models/world/gettunisiadata.php';
-        break;
-
-    case 'getturkeydata':
-        require dirname(__DIR__) . '/Models/world/getturkeydata.php';
-        break;
-
-    case 'getturkmenistandata':
-        require dirname(__DIR__) . '/Models/world/getturkmenistandata.php';
-        break;
-
-    case 'gettuvaludata':
-        require dirname(__DIR__) . '/Models/world/gettuvaludata.php';
-        break;
-
-    case 'getugandadata':
-        require dirname(__DIR__) . '/Models/world/getugandadata.php';
-        break;
-
-    case 'getukrainedata':
-        require dirname(__DIR__) . '/Models/world/getukrainedata.php';
-        break;
-
-    case 'getunitedarabemiratesdata':
-        require dirname(__DIR__) . '/Models/world/getunitedarabemiratesdata.php';
-        break;
-
-    case 'getunitedkingdomdata':
-        require dirname(__DIR__) . '/Models/world/getunitedkingdomdata.php';
-        break;
-
-    case 'getunitedstatesdata':
-        require dirname(__DIR__) . '/Models/world/getunitedstatesdata.php';
-        break;
-
-    case 'geturuguaydata':
-        require dirname(__DIR__) . '/Models/world/geturuguaydata.php';
-        break;
-
-    case 'getuzbekistandata':
-        require dirname(__DIR__) . '/Models/world/getuzbekistandata.php';
-        break;
-
-    case 'getvanuatudata':
-        require dirname(__DIR__) . '/Models/world/getvanuatudata.php';
-        break;
-
-    case 'getvaticancitydata':
-        require dirname(__DIR__) . '/Models/world/getvaticancitydata.php';
-        break;
-
-    case 'getvenezueladata':
-        require dirname(__DIR__) . '/Models/world/getvenezueladata.php';
-        break;
-
-    case 'getvietnamdata':
-        require dirname(__DIR__) . '/Models/world/getvietnamdata.php';
-        break;
-
-    case 'getwalesdata':
-        require dirname(__DIR__) . '/Models/world/getwalesdata.php';
-        break;
-
-    case 'getyemendata':
-        require dirname(__DIR__) . '/Models/world/getyemendata.php';
-        break;
-
-    case 'getzambiadata':
-        require dirname(__DIR__) . '/Models/world/getzambiadata.php';
-        break;
-
-    case 'getzimbabwedata':
-        require dirname(__DIR__) . '/Models/world/getzimbabwedata.php';
-        break;
-
-    default:
-        http_response_code(404);
-        require dirname(__DIR__) . '/Views/404.php';
-        break;
-}*/
 
 $response = $router->dispatch($request);
 
