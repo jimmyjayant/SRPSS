@@ -136,6 +136,39 @@ use App\Controllers\Countries\G\GuyanaController;
 
 
 
+use App\Controllers\Countries\H\HaitiController;
+use App\Controllers\Countries\H\HondurasController;
+use App\Controllers\Countries\H\HungaryController;
+
+
+use App\Controllers\Countries\I\IcelandController;
+use App\Controllers\Countries\I\IndiaController;
+use App\Controllers\Countries\I\IndonesiaController;
+use App\Controllers\Countries\I\IranController;
+use App\Controllers\Countries\I\IraqController;
+use App\Controllers\Countries\I\IrelandController;
+use App\Controllers\Countries\I\IsraelController;
+use App\Controllers\Countries\I\ItalyController;
+
+
+use App\Controllers\Countries\J\JamaicaController;
+use App\Controllers\Countries\J\JapanController;
+use App\Controllers\Countries\J\JordanController;
+
+
+
+use App\Controllers\Countries\K\KazakhstanController;
+use App\Controllers\Countries\K\KenyaController;
+use App\Controllers\Countries\K\KiribatiController;
+use App\Controllers\Countries\K\NorthKoreaController;
+use App\Controllers\Countries\K\SouthKoreaController;
+use App\Controllers\Countries\K\KuwaitController;
+use App\Controllers\Countries\K\KyrgyzstanController;
+
+
+
+
+
 
 
 
@@ -263,7 +296,7 @@ $router->get("/andorra", [AndorraController::class, "index"]);
 $router->get("/angola", [AngolaController::class, "index"]);
 
 // Antigua and Barbuda
-$router->get("/antigua_and_barbuda", [AntiguaAndBarbudaController::class, "index"]);
+$router->get("/antigua_and_barbuda", [AntiguaController::class, "index"]);
 
 // Argentina Page
 $router->get("/argentina", [ArgentinaController::class, "index"]);
@@ -488,7 +521,7 @@ $router->get("/guyana", [GuyanaController::class, "index"]);
 
 
 
-// haiti Page
+// Haiti Page
 $router->get("/haiti", [HaitiController::class, "index"]);
 
 // Honduras Page
@@ -499,7 +532,75 @@ $router->get("/hungary", [HungaryController::class, "index"]);
 
 
 
+// Iceland Page
+$router->get("/iceland", [IcelandController::class, "index"]);
 
+// India Page
+$router->get("/india", [IndiaController::class, "index"]);
+
+// Indonesia Page
+$router->get("/indonesia", [IndonesiaController::class, "index"]);
+
+// Iran Page
+$router->get("/iran", [IranController::class, "index"]);
+
+// Iraq Page
+$router->get("/iraq", [IraqController::class, "index"]);
+
+// Ireland Page
+$router->get("/ireland", [IrelandController::class, "index"]);
+
+// Israel Page
+$router->get("/israel", [IsraelController::class, "index"]);
+
+// Italy Page
+$router->get("/italy", [ItalyController::class, "index"]);
+
+
+
+
+// Jamaica Page
+$router->get("/jamaica", [JamaicaController::class, "index"]);
+
+// Japan Page
+$router->get("/japan", [JapanController::class, "index"]);
+
+// Jordan Page
+$router->get("/jordan", [JordanController::class, "index"]);
+
+
+
+
+
+// Kazakhstan Page
+$router->get("/kazakhstan", [KazakhstanController::class, "index"]);
+
+// Kenya Page
+$router->get("/kenya", [KenyaController::class, "index"]);
+
+// Kiribati Page
+$router->get("/kiribati", [KiribatiController::class, 'index']);
+
+// North Korea Page
+$router->get("/northkorea", [NorthKoreaController::class, "index"]);
+
+// South Korea Page
+$router->get("/southkorea", [SouthKoreaController::class, "index"]);
+
+// Kuwait Page
+$router->get("/kuwait", [KuwaitController::class, "index"]);
+
+// Kyrgyzstan Page
+$router->get("/kyrgyzstan", [KyrgyzstanController::class, "index"]);
+
+
+
+
+
+// Laos Page
+$router->get("/laos", [LaosController::class, "index"]);
+
+// 
 
 
 
@@ -509,90 +610,6 @@ $router->get("/hungary", [HungaryController::class, "index"]);
 /*
 switch($page)
 {      
-    case 'haiti':
-        require dirname(__DIR__) . '/Views/countries/haiti.php';
-        break;
-
-    case 'honduras':
-        require dirname(__DIR__) . '/Views/countries/honduras.php';
-        break;
-
-    case 'hungary':
-        require dirname(__DIR__) . '/Views/countries/hungary.php';
-        break;
-
-    case 'iceland':
-        require dirname(__DIR__) . '/Views/countries/iceland.php';
-        break;
-
-    case 'india':
-        require dirname(__DIR__) . '/Views/countries/india.php';
-        break;
-
-    case 'indonesia':
-        require dirname(__DIR__) . '/Views/countries/indonesia.php';
-        break;
-
-    case 'iran':
-        require dirname(__DIR__) . '/Views/countries/iran.php';
-        break;
-
-    case 'iraq':
-        require dirname(__DIR__) . '/Views/countries/iraq.php';
-        break;
-    
-    case 'ireland':
-        require dirname(__DIR__) . '/Views/countries/ireland.php';
-        break;
-
-    case 'israel':
-        require dirname(__DIR__) . '/Views/countries/israel.php';
-        break;
-
-    case 'italy':
-        require dirname(__DIR__) . '/Views/countries/italy.php';
-        break;
-
-    case 'jamaica':
-        require dirname(__DIR__) . '/Views/countries/jamaica.php';
-        break;
-
-    case 'japan':
-        require dirname(__DIR__) . '/Views/countries/japan.php';
-        break;
-
-    case 'jordan':
-        require dirname(__DIR__) . '/Views/countries/jordan.php';
-        break;
-
-    case 'kazakhstan':
-        require dirname(__DIR__) . '/Views/countries/kazakhstan.php';
-        break;
-
-    case 'kenya':
-        require dirname(__DIR__) . '/Views/countries/kenya.php';
-        break;
-
-    case 'kiribati':
-        require dirname(__DIR__) . '/Views/countries/kiribati.php';
-        break;
-
-    case 'north_korea':
-        require dirname(__DIR__) . '/Views/countries/north_korea.php';
-        break;
-
-    case 'south_korea':
-        require dirname(__DIR__) . '/Views/countries/south_korea.php';
-        break;
-
-    case 'kuwait':
-        require dirname(__DIR__) . '/Views/countries/kuwait.php';
-        break;
-
-    case 'kyrgyzstan':
-        require dirname(__DIR__) . '/Views/countries/kyrgyzstan.php';
-        break;
-
     case 'laos':
         require dirname(__DIR__) . '/Views/countries/laos.php';
         break;
