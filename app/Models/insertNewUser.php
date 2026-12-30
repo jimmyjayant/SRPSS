@@ -38,7 +38,7 @@ if(($_SERVER["REQUEST_METHOD"] == "POST") && (isset($_POST["register_submit"])))
                 }
                 else
                 {
-                    require dirname(__DIR__) . '/Database/srpss_database_connection.php';
+                    require_once dirname(__DIR__) . '/Database/srpss_database_connection.php';
                     if(isset($error))
                     {
                         echo "<script>alert('{$error}');</script>";

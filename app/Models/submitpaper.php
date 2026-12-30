@@ -13,7 +13,7 @@
             $file_name = $_FILES['upload']['name'];
             $file_tmp = $_FILES['upload']['tmp_name'];
 
-            move_uploaded_file($file_tmp,"../writable/uploads/researchpapers/" . $file_name);
+            move_uploaded_file($file_tmp,dirname(__DIR__, 2) . "/writable/uploads/researchpapers/" . $file_name);
 
             // Create connection using MySQLi Object-Oriented
             try
@@ -24,7 +24,7 @@
                 }
                 else
                 {
-                    require dirname(__DIR__) . '/Database/srpss_database_connection.php';
+                    require_once dirname(__DIR__) . '/Database/srpss_database_connection.php';
                     if(isset($error))
                     {
                         echo "<script>alert($error);</script>";
