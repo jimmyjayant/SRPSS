@@ -42,7 +42,7 @@ use App\Controllers\SubmitController;
 use App\Controllers\AdminController;
 use App\Controllers\DashboardController;
 
-
+use App\Controllers\ErrorController;
 
 
 use App\Controllers\Countries\A\AfghanistanController;
@@ -1068,7 +1068,19 @@ $router->get("/zimbabwe", [ZimbabweController::class, "index"]);
 
 
 
-$response = $router->dispatch($request);
+
+$result = $router->match($request);
+
+if($result->isFound())
+{
+    $response = $router->dispatch($request);
+}
+else
+{
+    // Execute 404 Not Found Page
+    $response = (new ErrorController())->NotFound();
+}
+
 
 // Emit or echo response
 $emitter = new SapiEmitter;
