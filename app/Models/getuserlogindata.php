@@ -2,8 +2,6 @@
     // PHP script for getting user login data.
     // Used by login page
 
-    require '../app/Views/sessionstart.php';
-
     // IF request method is not post
     if(($_SERVER['REQUEST_METHOD'] !== "POST") && (!isset($_POST['login_submit'])))
     {
@@ -22,13 +20,7 @@
     }
 
     // Function for checking and sanitizing the user input
-    function testInput($data) 
-    {
-        $data = trim($data);
-        $data = stripslashes($data);
-        $data = htmlspecialchars($data);
-        return $data;
-    }
+    require_once dirname(__DIR__) . "/Helpers/testInput.php";
 
     $email = testInput($_POST['email']);
 
@@ -80,13 +72,13 @@
         // Create connection using MySQLi Object-Oriented
         try
         {
-            if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
+            if(!file_exists(dirname(__DIR__) . '/Database/srpss_database_connection.php'))
             {
                 throw new Exception('srpss_database_connection.php is missing!');
             }
             else
             {
-                require dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
+                require dirname(__DIR__) . '/Database/srpss_database_connection.php';
                 if(isset($error))
                 {
                     $_SESSION['login_error'] = $error;

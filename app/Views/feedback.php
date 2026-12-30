@@ -1,20 +1,22 @@
 <?php
     // require 'sessionstart.php';
-    try
-    {
-        if(!file_exists(dirname(__DIR__, 2) . '/Models/checkcookie.php'))
-        {
-            throw new Exception("checkcookie.php is missing.");
-        }
-        else
-        {
-            require dirname(__DIR__, 2) . '/Models/checkcookie.php';
-        }
-    }
-    catch(Exception $e)
-    {
-        echo "<script>alert('{$e->getMessage()}');</script>";
-    }
+    // try
+    // {
+    //     if(!file_exists(dirname(__DIR__, 2) . '/Models/checkcookie.php'))
+    //     {
+    //         throw new Exception("checkcookie.php is missing.");
+    //     }
+    //     else
+    //     {
+    //         require dirname(__DIR__, 2) . '/Models/checkcookie.php';
+    //     }
+    // }
+    // catch(Exception $e)
+    // {
+    //     echo "<script>alert('{$e->getMessage()}');</script>";
+    // }
+
+    require_once dirname(__DIR__) . "/Models/cookieFile.php";
 
     if(isset($_SESSION['username']))
     {
@@ -33,7 +35,7 @@
         <div class="main">
             <h2>Contact Us</h2>
 
-            <form action="feedback" method="post" target="_self" id="contactusform">
+            <form action="/feedback" method="post" target="_self" id="contactusform">
                 <div <?= $none; ?>>
                     <div class="row">
                         <div class="col25">
@@ -103,61 +105,6 @@
                 <input type="submit" value="Submit" name="feedback_submit">
                 <input type="reset" value="Reset">
             </form>
-
-            <?php
-                if(($_SERVER["REQUEST_METHOD"] == "POST") && (isset($_POST["feedback_submit"]))) 
-                {
-                    require_once dirname(__DIR__) . '/Helpers/testInput.php';
-
-                    $name = testInput($_POST['name']);
-                    $subject = testInput($_POST['subject']);
-                    $mobile = testInput($_POST['mobile']);
-                    $email = testInput($_POST['email']);
-                    $message = testInput($_POST['message']);    
-
-                    // Connect to 'srpss' database and input necessary form information to 'feedback' table using MySQLi Object-Oriented method:- 
-                    try
-                    {
-                        if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
-                        {
-                            throw new Exception('srpss_database_connection.php is missing.');
-                        }
-                        else
-                        {
-                            require dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
-                            if(isset($error))
-                            {
-                                echo "<script>alert($error);</script>";
-                                //exit();
-                            }
-                            else
-                            {
-                                // sql to insert form data before checking if records already exists
-                                $sql = "INSERT INTO feedback (fname, topic, contact, email, mess)
-                                VALUES ('$name', '$subject', '$mobile', '$email', '$message')";
-
-
-                                // Perform query
-                                $result = $conn->query($sql);
-
-                                if($result === TRUE) {
-                                    echo "<p style='color:green;'>Your feedback has been submitted.</p>";
-                                }
-                                else {
-                                    echo "<p style='color:red;'>Please enter UNIQUE feedback.</p>";
-                                }
-
-                                // Close the connection
-                                $conn->close();
-                            }
-                        }
-                    }
-                    catch(Exception $e)
-                    {
-                        echo "<script>alert('{$e->getMessage()}');</script>";
-                    }
-                }
-            ?>
         </div>
 
         <?php require 'footer.php'; ?>

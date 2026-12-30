@@ -3,7 +3,7 @@
             <li>
                 <b>When Admin Login</b>
                 <ul>
-                    <li><a href="index">Home (Submit visible)</a></li>
+                    <li><a href="/">Home (Submit visible)</a></li>
                     <li><a href="researchsites">Research Sites</a></li>
                     <li><a href="
                     <?php

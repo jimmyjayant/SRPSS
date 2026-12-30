@@ -19,5 +19,17 @@ class LoginController
         $response = $response->withBody($stream);
         return $response;
     }
+
+    public function signIn()
+    {
+        ob_start();
+
+        require_once dirname(__DIR__) . '/Models/getuserlogindata.php';
+        $content = ob_get_clean();
+        $stream = Utils::streamFor($content);
+        $response = new Response;
+        $response = $response->withBody($stream);
+        return $response;
+    }
 }
 ?>

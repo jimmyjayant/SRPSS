@@ -20,5 +20,18 @@ class RegisterController
         $response = $response->withBody($stream);
         return $response;
     }
+
+    public function signUp()
+    {
+        ob_start();
+        require_once dirname(__DIR__) . '/Models/insertNewUser.php';
+        $content = ob_get_clean();
+
+        $stream = Utils::streamFor($content);
+
+        $response = new Response;
+        $response = $response->withBody($stream);
+        return $response;
+    }
 }
 ?>
