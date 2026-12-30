@@ -19,5 +19,17 @@ class FeedbackController
         $response = $response->withBody($stream);
         return $response;
     }
+
+    public function storeFeedback()
+    {
+        ob_start();
+        require_once dirname(__DIR__) . '/Models/insertFeedbackData.php';
+        $content = ob_get_clean();
+
+        $stream = Utils::streamFor($content);
+        $response = new Response;
+        $response = $response->withBody($stream);
+        return $response;
+    }
 }
 ?>

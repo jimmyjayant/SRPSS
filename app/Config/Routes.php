@@ -336,13 +336,28 @@ $router = new Router;
 // GET Routes
 
 // Homepage
+// GET Requests
 $router->get("/", [HomeController::class, 'index']);
+$router->get("/index", [HomeController::class, 'index']);
+$router->get("/home", [HomeController::class, 'index']);
+
+
 
 // Register Page
+// GET Requests
 $router->get('/register', [RegisterController::class, "index"]);
+// POST Requests
+$router->post('/register', [RegisterController::class, "signUp"]);
+
+
 
 // Login Page
+// GET Requests
 $router->get("/login", [LoginController::class, "index"]);
+// POST Requests
+$router->post("/login", [LoginController::class, "signIn"]);
+
+
 
 // Logout Page
 $router->get("/logout", [LogoutController::class, "index"]);
@@ -396,7 +411,10 @@ $router->get("/starparty", [StarPartyController::class, "index"]);
 $router->get("/world", [WorldController::class, "index"]);
 
 // Feedback Page
+// GET Request
 $router->get("/feedback", [FeedbackController::class, "index"]);
+// POST Request
+$router->post("/feedback", [FeedbackController::class, "storeFeedback"]);
 
 // SiteMap Page
 $router->get("/sitemap", [SiteMapController::class, "index"]);
@@ -414,7 +432,11 @@ $router->get("/culture", [CultureController::class, "index"]);
 $router->get("/chat", [ChatController::class, "index"]);
 
 // Submit Page
+// GET Request
 $router->get("/submit", [SubmitController::class, "index"]);
+// POST Request
+$router->post("/submit", [SubmitController::class, "submitPaper"]);
+
 
 // Admin Page
 $router->get("/admin", [AdminController::class, "index"]);
