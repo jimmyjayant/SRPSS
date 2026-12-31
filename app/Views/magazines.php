@@ -35,7 +35,7 @@ else
 HEREDOC;
 echo $html;
 
-require dirname(__DIR__) . '/Models/getmagazinedata.php';
+require dirname(__DIR__) . '/Models/Webpages/getmagazinedata.php';
 
 $html1 = <<<HEREDOC
 </div>
@@ -64,7 +64,7 @@ $html1 = <<<HEREDOC
 HEREDOC;
 echo $html1;
 
-require dirname(__DIR__) . '/Models/getjournaldata.php';
+require dirname(__DIR__) . '/Models/Webpages/getjournaldata.php';
 
 $html2 = <<<HEREDOC
 </div>

@@ -36,7 +36,7 @@ Here is the list of Indian Scientific Observatories:-
 HEREDOC;
 echo $html;
 
-require dirname(__DIR__) . '/Models/getobservatories.php';
+require dirname(__DIR__) . '/Models/Webpages/getobservatories.php';
 
 $html1 = <<<HEREDOC
 </div></div>
