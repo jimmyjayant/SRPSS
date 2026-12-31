@@ -1,5 +1,4 @@
 <?php 
-    // require 'sessionstart.php';
 
     // Remove all the session variables
     session_unset();

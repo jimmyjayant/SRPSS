@@ -23,7 +23,7 @@ class FeedbackController
     public function storeFeedback()
     {
         ob_start();
-        require_once dirname(__DIR__) . '/Models/insertFeedbackData.php';
+        require_once dirname(__DIR__) . '/Models/Feedback/insertFeedbackData.php';
         $content = ob_get_clean();
 
         $stream = Utils::streamFor($content);

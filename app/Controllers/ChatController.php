@@ -11,7 +11,7 @@ class ChatController
     public function index()
     {
         ob_start();
-        require_once dirname(__DIR__) . '/Views/chat.php';
+        require_once dirname(__DIR__) . '/Views/user/chat.php';
         $content = ob_get_clean();
 
         $stream = Utils::streamFor($content);

@@ -11,7 +11,7 @@ class PolandController
     public function index()
     {
         ob_start();
-        require_once dirname(__DIR__, 3) . '/Views/countries/poland.php';
+        require_once dirname(__DIR__, 3) . '/Views/Countries/poland.php';
         $content = ob_get_clean();
 
         $stream = Utils::streamFor($content);

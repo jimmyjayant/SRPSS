@@ -11,7 +11,7 @@ class AlbaniaController
     public function index()
     {
         ob_start();
-        require_once dirname(__DIR__, 3) . '/Views/countries/albania.php';
+        require_once dirname(__DIR__, 3) . '/Views/Countries/albania.php';
         $content = ob_get_clean();
 
         $stream = Utils::streamFor($content);
