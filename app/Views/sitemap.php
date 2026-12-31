@@ -81,7 +81,7 @@
         // Provide access to admin sitemap only when admin is logged in
         if(isset($_SESSION['username']) && ($_SESSION['username'] == "admin"))
         {
-            require 'admin_sitemap_section.php';
+            require '/admin/admin_sitemap_section.php';
         }
     ?>
 

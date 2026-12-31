@@ -147,15 +147,18 @@ Because when the project folder is accessed via browser. Then all requests are f
 
 This configuration ensures that requests are correctly routed through the application's front controller.
 
-Make sure the below line is uncommented (remove # in front of it) in 
+Make sure the below line is uncommented (remove # in front of it):- 
+```text
+Include conf/extra/httpd-vhosts.conf
+```
+
+in
+
+
 ```text
 C:\xampp\apache\conf\httpd.conf
 ```
 
-
-```text
-Include conf/extra/httpd-vhosts.conf
-```
 
 This configuration:
 
@@ -359,11 +362,11 @@ In other words, the default MySQL username is `root` and the password is empty.
 If you are using different MySQL credentials, update them in:
 
 ```text
-app/Config/srpss_database_connection.php
+app/Database/srpss_database_connection.php
 ```
 
 ```text
-app/Config/world_database_connection.php
+app/Database/world_database_connection.php
 ```
 
 Make sure the database name is also configured correctly:
@@ -423,11 +426,11 @@ After completing the database configuration:
 
 
 ```text
-app/Config/srpss_database_connection.php
+app/Database/srpss_database_connection.php
 ```
 
 ```text
-app/Config/world_database_connection.php
+app/Database/world_database_connection.php
 ```
 
 
@@ -452,15 +455,19 @@ project-root/
 │
 ├── app/
 │   ├── Config/
-│   │   └── srpss_database_connection.php
-|   |   |-- world_database_connection.php
+│   │   └── Routes.php
 |   |
 │   └── Controllers/
-|   |   |-- index.php
-|   |
+|   |  
 |   |-- Database/
-|   |   |-- srpss.sql
-|   |   |-- world.sql
+|   |
+|   |-- Filters/
+|   |
+|   |-- Helpers/
+|   |
+|   |-- Language/
+|   |
+|   |-- Libraries/
 |   |
 |   |-- Models/
 |   |   |-- world/
@@ -486,11 +493,12 @@ project-root/
 |   |   |   |--
 |   |   |   |-- zimbabwe.php
 |   |   |
-|   |   |-- 404.php
-|   |   |-- admin_sitemap_section.php
-|   |   |--
-|   |   |--
-|   |   |--
+|   |   |-- admin/
+|   |   |--      |-- admin_sitemap_section.php
+|   |   |-- error/
+|   |   |
+|   |   |-- user/
+|   |   |
 |   |   |-- world.php
 |   |
 |-- public/
@@ -527,7 +535,7 @@ project-root/
 │-- composer.json
 |-- composer.lock
 |-- LICENSE
-└── README.md
+└── readme.md
 ```
 
 The exact directory structure may vary depending on the current version of the repository.
@@ -569,11 +577,11 @@ Check whether another MySQL/MariaDB service is already running and occupying the
 Verify the credentials and database name in:
 
 ```text
-app/Config/srpss_database_connection.php
+app/Database/srpss_database_connection.php
 ```
 
 ```text
-app/Config/world_database_connection.php
+app/Database/world_database_connection.php
 ```
 
 Default database:
