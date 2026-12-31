@@ -1,17 +1,17 @@
 <?php
 declare(strict_types=1);
 
-namespace App\Controllers;
+namespace App\Controllers\Admin;
 
 use GuzzleHttp\Psr7\Response;
 use GuzzleHttp\Psr7\Utils;
 
-class DashboardController
+class AdminController
 {
     public function index()
     {
         ob_start();
-        require_once dirname(__DIR__) . '/Views/dashboard.php';
+        require_once dirname(__DIR__) . '/Views/admin/admin.php';
         $content = ob_get_clean();
 
         $stream = Utils::streamFor($content);

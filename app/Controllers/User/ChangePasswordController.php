@@ -1,17 +1,17 @@
 <?php
 declare(strict_types=1);
 
-namespace App\Controllers;
+namespace App\Controllers\User;
 
 use GuzzleHttp\Psr7\Response;
 use GuzzleHttp\Psr7\Utils;
 
-class AdminController
+class ChangePasswordController
 {
     public function index()
     {
         ob_start();
-        require_once dirname(__DIR__) . '/Views/admin.php';
+        require_once dirname(__DIR__) . '/Views/user/changepassword.php';
         $content = ob_get_clean();
 
         $stream = Utils::streamFor($content);
