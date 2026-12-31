@@ -11,7 +11,7 @@ class CyprusController
     public function index()
     {
         ob_start();
-        require_once dirname(__DIR__, 3) . '/Views/Countries/cyprus.php';
+        require_once dirname(__DIR__, 3) . '/Views/Countries/C/cyprus.php';
         $content = ob_get_clean();
 
         $stream = Utils::streamFor($content);

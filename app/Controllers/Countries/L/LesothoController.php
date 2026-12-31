@@ -11,7 +11,7 @@ class LesothoController
     public function index()
     {
         ob_start();
-        require_once dirname(__DIR__, 3) . '/Views/Countries/lesotho.php';
+        require_once dirname(__DIR__, 3) . '/Views/Countries/L/lesotho.php';
         $content = ob_get_clean();
 
         $stream = Utils::streamFor($content);

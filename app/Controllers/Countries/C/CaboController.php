@@ -11,7 +11,7 @@ class CaboController
     public function index()
     {
         ob_start();
-        require_once dirname(__DIR__, 3) . '/Views/Countries/cabo_verde.php';
+        require_once dirname(__DIR__, 3) . '/Views/Countries/C/cabo_verde.php';
         $content = ob_get_clean();
 
         $stream = Utils::streamFor($content);

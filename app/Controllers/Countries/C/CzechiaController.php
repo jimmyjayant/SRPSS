@@ -11,7 +11,7 @@ class CzechiaController
     public function index()
     {
         ob_start();
-        require_once dirname(__DIR__, 3) . '/Views/Countries/czechia.php';
+        require_once dirname(__DIR__, 3) . '/Views/Countries/C/czechia.php';
         $content = ob_get_clean();
 
         $stream = Utils::streamFor($content);
