@@ -24,7 +24,7 @@ class LoginController
     {
         ob_start();
 
-        require_once dirname(__DIR__) . '/Models/getuserlogindata.php';
+        require_once dirname(__DIR__) . '/Models/Login/getuserlogindata.php';
         $content = ob_get_clean();
         $stream = Utils::streamFor($content);
         $response = new Response;

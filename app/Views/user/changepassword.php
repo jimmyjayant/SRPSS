@@ -1,11 +1,10 @@
 <?php 
-    // require 'sessionstart.php';
 
-    require_once dirname(__DIR__) . "/Filters/IsUserLoggedIn.php";
+    require_once dirname(__DIR__, 2) . "/Filters/IsUserLoggedIn.php";
 
     if(($_SERVER['REQUEST_METHOD'] == "POST") && (isset($_POST['change_pass'])))
     {
-        require_once dirname(__DIR__) . '/Helpers/testInput.php';
+        require_once dirname(__DIR__, 2) . '/Helpers/testInput.php';
         
         $oldpass = testInput($_POST['oldpass']);
         $newpass = testInput($_POST['newpass']);
@@ -14,13 +13,13 @@
 
         try
         {
-            if(!file_exists(dirname(__DIR__) . '/Database/srpss_database_connection.php'))
+            if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
             {
                 throw new Exception("srpss_database_connection.php is missing.");
             }
             else
             {
-                require_once dirname(__DIR__) . '/Database/srpss_database_connection.php';
+                require_once dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                 if(isset($error))
                 {
                     echo "<script>alert($error);</script>";
@@ -68,7 +67,7 @@
 
     $css = ["css/index.css", "css/headerandnavbar.css", "css/form.css", "css/footer.css"];
 
-    require 'headerandnavbar.php'; 
+    require dirname(__DIR__) . '/headerandnavbar.php'; 
 ?>
 
     <div class="main">
@@ -100,6 +99,6 @@
             }
         ?>
     </div>
-        <?php require 'footer.php'; ?>
+        <?php require dirname(__DIR__) . '/footer.php'; ?>
     </body>
 </html>

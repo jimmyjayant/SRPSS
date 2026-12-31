@@ -1,12 +1,12 @@
 <?php
 
-    require_once dirname(__DIR__) . "/Models/cookieFile.php";
+    require_once dirname(__DIR__, 2) . "/Models/Cookie/cookieFile.php";
     
-    require_once dirname(__DIR__) . "/Filters/IsUserLoggedIn.php";
+    require_once dirname(__DIR__, 2) . "/Filters/IsUserLoggedIn.php";
 
     $css = ["css/index.css", "css/headerandnavbar.css", "css/userdashboard.css", "css/footer.css"];
 
-    require 'headerandnavbar.php'; 
+    require dirname(__DIR__) . '/headerandnavbar.php'; 
 ?>
 
 <div class="main" id="userdashboard">
@@ -53,6 +53,6 @@
     </div>
 </div>
 
-        <?php require 'footer.php'; ?>
+        <?php require dirname(__DIR__) . '/footer.php'; ?>
     </body>
 </html>

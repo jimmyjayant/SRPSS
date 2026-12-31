@@ -11,7 +11,7 @@ class AntiguaController
     public function index()
     {
         ob_start();
-        require_once dirname(__DIR__, 3) . '/Views/countries/antigua_and_barbuda.php';
+        require_once dirname(__DIR__, 3) . '/Views/Countries/antigua_and_barbuda.php';
         $content = ob_get_clean();
 
         $stream = Utils::streamFor($content);

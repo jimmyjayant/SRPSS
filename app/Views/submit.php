@@ -1,6 +1,6 @@
 <?php
 
-  require_once dirname(__DIR__) . "/Models/cookieFile.php";
+  require_once dirname(__DIR__) . "/Models/Cookie/cookieFile.php";
 
   // Access Denied for Web page DIRECT ACCESS 
   require_once dirname(__DIR__) . "/Filters/IsUserLoggedIn.php";

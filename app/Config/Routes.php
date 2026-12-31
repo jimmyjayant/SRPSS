@@ -462,7 +462,7 @@ $router->get("/andorra", [AndorraController::class, "index"]);
 $router->get("/angola", [AngolaController::class, "index"]);
 
 // Antigua and Barbuda
-$router->get("/antigua_and_barbuda", [AntiguaController::class, "index"]);
+$router->get("/antigua", [AntiguaController::class, "index"]);
 
 // Argentina Page
 $router->get("/argentina", [ArgentinaController::class, "index"]);

@@ -11,7 +11,7 @@ class ChadController
     public function index()
     {
         ob_start();
-        require_once dirname(__DIR__, 3) . '/Views/countries/chad.php';
+        require_once dirname(__DIR__, 3) . '/Views/Countries/chad.php';
         $content = ob_get_clean();
 
         $stream = Utils::streamFor($content);

@@ -23,7 +23,7 @@ class SubmitController
     public function submitPaper()
     {
         ob_start();
-        require_once dirname(__DIR__) . '/Models/submitpaper.php';
+        require_once dirname(__DIR__) . '/Models/User/submitpaper.php';
         $content = ob_get_clean();
 
         $stream = Utils::streamFor($content);

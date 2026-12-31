@@ -1,7 +1,7 @@
 <?php
     if($_SERVER["REQUEST_METHOD"] == "POST" && !empty($_FILES['upload']['name'])) 
     {
-        require_once dirname(__DIR__) . "/Helpers/testInput.php";
+        require_once dirname(__DIR__, 2) . "/Helpers/testInput.php";
 
         $category = ($_POST['category']);
         $papername = testInput($_POST['papername']);
@@ -13,18 +13,18 @@
             $file_name = $_FILES['upload']['name'];
             $file_tmp = $_FILES['upload']['tmp_name'];
 
-            move_uploaded_file($file_tmp,dirname(__DIR__, 2) . "/writable/uploads/researchpapers/" . $file_name);
+            move_uploaded_file($file_tmp,dirname(__DIR__, 3) . "/writable/uploads/researchpapers/" . $file_name);
 
             // Create connection using MySQLi Object-Oriented
             try
             {
-                if(!file_exists(dirname(__DIR__) . '/Database/srpss_database_connection.php'))
+                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                 {
                     throw new Exception("srpss_database_connection.php is missing.");
                 }
                 else
                 {
-                    require_once dirname(__DIR__) . '/Database/srpss_database_connection.php';
+                    require_once dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                     if(isset($error))
                     {
                         echo "<script>alert($error);</script>";

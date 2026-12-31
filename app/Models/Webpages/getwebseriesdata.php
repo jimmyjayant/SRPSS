@@ -1,13 +1,13 @@
 <?php
    try
    {
-      if(!file_exists(dirname(__DIR__) . '/Database/srpss_database_connection.php'))
+      if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
       {
          throw new Exception("srpss_database_connection.php is missing.");
       }
       else
       {
-         require dirname(__DIR__) . '/Database/srpss_database_connection.php';
+         require dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
          if(isset($error))
          {
             echo "<script>alert($error);</script>";

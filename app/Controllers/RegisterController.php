@@ -24,7 +24,7 @@ class RegisterController
     public function signUp()
     {
         ob_start();
-        require_once dirname(__DIR__) . '/Models/insertNewUser.php';
+        require_once dirname(__DIR__) . '/Models/Register/insertNewUser.php';
         $content = ob_get_clean();
 
         $stream = Utils::streamFor($content);

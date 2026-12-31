@@ -20,7 +20,7 @@
     }
 
     // Function for checking and sanitizing the user input
-    require_once dirname(__DIR__) . "/Helpers/testInput.php";
+    require_once dirname(__DIR__, 2) . "/Helpers/testInput.php";
 
     $email = testInput($_POST['email']);
 
@@ -72,13 +72,13 @@
         // Create connection using MySQLi Object-Oriented
         try
         {
-            if(!file_exists(dirname(__DIR__) . '/Database/srpss_database_connection.php'))
+            if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
             {
                 throw new Exception('srpss_database_connection.php is missing!');
             }
             else
             {
-                require_once dirname(__DIR__) . '/Database/srpss_database_connection.php';
+                require_once dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                 if(isset($error))
                 {
                     $_SESSION['login_error'] = $error;

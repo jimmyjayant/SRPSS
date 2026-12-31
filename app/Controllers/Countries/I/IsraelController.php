@@ -11,7 +11,7 @@ class IsraelController
     public function index()
     {
         ob_start();
-        require_once dirname(__DIR__, 3) . '/Views/countries/israel.php';
+        require_once dirname(__DIR__, 3) . '/Views/Countries/israel.php';
         $content = ob_get_clean();
 
         $stream = Utils::streamFor($content);

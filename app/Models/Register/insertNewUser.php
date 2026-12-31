@@ -4,7 +4,7 @@ if(($_SERVER["REQUEST_METHOD"] == "POST") && (isset($_POST["register_submit"])))
     {
         if(isset($_SESSION['csrf_token'], $_POST['csrf_token']) && ($_SESSION['csrf_token'] === $_POST['csrf_token']))
         {
-            require_once dirname(__DIR__). '/Helpers/testInput.php';
+            require_once dirname(__DIR__, 2). '/Helpers/testInput.php';
 
             $firstname = testInput($_POST['firstname']);
             $lastname = testInput($_POST['lastname']);
@@ -32,13 +32,13 @@ if(($_SERVER["REQUEST_METHOD"] == "POST") && (isset($_POST["register_submit"])))
 
             try
             {
-                if(!file_exists(dirname(__DIR__) . '/Database/srpss_database_connection.php'))
+                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                 {
                     throw new Exception('srpss_database_connection.php is missing!');
                 }
                 else
                 {
-                    require_once dirname(__DIR__) . '/Database/srpss_database_connection.php';
+                    require_once dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                     if(isset($error))
                     {
                         echo "<script>alert('{$error}');</script>";

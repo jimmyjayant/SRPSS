@@ -1,6 +1,6 @@
 <?php
 
-    require_once dirname(__DIR__) . "/Models/cookieFile.php";
+    require_once dirname(__DIR__) . "/Models/Cookie/cookieFile.php";
     
     $css = ["css/index.css", "css/headerandnavbar.css", "css/world.css", "css/footer.css"];
 
@@ -37,7 +37,7 @@ else
             <a href="algeria" target="_self">Algeria</a>
             <a href="andorra" target="_self">Andorra</a>
             <a href="angola" target="_self">Angola</a>
-            <a href="antigua_and_barbuda" target="_self">Antigua and Barbuda </a>
+            <a href="antigua" target="_self">Antigua and Barbuda </a>
             <a href="argentina" target="_self">Argentina</a>
             <a href="armenia" target="_self">Armenia</a>
             <a href="australia" target="_self">Australia</a>
@@ -61,24 +61,24 @@ else
             <a href="brazil" target="_self">Brazil</a>
             <a href="brunei" target="_self">Brunei</a>
             <a href="bulgaria" target="_self">Bulgaria</a>
-            <a href="burkina_faso" target="_self">Burkina Faso</a>
+            <a href="burkina" target="_self">Burkina Faso</a>
             <a href="burundi" target="_self">Burundi</a>
         </div>
         <div class="c">
             <h2>C</h2>
-            <a href="cabo_verde" target="_self">Cabo Verde</a>
+            <a href="cabo" target="_self">Cabo Verde</a>
             <a href="cambodia" target="_self">Cambodia</a>
             <a href="cameroon" target="_self">Cameroon</a>
             <a href="canada" target="_self">Canada</a>
-            <a href="central_african_republic" target="_self">Central African Republic</a>
+            <a href="centralafrica" target="_self">Central African Republic</a>
             <a href="chad" target="_self">Chad</a>
             <a href="chile" target="_self">Chile</a>
             <a href="china" target="_self">China</a>
             <a href="colombia" target="_self">Colombia</a>
             <a href="comoros" target="_self">Comoros</a>
-            <a href="congo_brazzaville" target="_self">Congo (Congo-Brazzaville)</a>
-            <a href="congo_kinshasa" target="_self">Congo, Democratic Republic of the (Congo-Kinshasa)</a>
-            <a href="costa_rica" target="_self">Costa Rica</a>
+            <a href="congobrazzaville" target="_self">Congo (Congo-Brazzaville)</a>
+            <a href="congokinshasa" target="_self">Congo, Democratic Republic of the (Congo-Kinshasa)</a>
+            <a href="costarica" target="_self">Costa Rica</a>
             <a href="croatia" target="_self">Croatia</a>
             <a href="cuba" target="_self">Cuba</a>
             <a href="cyprus" target="_self">Cyprus</a>
@@ -89,14 +89,14 @@ else
             <a href="denmark" target="_self">Denmark</a>
             <a href="djinouti" target="_self">Djibouti</a>
             <a href="dominica" target="_self">Dominica</a>
-            <a href="dominican_republic" target="_self">Dominican Republic</a>
+            <a href="dominicanrepublic" target="_self">Dominican Republic</a>
         </div>
         <div class="e">
             <h2>E</h2>
             <a href="ecuador" target="_self">Ecuador</a>
             <a href="egypt" target="_self">Egypt</a>
-            <a href="el_salvador" target="_self">El Salvador</a>
-            <a href="equatorial_guinea" target="_self">Equatorial Guinea</a>
+            <a href="elsalvador" target="_self">El Salvador</a>
+            <a href="equatorialguinea" target="_self">Equatorial Guinea</a>
             <a href="eritrea" target="_self">Eritrea</a>
             <a href="estonia" target="_self">Estonia</a>
             <a href="eswatini" target="_self">Eswatini</a>
@@ -119,7 +119,7 @@ else
             <a href="grenada" target="_self">Grenada</a>
             <a href="guatemala" target="_self">Guatemala</a>
             <a href="guinea" target="_self">Guinea</a>
-            <a href="guinea_bissau" target="_self">Guinea-Bissau</a>
+            <a href="guineabissau" target="_self">Guinea-Bissau</a>
             <a href="guyana" target="_self">Guyana</a>
         </div>
         <div class="h">
@@ -150,8 +150,8 @@ else
             <a href="kazakhstan" target="_self">Kazakhstan</a>
             <a href="kenya" target="_self">Kenya</a>
             <a href="kiribati" target="_self">Kiribati</a>
-            <a href="north_korea" target="_self">North Korea</a>
-            <a href="south_korea" target="_self">South Korea</a>
+            <a href="northkorea" target="_self">North Korea</a>
+            <a href="southkorea" target="_self">South Korea</a>
             <a href="kuwait" target="_self">Kuwait</a>
             <a href="kyrgyzstan" target="_self">Kyrgyzstan</a>
         </div>
@@ -175,7 +175,7 @@ else
             <a href="maldives" target="_self">Maldives</a>
             <a href="mali" target="_self">Mali</a>
             <a href="malta" target="_self">Malta</a>
-            <a href="marshall_islands" target="_self">Marshall Islands</a>
+            <a href="marshallislands" target="_self">Marshall Islands</a>
             <a href="mauritania" target="_self">Mauritania</a>
             <a href="mauritius" target="_self">Mauritius</a>
             <a href="mexico" target="_self">Mexico</a>
@@ -193,11 +193,11 @@ else
             <a href="nauru" target="_self">Nauru</a>
             <a href="nepal" target="_self">Nepal</a>
             <a href="netherlands" target="_self">Netherlands</a>
-            <a href="new_zealand" target="_self">New Zealand</a>
+            <a href="newzealand" target="_self">New Zealand</a>
             <a href="nicaragua" target="_self">Nicaragua</a>
             <a href="niger" target="_self">Niger</a>
             <a href="nigeria" target="_self">Nigeria</a>
-            <a href="north_macedonia" target="_self">North Macedonia</a>
+            <a href="northmacedonia" target="_self">North Macedonia</a>
             <a href="norway" target="_self">Norway</a>
         </div>
         <div class="o">
@@ -209,7 +209,7 @@ else
             <a href="pakistan" target="_self">Pakistan</a>
             <a href="palau" target="_self">Palau</a>
             <a href="panama" target="_self">Panama</a>
-            <a href="papua_new_guinea" target="_self">Papua New Guinea</a>
+            <a href="papua" target="_self">Papua New Guinea</a>
             <a href="paraguay" target="_self">Paraguay</a>
             <a href="peru" target="_self">Peru</a>
             <a href="philippines" target="_self">Philippines</a>
@@ -228,21 +228,21 @@ else
         </div>
         <div class="s">
             <h2>S</h2>
-            <a href="sao_tome_and_principe" target="_self">Sao Tome and Principe</a>
-            <a href="saudi_arabia" target="_self">Saudi Arabia</a>
+            <a href="sao" target="_self">Sao Tome and Principe</a>
+            <a href="saudi" target="_self">Saudi Arabia</a>
             <a href="senegal" target="_self">Senegal</a>
             <a href="serbia" target="_self">Serbia</a>
             <a href="seychelles" target="_self">Seychelles</a>
-            <a href="sierra_leone" target="_self">Sierra Leone</a>
+            <a href="sierra" target="_self">Sierra Leone</a>
             <a href="singapore" target="_self">Singapore</a>
             <a href="slovakia" target="_self">Slovakia</a>
             <a href="slovenia" target="_self">Slovenia</a>
-            <a href="solomon_islands" target="_self">Solomon Islands</a>
+            <a href="solomon" target="_self">Solomon Islands</a>
             <a href="somalia" target="_self">Somalia</a>
-            <a href="south_africa" target="_self">South Africa</a>
-            <a href="south_sudan" target="_self">South Sudan</a>
+            <a href="southafrica" target="_self">South Africa</a>
+            <a href="southsudan" target="_self">South Sudan</a>
             <a href="spain" target="_self">Spain</a>
-            <a href="sri_lanka" target="_self">Sri Lanka</a>
+            <a href="srilanka" target="_self">Sri Lanka</a>
             <a href="sudan" target="_self">Sudan</a>
             <a href="suriname" target="_self">Suriname</a>
             <a href="sweden" target="_self">Sweden</a>
@@ -255,7 +255,7 @@ else
             <a href="thailand" target="_self">Thailand</a>
             <a href="togo" target="_self">Togo</a>
             <a href="tonga" target="_self">Tonga</a>
-            <a href="trinidad_and_tobago" target="_self">Trinidad and Tobago</a>
+            <a href="trinidad" target="_self">Trinidad and Tobago</a>
             <a href="tunisia" target="_self">Tunisia</a>
             <a href="turkey" target="_self">Turkey</a>
             <a href="turkmenistan" target="_self">Turkmenistan</a>
@@ -265,16 +265,16 @@ else
             <h2>U</h2>
             <a href="uganda" target="_self">Uganda</a>
             <a href="ukraine" target="_self">Ukraine</a>
-            <a href="united_arab_emirates" target="_self">United Arab Emirates</a>
-            <a href="united_kingdom" target="_self">United Kingdom</a>
-            <a href="united_states" target="_self">United States</a>
+            <a href="uae" target="_self">United Arab Emirates</a>
+            <a href="uk" target="_self">United Kingdom</a>
+            <a href="usa" target="_self">United States</a>
             <a href="uruguay" target="_self">Uruguay</a>
             <a href="uzbekistan" target="_self">Uzbekistan</a>
         </div>
         <div class="v">
             <h2>V</h2>
             <a href="vanuatu" target="_self">Vanuatu</a>
-            <a href="vatican_city" target="_self">Vatican City</a>
+            <a href="vatican" target="_self">Vatican City</a>
             <a href="venezuela" target="_self">Venezuela</a>
             <a href="vietnam" target="_self">Vietnam</a>
         </div>

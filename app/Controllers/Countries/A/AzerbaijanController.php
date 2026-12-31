@@ -11,7 +11,7 @@ class AzerbaijanController
     public function index()
     {
         ob_start();
-        require_once dirname(__DIR__, 3) . '/Views/countries/azerbaijan.php';
+        require_once dirname(__DIR__, 3) . '/Views/Countries/azerbaijan.php';
         $content = ob_get_clean();
 
         $stream = Utils::streamFor($content);

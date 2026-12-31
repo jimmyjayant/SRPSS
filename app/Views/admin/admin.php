@@ -1,17 +1,17 @@
 <?php
 
-    require_once dirname(__DIR__) . "/Models/cookieFile.php";
+    require_once dirname(__DIR__, 2) . "/Models/Cookie/cookieFile.php";
 
-    require_once dirname(__DIR__) . "/Filters/IsAdminLoggedIn.php";
+    require_once dirname(__DIR__, 2) . "/Filters/IsAdminLoggedIn.php";
 
-    require_once dirname(__DIR__) . '/Helpers/testInput.php';
+    require_once dirname(__DIR__, 2) . '/Helpers/testInput.php';
 
     $css = ["css/index.css", "css/headerandnavbar.css", 
             "css/adminpanel.css", "css/table.css", 
             "css/form.css", "css/footer.css"
     ];
 
-    require 'headerandnavbar.php'; 
+    require dirname(__DIR__) .'/headerandnavbar.php';
 ?>
 
         <div class="main" id="adminbody">
@@ -74,13 +74,13 @@
                         // Connect to 'srpss' database and enter necessary information
                         try
                         {
-                            if(!file_exists(dirname(__DIR__) . '/Database/srpss_database_connection.php'))
+                            if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                             {
                                 throw new Exception('srpss_database_connection.php is missing.');
                             }
                             else
                             {
-                                require_once dirname(__DIR__) . '/Database/srpss_database_connection.php';
+                                require_once dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                 if(isset($error))
                                 {
                                     echo "<script>alert($error);</script>";
@@ -137,13 +137,13 @@
                         // Connect to 'srpss' database and enter necessary information
                         try
                         {
-                            if(!file_exists(dirname(__DIR__) . '/Database/srpss_database_connection.php'))
+                            if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                             {
                                 throw new Exception('srpss_database_connection.php is missing.');
                             }
                             else
                             {
-                                require_once dirname(__DIR__) . '/Database/srpss_database_connection.php';
+                                require_once dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                 if(isset($error))
                                 {
                                     echo "<script>alert($error);</script>";
@@ -210,13 +210,13 @@
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists(dirname(__DIR__) . '/Database/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require_once dirname(__DIR__) . '/Database/srpss_database_connection.php';
+                                    require_once dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -274,13 +274,13 @@
                         // Connect to 'srpss' database and enter necessary information
                         try
                         {
-                            if(!file_exists(dirname(__DIR__) . '/Database/srpss_database_connection.php'))
+                            if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                             {
                                 throw new Exception('srpss_database_connection.php is missing.');
                             }
                             else
                             {
-                                require_once dirname(__DIR__) . '/Database/srpss_database_connection.php';
+                                require_once dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                 if(isset($error))
                                 {
                                     echo "<script>alert($error);</script>";
@@ -355,13 +355,13 @@
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists(dirname(__DIR__) . '/Database/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require_once dirname(__DIR__) . '/Database/srpss_database_connection.php';
+                                    require_once dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -418,13 +418,13 @@
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists(dirname(__DIR__) . '/Database/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require_once dirname(__DIR__) . '/Database/srpss_database_connection.php';
+                                    require_once dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -498,13 +498,13 @@
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists(dirname(__DIR__) . '/Database/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require_once dirname(__DIR__) . '/Database/srpss_database_connection.php';
+                                    require_once dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -561,13 +561,13 @@
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists(dirname(__DIR__) . '/Database/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require_once dirname(__DIR__) . '/Database/srpss_database_connection.php';
+                                    require_once dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -634,13 +634,13 @@
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists(dirname(__DIR__) . '/Database/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require_once dirname(__DIR__) . '/Database/srpss_database_connection.php';
+                                    require_once dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -697,13 +697,13 @@
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists(dirname(__DIR__) . '/Database/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require_once dirname(__DIR__) . '/Database/srpss_database_connection.php';
+                                    require_once dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -770,13 +770,13 @@
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists(dirname(__DIR__) . '/Database/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require_once dirname(__DIR__) . '/Database/srpss_database_connection.php';
+                                    require_once dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -833,13 +833,13 @@
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists(dirname(__DIR__) . '/Database/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require_once dirname(__DIR__) . '/Database/srpss_database_connection.php';
+                                    require_once dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -906,13 +906,13 @@
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists(dirname(__DIR__) . '/Database/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require_once dirname(__DIR__) . '/Database/srpss_database_connection.php';
+                                    require_once dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -969,13 +969,13 @@
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists(dirname(__DIR__) . '/Database/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require_once dirname(__DIR__) . '/Database/srpss_database_connection.php';
+                                    require_once dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -1043,13 +1043,13 @@
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists(dirname(__DIR__) . '/Database/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require_once dirname(__DIR__) . '/Database/srpss_database_connection.php';
+                                    require_once dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -1107,13 +1107,13 @@
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists(dirname(__DIR__) . '/Database/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require_once dirname(__DIR__) . '/Database/srpss_database_connection.php';
+                                    require_once dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -1180,13 +1180,13 @@
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists(dirname(__DIR__) . '/Database/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require_once dirname(__DIR__) . '/Database/srpss_database_connection.php';
+                                    require_once dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -1243,13 +1243,13 @@
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists(dirname(__DIR__) . '/Database/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require_once dirname(__DIR__) . '/Database/srpss_database_connection.php';
+                                    require_once dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -1316,13 +1316,13 @@
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists(dirname(__DIR__) . '/Database/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require_once dirname(__DIR__) . '/Database/srpss_database_connection.php';
+                                    require_once dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -1379,13 +1379,13 @@
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists(dirname(__DIR__) . '/Database/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require_once dirname(__DIR__) . '/Database/srpss_database_connection.php';
+                                    require_once dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -1452,13 +1452,13 @@
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists(dirname(__DIR__) . '/Database/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require_once dirname(__DIR__) . '/Database/srpss_database_connection.php';
+                                    require_once dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -1515,13 +1515,13 @@
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists(dirname(__DIR__) . '/Database/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require_once dirname(__DIR__) . '/Database/srpss_database_connection.php';
+                                    require_once dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -1588,13 +1588,13 @@
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists(dirname(__DIR__) . '/Database/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require_once dirname(__DIR__) . '/Database/srpss_database_connection.php';
+                                    require_once dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -1670,13 +1670,13 @@
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists(dirname(__DIR__) . '/Database/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require_once dirname(__DIR__) . '/Database/srpss_database_connection.php';
+                                    require_once dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -1745,13 +1745,13 @@
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists(dirname(__DIR__) . '/Database/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require_once dirname(__DIR__) . '/Database/srpss_database_connection.php';
+                                    require_once dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -1860,13 +1860,13 @@
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists(dirname(__DIR__) . '/Database/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require_once dirname(__DIR__) . '/Database/srpss_database_connection.php';
+                                    require_once dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -1912,13 +1912,13 @@
                             // Connect to 'srpss' database and enter necessary information
                             try
                             {
-                                if(!file_exists(dirname(__DIR__) . '/Database/srpss_database_connection.php'))
+                                if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
                                 {
                                     throw new Exception('srpss_database_connection.php is missing.');
                                 }
                                 else
                                 {
-                                    require_once dirname(__DIR__) . '/Database/srpss_database_connection.php';
+                                    require_once dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                                     if(isset($error))
                                     {
                                         echo "<script>alert($error);</script>";
@@ -2005,6 +2005,6 @@
             </div>
         </div>
 
-        <?php require 'footer.php'; ?>
+        <?php require dirname(__DIR__) . '/footer.php'; ?>
     </body>
 </html>

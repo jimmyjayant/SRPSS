@@ -1,7 +1,7 @@
 <?php
     if(($_SERVER["REQUEST_METHOD"] == "POST") && (isset($_POST["feedback_submit"]))) 
     {
-        require_once dirname(__DIR__) . '/Helpers/testInput.php';
+        require_once dirname(__DIR__, 2) . '/Helpers/testInput.php';
 
         $name = testInput($_POST['name']);
         $subject = testInput($_POST['subject']);
@@ -12,13 +12,13 @@
         // Connect to 'srpss' database and input necessary form information to 'feedback' table using MySQLi Object-Oriented method:- 
         try
         {
-            if(!file_exists(dirname(__DIR__) . '/Database/srpss_database_connection.php'))
+            if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
             {
                 throw new Exception('srpss_database_connection.php is missing.');
             }
             else
             {
-                require_once dirname(__DIR__) . '/Database/srpss_database_connection.php';
+                require_once dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
                 if(isset($error))
                 {
                     echo "<script>alert($error);</script>";
