@@ -11,7 +11,7 @@ class CongoKinshasaController
     public function index()
     {
         ob_start();
-        require_once dirname(__DIR__, 3) . '/Views/Countries/congo_kinshasa.php';
+        require_once dirname(__DIR__, 3) . '/Views/Countries/C/congo_kinshasa.php';
         $content = ob_get_clean();
 
         $stream = Utils::streamFor($content);

@@ -11,7 +11,7 @@ class UnitedArabEmiratesController
     public function index()
     {
         ob_start();
-        require_once dirname(__DIR__, 3) . '/Views/Countries/united_arab_emirates.php';
+        require_once dirname(__DIR__, 3) . '/Views/Countries/U/united_arab_emirates.php';
         $content = ob_get_clean();
 
         $stream = Utils::streamFor($content);

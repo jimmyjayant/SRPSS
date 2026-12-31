@@ -11,7 +11,7 @@ class SaoTomeAndPrincipeController
     public function index()
     {
         ob_start();
-        require_once dirname(__DIR__, 3) . '/Views/Countries/sao_tome_and_principe.php';
+        require_once dirname(__DIR__, 3) . '/Views/Countries/S/sao_tome_and_principe.php';
         $content = ob_get_clean();
 
         $stream = Utils::streamFor($content);

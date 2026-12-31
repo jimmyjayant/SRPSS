@@ -11,7 +11,7 @@ class ElSalvadorController
     public function index()
     {
         ob_start();
-        require_once dirname(__DIR__, 3) . '/Views/Countries/el_salvador.php';
+        require_once dirname(__DIR__, 3) . '/Views/Countries/E/el_salvador.php';
         $content = ob_get_clean();
 
         $stream = Utils::streamFor($content);

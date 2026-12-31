@@ -11,7 +11,7 @@ class OmanController
     public function index()
     {
         ob_start();
-        require_once dirname(__DIR__, 3) . '/Views/Countries/oman.php';
+        require_once dirname(__DIR__, 3) . '/Views/Countries/O/oman.php';
         $content = ob_get_clean();
 
         $stream = Utils::streamFor($content);

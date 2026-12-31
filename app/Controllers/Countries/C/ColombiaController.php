@@ -11,7 +11,7 @@ class ColombiaController
     public function index()
     {
         ob_start();
-        require_once dirname(__DIR__, 3) . '/Views/Countries/colombia.php';
+        require_once dirname(__DIR__, 3) . '/Views/Countries/C/colombia.php';
         $content = ob_get_clean();
 
         $stream = Utils::streamFor($content);

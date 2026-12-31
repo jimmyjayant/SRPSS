@@ -11,7 +11,7 @@ class GuineaBissauController
     public function index()
     {
         ob_start();
-        require_once dirname(__DIR__, 3) . '/Views/Countries/guinea_bissau.php';
+        require_once dirname(__DIR__, 3) . '/Views/Countries/G/guinea_bissau.php';
         $content = ob_get_clean();
 
         $stream = Utils::streamFor($content);

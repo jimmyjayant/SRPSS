@@ -11,7 +11,7 @@ class SouthSudanController
     public function index()
     {
         ob_start();
-        require_once dirname(__DIR__, 3) . '/Views/Countries/south_sudan.php';
+        require_once dirname(__DIR__, 3) . '/Views/Countries/S/south_sudan.php';
         $content = ob_get_clean();
 
         $stream = Utils::streamFor($content);

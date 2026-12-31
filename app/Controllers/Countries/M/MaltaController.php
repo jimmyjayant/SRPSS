@@ -11,7 +11,7 @@ class MaltaController
     public function index()
     {
         ob_start();
-        require_once dirname(__DIR__, 3) . '/Views/Countries/malta.php';
+        require_once dirname(__DIR__, 3) . '/Views/Countries/M/malta.php';
         $content = ob_get_clean();
 
         $stream = Utils::streamFor($content);

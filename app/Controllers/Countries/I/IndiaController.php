@@ -11,7 +11,7 @@ class IndiaController
     public function index()
     {
         ob_start();
-        require_once dirname(__DIR__, 3) . '/Views/Countries/india.php';
+        require_once dirname(__DIR__, 3) . '/Views/Countries/I/india.php';
         $content = ob_get_clean();
 
         $stream = Utils::streamFor($content);
