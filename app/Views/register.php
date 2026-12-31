@@ -1,7 +1,6 @@
 <?php 
-    // require 'sessionstart.php';
 
-    // Access Denied for Web page DIRECT ACCESS 
+    // Access Denied for Web page DIRECT ACCESS for LoggedIn User 
     if(isset($_SESSION['username']))
     {
         header("location: index");

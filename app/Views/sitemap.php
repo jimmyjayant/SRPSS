@@ -1,20 +1,4 @@
 <?php
-    // require 'sessionstart.php';
-    // try
-    // {
-    //     if(!file_exists(dirname(__DIR__) . '/Models/checkcookie.php'))
-    //     {
-    //         throw new Exception("checkcookie.php is missing.");
-    //     }
-    //     else
-    //     {
-    //         require dirname(__DIR__) . '/Models/checkcookie.php';
-    //     }
-    // }
-    // catch(Exception $e)
-    // {
-    //     echo "<script>alert('{$e->getMessage()}');</script>";
-    // }
 
     require_once dirname(__DIR__) . "/Models/cookieFile.php";
     
@@ -97,7 +81,7 @@
         // Provide access to admin sitemap only when admin is logged in
         if(isset($_SESSION['username']) && ($_SESSION['username'] == "admin"))
         {
-            require 'admin_sitemap_section.php';
+            require '/admin/admin_sitemap_section.php';
         }
     ?>
 

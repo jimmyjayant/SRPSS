@@ -22,7 +22,7 @@ use App\Controllers\MagazinesController;
 use App\Controllers\NewspapersController;
 use App\Controllers\ConferencesController;
 use App\Controllers\ChannelController;
-use App\Controllers\ChangePasswordController;
+use App\Controllers\User\ChangePasswordController;
 use App\Controllers\ScientistController;
 use App\Controllers\MoviesController;
 use App\Controllers\AwardsController;
@@ -39,10 +39,10 @@ use App\Controllers\AstrophotographyController;
 use App\Controllers\CultureController;
 use App\Controllers\ChatController;
 use App\Controllers\SubmitController;
-use App\Controllers\AdminController;
-use App\Controllers\DashboardController;
+use App\Controllers\Admin\AdminController;
+use App\Controllers\User\DashboardController;
 
-use App\Controllers\ErrorController;
+use App\Controllers\Error\ErrorController;
 
 
 use App\Controllers\Countries\A\AfghanistanController;

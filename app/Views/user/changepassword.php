@@ -1,12 +1,7 @@
 <?php 
     // require 'sessionstart.php';
 
-    // Access Denied for Web page DIRECT ACCESS 
-    if(!isset($_SESSION['username']))
-    {
-        header("location: login");
-        die();
-    }
+    require_once dirname(__DIR__) . "/Filters/IsUserLoggedIn.php";
 
     if(($_SERVER['REQUEST_METHOD'] == "POST") && (isset($_POST['change_pass'])))
     {
@@ -19,13 +14,13 @@
 
         try
         {
-            if(!file_exists(dirname(__DIR__, 2) . '/Database/srpss_database_connection.php'))
+            if(!file_exists(dirname(__DIR__) . '/Database/srpss_database_connection.php'))
             {
                 throw new Exception("srpss_database_connection.php is missing.");
             }
             else
             {
-                require dirname(__DIR__, 2) . '/Database/srpss_database_connection.php';
+                require_once dirname(__DIR__) . '/Database/srpss_database_connection.php';
                 if(isset($error))
                 {
                     echo "<script>alert($error);</script>";

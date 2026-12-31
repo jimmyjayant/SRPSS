@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace App\Controllers;
+namespace App\Controllers\Error;
 
 use GuzzleHttp\Psr7\Response;
 use GuzzleHttp\Psr7\Utils;
@@ -12,7 +12,7 @@ class ErrorController
     public function NotFound()
     {
         ob_start();
-        require_once dirname(__DIR__) . "/Views/404.php";
+        require_once dirname(__DIR__) . "/Views/error/404.php";
         $content = ob_get_clean();
 
         $stream = Utils::streamFor($content);
@@ -24,7 +24,7 @@ class ErrorController
     public function ServiceUnavailable()
     {
         ob_start();
-        require_once dirname(__DIR__) . "/Views/503.php";
+        require_once dirname(__DIR__) . "/Views/error/503.php";
         $content = ob_get_clean();
 
         $stream = Utils::streamFor($content);

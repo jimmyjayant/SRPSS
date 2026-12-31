@@ -1,15 +1,4 @@
 RewriteEngine On
-RewriteBase /
-
-# 1. Redirect root requests to the public folder
-RewriteRule ^$ public/index.php [L]
-
-# 2. If the request isn't for a real file or directory in the root...
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-
-# 3. ...forward the request to the public folder
-RewriteRule ^(.*)$ public/$1 [L]
 
 # Enable GZIP Compression in .htaccess
 <IfModule mod_deflate.c>
