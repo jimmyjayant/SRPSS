@@ -1,6 +1,0 @@
-<div class="main">
-    <h3>
-       Cabo Verde
-    </h3>
-    <!-- Data from Database will be listed here -->
-    <div id="science_in_Cabo_Verde"><script>alert('world_database_connection.php file is missing.');</script></div></div>
