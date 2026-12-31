@@ -33,7 +33,7 @@ HEREDOC;
 
         echo $html;
 
-        require dirname(__DIR__) . '/Models/getawards.php';
+        require dirname(__DIR__) . '/Models/Webpages/getawards.php';
 
         $html1 = <<<HEREDOC
 </div></div>

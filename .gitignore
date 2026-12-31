@@ -2,4 +2,6 @@
 # git ls-files path/to/file/or/folder
 
 vendor/
-writable/
+writable/cache/*
+writable/logs/*
+writable/uploads/researchpapers/*
