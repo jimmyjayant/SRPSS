@@ -10,6 +10,12 @@ class EritreaController
 {
     public function index()
     {
+        // Fetching data from model
+        ob_start();
+        require_once dirname(__DIR__, 3) . '/Models/World/E/geteritreadata.php';
+        $data = ob_get_clean();
+
+        // Rendering View file
         ob_start();
         require_once dirname(__DIR__, 3) . '/Views/Countries/E/eritrea.php';
         $content = ob_get_clean();

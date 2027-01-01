@@ -7,7 +7,7 @@
 ?>
 
 <?php
-$cachefile = dirname(__DIR__, 4) . "/writable/cache/" . "north_korea_main_body.php" . ".cache";
+$cachefile = dirname(__DIR__, 4) . "/writable/cache/" . "south_korea_main_body.php" . ".cache";
 $cachetime = 3600; // 1 hour (cache time in seconds)
 // If the cache file exists and is younger than the cache time, then include it
 if(file_exists($cachefile) && (filemtime($cachefile) + $cachetime > time()))
@@ -21,15 +21,17 @@ else
     $html = <<<HEREDOC
 <div class="main">
     <h3>
-        North Korea
+        South Korea
     </h3>
     <!-- Data from Database will be listed here -->
-    <div id="science_in_North_Korea">
+    <div id="science_in_South_Korea">
 HEREDOC;
 
 echo $html;
 
-require dirname(__DIR__, 3) . '/Models/World/N/getnorthkoreadata.php';
+echo $data;
+
+// require dirname(__DIR__, 3) . '/Models/World/S/getsouthkoreadata.php';
 $html1 = <<<HEREDOC
 </div></div>
 HEREDOC;
@@ -41,8 +43,8 @@ $fp = fopen($cachefile, "w");
 fwrite($fp, ob_get_contents());
 fclose($fp);
 //ob_end_flush();
-$north_korea_main_body = ob_get_clean(); // clean or empty the buffer 
-echo $north_korea_main_body;
+$south_korea_main_body = ob_get_clean(); // clean or empty the buffer 
+echo $south_korea_main_body;
 }
 ?>
 

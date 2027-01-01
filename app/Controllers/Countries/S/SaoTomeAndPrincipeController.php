@@ -10,6 +10,12 @@ class SaoTomeAndPrincipeController
 {
     public function index()
     {
+        // Fetching data from model
+        ob_start();
+        require_once dirname(__DIR__, 3) . '/Models/World/S/getsaotomeandprincipedata.php';
+        $data = ob_get_clean();
+
+        // Rendering View file
         ob_start();
         require_once dirname(__DIR__, 3) . '/Views/Countries/S/sao_tome_and_principe.php';
         $content = ob_get_clean();

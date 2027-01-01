@@ -56,7 +56,7 @@ else
             <a href="benin" target="_self">Benin</a>
             <a href="bhutan" target="_self">Bhutan</a>
             <a href="bolivia" target="_self">Bolivia</a>
-            <a href="bosnia_and_herzegovina" target="_self">Bosnia and Herzegovina</a>
+            <a href="bosnia" target="_self">Bosnia and Herzegovina</a>
             <a href="botswana" target="_self">Botswana</a>
             <a href="brazil" target="_self">Brazil</a>
             <a href="brunei" target="_self">Brunei</a>

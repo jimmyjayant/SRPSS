@@ -10,6 +10,12 @@ class SouthSudanController
 {
     public function index()
     {
+        // Fetching data from model
+        ob_start();
+        require_once dirname(__DIR__, 3) . '/Models/World/S/getsouthsudandata.php';
+        $data = ob_get_clean();
+
+        // Rendering View file
         ob_start();
         require_once dirname(__DIR__, 3) . '/Views/Countries/S/south_sudan.php';
         $content = ob_get_clean();

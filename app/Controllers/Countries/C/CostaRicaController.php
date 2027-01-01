@@ -10,6 +10,12 @@ class CostaRicaController
 {
     public function index()
     {
+        // Fetching data from model
+        ob_start();
+        require_once dirname(__DIR__, 3) . '/Models/World/C/getcostaricadata.php';
+        $data = ob_get_clean();
+
+        // Rendering View file
         ob_start();
         require_once dirname(__DIR__, 3) . '/Views/Countries/C/costa_rica.php';
         $content = ob_get_clean();

@@ -10,6 +10,12 @@ class GambiaController
 {
     public function index()
     {
+        // Fetching data from model
+        ob_start();
+        require_once dirname(__DIR__, 3) . '/Models/World/G/getgambiadata.php';
+        $data = ob_get_clean();
+
+        // Rendering View file
         ob_start();
         require_once dirname(__DIR__, 3) . '/Views/Countries/G/gambia.php';
         $content = ob_get_clean();

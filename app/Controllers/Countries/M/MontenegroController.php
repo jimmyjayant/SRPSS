@@ -10,6 +10,12 @@ class MontenegroController
 {
     public function index()
     {
+        // Fetching data from model
+        ob_start();
+        require_once dirname(__DIR__, 3) . '/Models/World/M/getmontenegrodata.php';
+        $data = ob_get_clean();
+
+        // Rendering View file
         ob_start();
         require_once dirname(__DIR__, 3) . '/Views/Countries/M/montenegro.php';
         $content = ob_get_clean();

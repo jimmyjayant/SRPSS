@@ -10,6 +10,12 @@ class KiribatiController
 {
     public function index()
     {
+        // Fetching data from model
+        ob_start();
+        require_once dirname(__DIR__, 3) . '/Models/World/K/getkiribatidata.php';
+        $data = ob_get_clean();
+
+        // Rendering View file
         ob_start();
         require_once dirname(__DIR__, 3) . '/Views/Countries/K/kiribati.php';
         $content = ob_get_clean();

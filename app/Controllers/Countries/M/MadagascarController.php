@@ -10,6 +10,12 @@ class MadagascarController
 {
     public function index()
     {
+        // Fetching data from model
+        ob_start();
+        require_once dirname(__DIR__, 3) . '/Models/World/M/getmadagascardata.php';
+        $data = ob_get_clean();
+
+        // Rendering View file
         ob_start();
         require_once dirname(__DIR__, 3) . '/Views/Countries/M/madagascar.php';
         $content = ob_get_clean();

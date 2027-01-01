@@ -29,8 +29,9 @@ HEREDOC;
 
 echo $html;
 
-require '../app/Models/World/getindiadata.php';
-require dirname(__DIR__, 3) . '/Models/World/I/getindiadata.php';
+echo $data;
+
+// require dirname(__DIR__, 3) . '/Models/World/I/getindiadata.php';
 
 $html1 = <<<HEREDOC
 </div></div>

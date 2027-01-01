@@ -10,6 +10,12 @@ class TuvaluController
 {
     public function index()
     {
+        // Fetching data from model
+        ob_start();
+        require_once dirname(__DIR__, 3) . '/Models/World/T/gettuvaludata.php';
+        $data = ob_get_clean();
+
+        // Rendering View file
         ob_start();
         require_once dirname(__DIR__, 3) . '/Views/Countries/T/tuvalu.php';
         $content = ob_get_clean();

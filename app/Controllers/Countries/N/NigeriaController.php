@@ -10,6 +10,12 @@ class NigeriaController
 {
     public function index()
     {
+        // Fetching data from model
+        ob_start();
+        require_once dirname(__DIR__, 3) . '/Models/World/N/getnigeriadata.php';
+        $data = ob_get_clean();
+
+        // Rendering View file
         ob_start();
         require_once dirname(__DIR__, 3) . '/Views/Countries/N/nigeria.php';
         $content = ob_get_clean();
