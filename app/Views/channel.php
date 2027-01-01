@@ -36,7 +36,7 @@ else
 HEREDOC;
 echo $html;
 
-require dirname(__DIR__) . '/Models/Webpages/getytchanneldata.php';
+echo $data;
 
 $html1 = <<<HEREDOC
 </div></div>

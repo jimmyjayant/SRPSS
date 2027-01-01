@@ -40,7 +40,7 @@
 HEREDOC;
          echo $html;
 
-         require dirname(__DIR__) . '/Models/Webpages/getresearchsitedata.php';
+         echo $data;
 
          $html1 = <<<HEREDOC
          </div>

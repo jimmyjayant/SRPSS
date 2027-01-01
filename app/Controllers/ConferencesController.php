@@ -10,6 +10,12 @@ class ConferencesController
 {
     public function index()
     {
+        // Fetching conference data from model
+        ob_start();
+        require_once dirname(__DIR__) . '/Models/Webpages/getconferencedata.php';
+        $data = ob_get_clean();
+
+        // Rendering View file
         ob_start();
         require_once dirname(__DIR__) . '/Views/conferences.php';
         $content = ob_get_clean();

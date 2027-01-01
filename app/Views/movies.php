@@ -36,7 +36,7 @@ else
 HEREDOC;
 echo $html;
 
-require dirname(__DIR__) . '/Models/Webpages/getmoviedata.php';
+echo $data;
 
 $html1 = <<<HEREDOC
 </div>         
@@ -65,7 +65,7 @@ HEREDOC;
 
 echo $html1;
 
-require dirname(__DIR__) . '/Models/Webpages/getwebseriesdata.php';
+echo $data1;
 
 $html2 = <<<HEREDOC
 </div></div></div>
